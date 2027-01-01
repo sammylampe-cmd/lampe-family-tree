@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "./Avatar";
+import { FocusPeek } from "./FocusPeek";
 import { LocateIcon } from "./Icons";
 import { prefersReducedMotion } from "@/lib/haptics";
 import { focusPoint, layoutFocus, layoutTree, NODE_H } from "@/lib/layout";
@@ -87,6 +88,21 @@ export function TreeCanvas({
     [data, filter, openBranches, openFamilies, expandAll, familyFocusId, includeRing],
   );
   const peopleById = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
+  const [detailsHint, setDetailsHint] = useState(false);
+  const hintPending = useRef(false);
+  const focusedPerson = familyFocusId ? peopleById.get(familyFocusId) ?? null : null;
+
+  const openFocusedDetails = () => {
+    if (!focusedPerson) return;
+    const card = wrapRef.current?.querySelector<HTMLElement>(`[data-person="${CSS.escape(focusedPerson.id)}"] .person-node`);
+    try {
+      localStorage.setItem("lampe-focus-details-hint", "seen");
+    } catch {
+      /* private mode */
+    }
+    setDetailsHint(false);
+    onOpen(focusedPerson, card?.getBoundingClientRect() ?? null);
+  };
   const byId = useMemo(() => new Map(layout.nodes.map((node) => [node.id, node])), [layout.nodes]);
   const [view, setView] = useState<View>({ x: 0, y: 0, scale: 0.42 });
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -228,6 +244,29 @@ export function TreeCanvas({
 
   const seenBranches = useRef(openBranches);
   const seenExpand = useRef(expandAll);
+
+  useEffect(() => {
+    if (!familyFocusId) {
+      if (hintPending.current) {
+        try {
+          localStorage.setItem("lampe-focus-details-hint", "seen");
+        } catch {
+          /* private mode */
+        }
+        hintPending.current = false;
+      }
+      setDetailsHint(false);
+      return;
+    }
+    try {
+      const unseen = localStorage.getItem("lampe-focus-details-hint") !== "seen";
+      setDetailsHint(unseen);
+      if (unseen) hintPending.current = true;
+    } catch {
+      setDetailsHint(true);
+      hintPending.current = true;
+    }
+  }, [familyFocusId]);
 
   useEffect(() => {
     if (familyFocusId) fitFocus();
@@ -439,51 +478,7 @@ export function TreeCanvas({
 
   return (
     <div className="tree-stage">
-      {familyFocusId ? (
-        <div className="focus-strip" aria-label="Focused family">
-          <div className="focus-actions">
-            <button type="button" className="chip focus-chip" onClick={onFocusBack}>
-              Back
-            </button>
-            <button type="button" className="chip focus-chip active" onClick={onShowEveryone}>
-              Show everyone
-            </button>
-            <button
-              type="button"
-              className={`chip focus-chip ${includeRing ? "active" : ""}`}
-              aria-pressed={includeRing}
-              onClick={onToggleRing}
-            >
-              {includeRing ? "More family" : "Immediate"}
-            </button>
-            <button
-              type="button"
-              className="chip focus-chip"
-              onClick={() => {
-                const person = peopleById.get(familyFocusId);
-                const card = wrapRef.current?.querySelector<HTMLElement>(`[data-person="${CSS.escape(familyFocusId)}"] .person-node`);
-                if (person) onOpen(person, card?.getBoundingClientRect() ?? null);
-              }}
-            >
-              Details
-            </button>
-          </div>
-          <nav className="focus-crumbs" aria-label="Recent focuses">
-            {focusTrail.map((id, index) => {
-              const person = peopleById.get(id);
-              if (!person) return null;
-              return (
-                <span key={`${id}-${index}`}>
-                  {index > 0 && <span className="crumb-sep">›</span>}
-                  <button type="button" className={id === familyFocusId ? "current" : ""} onClick={() => onFocusCrumb(id)}>
-                    {person.shortName}
-                  </button>
-                </span>
-              );
-            })}
-          </nav>
-        </div>
-      ) : (
+      {familyFocusId ? null : (
         <div className="branch-strip" aria-label="Family branches">
           {expandAll ? (
             <button type="button" className="chip active" onClick={onCollapse}>
@@ -552,13 +547,19 @@ export function TreeCanvas({
               <button
                 type="button"
                 className={`person-node ${node.directLine ? "direct" : ""} ${node.nameUnknown ? "unknown" : ""} ${node.bio ? "has-story" : ""}`}
-                aria-label={node.bio ? `${node.shortName}, has a story` : node.shortName}
+                aria-label={
+                  familyFocusId === node.id
+                    ? `${node.shortName}, tap for details`
+                    : node.bio
+                      ? `${node.shortName}, has a story`
+                      : node.shortName
+                }
                 aria-pressed={familyFocusId === node.id}
                 onClick={(event) => {
                   event.stopPropagation();
                   if (moved.current) return;
                   if (familyFocusId === node.id) {
-                    onOpen(node, event.currentTarget.getBoundingClientRect());
+                    openFocusedDetails();
                     return;
                   }
                   onFocus(node);
@@ -567,6 +568,8 @@ export function TreeCanvas({
                 {detail === "card" ? (
                   <div className="person-card">
                     <Avatar person={node} />
+                    {familyFocusId === node.id && <span className="details-badge" aria-hidden="true">i</span>}
+                    {familyFocusId === node.id && detailsHint && <span className="details-hint">Tap for details</span>}
                     <div className={`node-name ${node.nameUnknown ? "unknown" : ""}`}>{node.shortName}</div>
                     <div className="node-meta">
                       {years(node)}
@@ -614,6 +617,20 @@ export function TreeCanvas({
           </button>
         </div>
       </div>
+      {focusedPerson && (
+        <FocusPeek
+          person={focusedPerson}
+          data={data}
+          people={peopleById}
+          trail={focusTrail}
+          includeRing={includeRing}
+          onBack={onFocusBack}
+          onShowEveryone={onShowEveryone}
+          onToggleRing={onToggleRing}
+          onCrumb={onFocusCrumb}
+          onDetails={openFocusedDetails}
+        />
+      )}
     </div>
   );
 }

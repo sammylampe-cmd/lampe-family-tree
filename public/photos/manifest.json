@@ -3647,6 +3647,123 @@
       "sourceUrl": "https://www.findagrave.com/memorial/243117367",
       "confidence": "confirmed",
       "primary": true
+    },
+    {
+      "personIds": [
+        "I6"
+      ],
+      "file": "gallery/I6-frasier-sterling-lipton-lampe-portrait-1.webp",
+      "thumb": "avatar/I6-frasier-sterling-lipton-lampe-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Frasier Sterling (Lipton) Lampe, from Frontier Venture Capital",
+      "year": null,
+      "sourceUrl": "https://frontiervc.com/ceos/7/25/frasier-lipton-founder-and-president-frasier-sterling",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I5"
+      ],
+      "file": "gallery/I5-kara-lampe-portrait-1.webp",
+      "thumb": "avatar/I5-kara-lampe-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Kara Lampe, from Healthgrades",
+      "year": null,
+      "sourceUrl": "https://www.healthgrades.com/providers/kara-lampe-y9q7g7z",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I25"
+      ],
+      "file": "gallery/I25-robert-alan-weisz-portrait-1.webp",
+      "thumb": "avatar/I25-robert-alan-weisz-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Robert Alan Weisz",
+      "year": null,
+      "sourceUrl": "https://www.findagrave.com/memorial/74211284/robert-alan-weisz",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I87"
+      ],
+      "file": "gallery/I87-merrill-nathaniel-lipton-portrait-1.webp",
+      "thumb": "avatar/I87-merrill-nathaniel-lipton-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Merrill Nathaniel Lipton",
+      "year": null,
+      "sourceUrl": "https://www.dignitymemorial.com/obituaries/north-miami-beach-fl/merrill-lipton-11314947",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I3"
+      ],
+      "file": "gallery/I3-samuel-jay-sammy-lampe-portrait-1.webp",
+      "thumb": "avatar/I3-samuel-jay-sammy-lampe-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Sammy Lampe, from his public X profile",
+      "year": 2022,
+      "sourceUrl": "https://x.com/SamLampe",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I359"
+      ],
+      "file": "gallery/I359-brad-surosky-portrait-1.webp",
+      "thumb": "avatar/I359-brad-surosky-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Brad Surosky",
+      "year": null,
+      "sourceUrl": "https://www.imdb.com/name/nm1755840/",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I4"
+      ],
+      "file": "gallery/I4-daniel-lampe-portrait-1.webp",
+      "thumb": "avatar/I4-daniel-lampe-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Daniel Lampe at Sammy and Frasier's wedding",
+      "year": 2020,
+      "sourceUrl": "https://thebuzzmagazines.com/articles/2020/07/rumor-has-it-july-2020",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I85"
+      ],
+      "file": "gallery/I85-forrest-lipton-portrait-1.webp",
+      "thumb": "avatar/I85-forrest-lipton-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Forrest Lipton at Sammy and Frasier's wedding",
+      "year": 2020,
+      "sourceUrl": "https://thebuzzmagazines.com/articles/2020/07/rumor-has-it-july-2020",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I143"
+      ],
+      "file": "gallery/I143-natalie-goldberg-portrait-1.webp",
+      "thumb": "avatar/I143-natalie-goldberg-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Natalie Goldberg at Sammy and Frasier's wedding",
+      "year": 2020,
+      "sourceUrl": "https://thebuzzmagazines.com/articles/2020/07/rumor-has-it-july-2020",
+      "confidence": "confirmed",
+      "primary": true
     }
   ]
 }
