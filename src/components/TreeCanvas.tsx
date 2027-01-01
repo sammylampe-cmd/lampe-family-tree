@@ -5,7 +5,7 @@ import { Avatar } from "./Avatar";
 import { FocusPeek } from "./FocusPeek";
 import { LocateIcon } from "./Icons";
 import { prefersReducedMotion } from "@/lib/haptics";
-import { focusPoint, layoutFocus, layoutTree, NODE_H } from "@/lib/layout";
+import { focusPoint, layoutFocus, layoutTree, NODE_H, type SideId } from "@/lib/layout";
 import type { FamilyData, FilterId, Person } from "@/lib/types";
 
 type Props = {
@@ -14,9 +14,11 @@ type Props = {
   openBranches: ReadonlySet<string>;
   openFamilies: ReadonlySet<string>;
   expandAll: boolean;
+  expandedSide: SideId | null;
   onToggleBranch: (branch: string) => void;
   onToggleFamily: (personId: string) => void;
   onExpandAll: () => void;
+  onExpandSide: (side: SideId) => void;
   onCollapse: () => void;
   onOpen: (person: Person, rect?: DOMRect | null) => void;
   onFocus: (person: Person) => void;
@@ -62,9 +64,11 @@ export function TreeCanvas({
   openBranches,
   openFamilies,
   expandAll,
+  expandedSide,
   onToggleBranch,
   onToggleFamily,
   onExpandAll,
+  onExpandSide,
   onCollapse,
   onOpen,
   onFocus,
@@ -84,8 +88,8 @@ export function TreeCanvas({
     () =>
       familyFocusId
         ? layoutFocus(data, familyFocusId, includeRing)
-        : layoutTree(data, { filter, openBranches, openFamilies, showEveryone: expandAll }),
-    [data, filter, openBranches, openFamilies, expandAll, familyFocusId, includeRing],
+        : layoutTree(data, { filter, openBranches, openFamilies, showEveryone: expandAll, side: expandedSide }),
+    [data, filter, openBranches, openFamilies, expandAll, expandedSide, familyFocusId, includeRing],
   );
   const peopleById = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
   const [detailsHint, setDetailsHint] = useState(false);
@@ -288,11 +292,11 @@ export function TreeCanvas({
 
   useEffect(() => {
     if (familyFocusId) fitFocus();
-    else if (expandAll) fitAll();
+    else if (expandAll || expandedSide) fitAll();
     else centerOn(null);
     // Recenter when the filter, expanded layout, family focus, or peek card changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, expandAll, layout.canvasW, layout.canvasH, familyFocusId, includeRing, peekOpen]);
+  }, [filter, expandAll, expandedSide, layout.canvasW, layout.canvasH, familyFocusId, includeRing, peekOpen]);
 
   useEffect(() => {
     if (familyFocusId) return;
@@ -303,7 +307,7 @@ export function TreeCanvas({
   useEffect(() => {
     const opened = [...openBranches].find((branch) => !seenBranches.current.has(branch));
     seenBranches.current = openBranches;
-    if (expandAll || seenExpand.current !== expandAll) {
+    if (expandAll || expandedSide || seenExpand.current !== expandAll) {
       seenExpand.current = expandAll;
       return;
     }
@@ -504,7 +508,7 @@ export function TreeCanvas({
     <div className="tree-stage">
       {familyFocusId ? null : (
         <div className="branch-strip" aria-label="Family branches">
-          {expandAll ? (
+          {expandAll || expandedSide ? (
             <button type="button" className="chip active" onClick={onCollapse}>
               Collapse
             </button>
@@ -513,6 +517,20 @@ export function TreeCanvas({
               Expand all
             </button>
           )}
+          <button
+            type="button"
+            className={`chip ${expandedSide === "sammy" ? "active" : ""}`}
+            onClick={() => onExpandSide("sammy")}
+          >
+            Sammy&apos;s side
+          </button>
+          <button
+            type="button"
+            className={`chip ${expandedSide === "frasier" ? "active" : ""}`}
+            onClick={() => onExpandSide("frasier")}
+          >
+            Frasier&apos;s side
+          </button>
           {layout.clusters.map((cluster) => (
             <button
               key={cluster.id}
@@ -639,8 +657,8 @@ export function TreeCanvas({
           <button
             className="icon-btn"
             type="button"
-            onClick={() => (familyFocusId ? fitFocus() : expandAll ? fitAll() : centerOn(null))}
-            aria-label={familyFocusId ? "Center the focused family" : expandAll ? "Fit the whole tree" : "Center on Brooks and Lottie"}
+            onClick={() => (familyFocusId ? fitFocus() : expandAll || expandedSide ? fitAll() : centerOn(null))}
+            aria-label={familyFocusId ? "Center the focused family" : expandAll || expandedSide ? "Fit the whole tree" : "Center on Brooks and Lottie"}
           >
             <LocateIcon />
           </button>

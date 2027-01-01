@@ -1,5 +1,5 @@
 import { loadFamily } from "../src/lib/family-data";
-import { layoutFocus, layoutTree } from "../src/lib/layout";
+import { layoutFocus, layoutTree, sidePeople } from "../src/lib/layout";
 
 const data = loadFamily();
 const people = data.people;
@@ -68,4 +68,43 @@ if (!nini.visibleIds.has("I14") || !nini.visibleIds.has("I6")) {
   fail("Focus on Harriet does not reach Lisa and Frasier");
 }
 
+const sammySide = sidePeople(data, "sammy");
+const frasierSide = sidePeople(data, "frasier");
+const sammyLayout = layoutTree(data, {
+  filter: "sammy",
+  openBranches: new Set(),
+  openFamilies: new Set(),
+  side: "sammy",
+});
+const frasierLayout = layoutTree(data, {
+  filter: "frasier",
+  openBranches: new Set(),
+  openFamilies: new Set(),
+  side: "frasier",
+});
+if (sammyLayout.nodes.length !== sammySide.size) fail(`Sammy's side rendered ${sammyLayout.nodes.length}, expected ${sammySide.size}`);
+if (frasierLayout.nodes.length !== frasierSide.size) {
+  fail(`Frasier's side rendered ${frasierLayout.nodes.length}, expected ${frasierSide.size}`);
+}
+
+for (const id of ["I3", "I6", "I1", "I2", "I7", "I10"]) {
+  if (!sammySide.has(id)) fail(`Sammy's side is missing ${id}`);
+}
+for (const id of ["I297", "I85", "I15", "I137", "I139", "I140", "I141", "I16", "I138", "I142", "I143"]) {
+  if (sammySide.has(id)) fail(`Sammy's side should not include ${id}`);
+  if (!frasierSide.has(id)) fail(`Frasier's side is missing ${id}`);
+}
+for (const id of ["I3", "I6", "I1", "I2"]) {
+  if (!frasierSide.has(id)) fail(`Frasier's side is missing bridge person ${id}`);
+}
+for (const id of ["I7", "I10"]) {
+  if (frasierSide.has(id)) fail(`Frasier's side crossed into Sammy's ancestry at ${id}`);
+}
+if (!frasierSide.has("I513")) fail("Frasier's side is missing Meghan, Zachary's wife");
+
+const pamelaFocus = layoutFocus(data, "I297", true);
+if (!pamelaFocus.visibleIds.has("I30")) fail("Focus on Pamela does not show Patricia");
+
 console.log(`rendered nodes ${everyone.nodes.length} == ${expected} people`);
+console.log(`Sammy's side ${sammySide.size}`);
+console.log(`Frasier's side ${frasierSide.size}`);

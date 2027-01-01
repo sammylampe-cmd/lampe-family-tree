@@ -27,12 +27,22 @@ export type Cluster = {
   memberIds: string[];
 };
 
+export type SideId = "sammy" | "frasier";
+
 export type LayoutOptions = {
   filter: FilterId;
   openBranches: ReadonlySet<string>;
   openFamilies: ReadonlySet<string>;
   showEveryone?: boolean;
+  side?: SideId | null;
 };
+
+const SIDE_ROOT: Record<SideId, string> = {
+  sammy: "I3",
+  frasier: "I6",
+};
+
+const BRIDGE_IDS = ["I3", "I6", "I1", "I2"];
 
 export type TreeLayout = {
   nodes: Placed[];
@@ -104,6 +114,64 @@ function hopMap(data: FamilyData, anchors: Set<string>) {
   return hops;
 }
 
+export function sidePeople(data: FamilyData, side: SideId) {
+  const byId = new Map(data.people.map((person) => [person.id, person]));
+  const rootId = SIDE_ROOT[side];
+  const blood = new Set<string>();
+  const ancestors: string[] = [];
+  const ancestorStack = [rootId];
+  while (ancestorStack.length) {
+    const id = ancestorStack.pop()!;
+    if (blood.has(id) || !byId.has(id)) continue;
+    blood.add(id);
+    ancestors.push(id);
+    for (const parentId of byId.get(id)!.parentIds) ancestorStack.push(parentId);
+  }
+
+  const descend = (startId: string) => {
+    const stack = [startId];
+    while (stack.length) {
+      const id = stack.pop()!;
+      const person = byId.get(id);
+      if (!person) continue;
+      for (const childId of person.childIds) {
+        if (blood.has(childId) || !byId.has(childId)) continue;
+        blood.add(childId);
+        stack.push(childId);
+      }
+    }
+  };
+  for (const id of ancestors) descend(id);
+
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const id of [...blood]) {
+      const person = byId.get(id);
+      if (!person) continue;
+      for (const siblingId of person.siblingIds) {
+        if (blood.has(siblingId) || !byId.has(siblingId)) continue;
+        blood.add(siblingId);
+        descend(siblingId);
+        grew = true;
+      }
+    }
+  }
+
+  const visible = new Set(blood);
+  for (const id of blood) {
+    const person = byId.get(id);
+    if (!person) continue;
+    for (const spouseId of person.spouseIds) {
+      if (byId.has(spouseId)) visible.add(spouseId);
+    }
+  }
+  for (const id of BRIDGE_IDS) {
+    if (byId.has(id)) visible.add(id);
+  }
+  return visible;
+}
+
 export function visiblePeople(data: FamilyData, options: LayoutOptions) {
   const byId = new Map(data.people.map((person) => [person.id, person]));
   const anchors = anchorIds(data);
@@ -112,6 +180,11 @@ export function visiblePeople(data: FamilyData, options: LayoutOptions) {
 
   if (options.showEveryone) {
     for (const person of data.people) visible.add(person.id);
+    return { visible, anchors, hops, byId };
+  }
+
+  if (options.side) {
+    for (const id of sidePeople(data, options.side)) visible.add(id);
     return { visible, anchors, hops, byId };
   }
 
@@ -255,10 +328,12 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
     const span = Math.max(row.length - 1, 0) * SLOT;
     const start = canvasW / 2 - span / 2;
     row.forEach((person, index) => {
-      const hiddenFamily = [...person.childIds, ...person.spouseIds].filter((id) => {
-        const related = byId.get(id);
-        return related && inScope(related, options.filter, byId) && !visible.has(id);
-      }).length;
+      const hiddenFamily = options.side
+        ? 0
+        : [...person.childIds, ...person.spouseIds].filter((id) => {
+            const related = byId.get(id);
+            return related && inScope(related, options.filter, byId) && !visible.has(id);
+          }).length;
       placed.set(person.id, {
         ...person,
         x: row.length === 1 ? canvasW / 2 : start + index * SLOT,
@@ -269,6 +344,9 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
   }
 
   const nodes = [...placed.values()];
+  if (options.side) {
+    return { nodes, clusters: [], canvasW, canvasH, visibleIds: visible };
+  }
   const membersByBranch = new Map<string, Person[]>();
   for (const person of data.people) {
     if (!inScope(person, options.filter, byId) || anchors.has(person.id)) continue;

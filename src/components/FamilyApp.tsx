@@ -7,7 +7,7 @@ import { PersonSheet } from "./PersonSheet";
 import { TreeCanvas } from "./TreeCanvas";
 import { withBase } from "@/lib/base-path";
 import { tapFeedback } from "@/lib/haptics";
-import { planReveal } from "@/lib/layout";
+import { planReveal, type SideId } from "@/lib/layout";
 import type { FamilyData, FilterId, Person } from "@/lib/types";
 
 const skeleton = (
@@ -64,6 +64,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   const [openBranches, setOpenBranches] = useState<Set<string>>(new Set());
   const [openFamilies, setOpenFamilies] = useState<Set<string>>(new Set());
   const [expandAll, setExpandAll] = useState(false);
+  const [expandedSide, setExpandedSide] = useState<SideId | null>(null);
   const compactView = useRef<{ branches: Set<string>; families: Set<string> } | null>(null);
   const [selected, setSelected] = useState<Person | null>(null);
   const [origin, setOrigin] = useState<DOMRect | null>(null);
@@ -71,7 +72,12 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   const [familyFocusId, setFamilyFocusId] = useState<string | null>(null);
   const [focusTrail, setFocusTrail] = useState<string[]>([]);
   const [includeRing, setIncludeRing] = useState(true);
-  const treeBeforeFocus = useRef<{ expandAll: boolean; branches: Set<string>; families: Set<string> } | null>(null);
+  const treeBeforeFocus = useRef<{
+    expandAll: boolean;
+    expandedSide: SideId | null;
+    branches: Set<string>;
+    families: Set<string>;
+  } | null>(null);
   const [calloutOpen, setCalloutOpen] = useState(false);
   const [relatedOpen, setRelatedOpen] = useState(false);
   const [relatedPerson, setRelatedPerson] = useState<Person | null>(null);
@@ -160,15 +166,33 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   }
 
   function showEveryone() {
-    if (!expandAll) {
+    if (!expandAll && !expandedSide) {
       compactView.current = { branches: new Set(openBranches), families: new Set(openFamilies) };
     }
+    setExpandedSide(null);
     setExpandAll(true);
+  }
+
+  function expandSide(side: SideId) {
+    if (!expandAll && !expandedSide) {
+      compactView.current = { branches: new Set(openBranches), families: new Set(openFamilies) };
+    }
+    setFamilyFocusId(null);
+    setFocusTrail([]);
+    treeBeforeFocus.current = null;
+    setFilter(side);
+    setExpandedSide(side);
+    setExpandAll(false);
+    setOpenBranches(new Set());
+    setOpenFamilies(new Set());
+    tapFeedback();
   }
 
   function collapseTree() {
     const saved = compactView.current;
     setExpandAll(false);
+    setExpandedSide(null);
+    if (filter === "sammy" || filter === "frasier") setFilter("direct");
     setOpenBranches(saved ? new Set(saved.branches) : new Set());
     setOpenFamilies(saved ? new Set(saved.families) : new Set());
     setFocusId(null);
@@ -180,6 +204,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     if (!familyFocusId) {
       treeBeforeFocus.current = {
         expandAll,
+        expandedSide,
         branches: new Set(openBranches),
         families: new Set(openFamilies),
       };
@@ -201,6 +226,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     setFocusTrail([]);
     if (saved) {
       setExpandAll(saved.expandAll);
+      setExpandedSide(saved.expandedSide);
       setOpenBranches(new Set(saved.branches));
       setOpenFamilies(new Set(saved.families));
     }
@@ -229,7 +255,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
       setFocusTrail([]);
       treeBeforeFocus.current = null;
       showEveryone();
-    } else if (!familyFocusId && !expandAll) {
+    } else if (!familyFocusId && !expandAll && !expandedSide) {
       const plan = planReveal(data, person.id, filter);
       if (plan.branches.size || plan.families.size) {
         setOpenBranches((current) => new Set([...current, ...plan.branches]));
@@ -244,10 +270,15 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   }
 
   function changeFilter(next: FilterId) {
+    if (next === "sammy" || next === "frasier") {
+      expandSide(next);
+      return;
+    }
     setFamilyFocusId(null);
     setFocusTrail([]);
     treeBeforeFocus.current = null;
     setFilter(next);
+    setExpandedSide(null);
     setExpandAll(next === "all");
     setOpenBranches(new Set());
     setOpenFamilies(new Set());
@@ -417,6 +448,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             openBranches={openBranches}
             openFamilies={openFamilies}
             expandAll={expandAll}
+            expandedSide={expandedSide}
             onToggleBranch={toggleBranch}
             onToggleFamily={toggleFamily}
             onExpandAll={() => {
@@ -426,6 +458,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
               showEveryone();
               tapFeedback();
             }}
+            onExpandSide={expandSide}
             onCollapse={collapseTree}
             onOpen={openPerson}
             onFocus={enterFamilyFocus}
