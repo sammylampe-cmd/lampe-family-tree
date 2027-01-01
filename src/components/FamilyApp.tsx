@@ -174,6 +174,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   }
 
   function expandSide(side: SideId) {
+    if (expandedSide === side) return;
     if (!expandAll && !expandedSide) {
       compactView.current = { branches: new Set(openBranches), families: new Set(openFamilies) };
     }
@@ -185,6 +186,24 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     setExpandAll(false);
     setOpenBranches(new Set());
     setOpenFamilies(new Set());
+    tapFeedback();
+  }
+
+  function expandSelectedSide() {
+    setFamilyFocusId(null);
+    setFocusTrail([]);
+    treeBeforeFocus.current = null;
+    setExpandAll(true);
+    setOpenBranches(new Set());
+    setOpenFamilies(new Set());
+    tapFeedback();
+  }
+
+  function collapseSelectedSide() {
+    setExpandAll(false);
+    setOpenBranches(new Set());
+    setOpenFamilies(new Set());
+    setFocusId(null);
     tapFeedback();
   }
 
@@ -255,8 +274,8 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
       setFocusTrail([]);
       treeBeforeFocus.current = null;
       showEveryone();
-    } else if (!familyFocusId && !expandAll && !expandedSide) {
-      const plan = planReveal(data, person.id, filter);
+    } else if (!familyFocusId && !expandAll) {
+      const plan = planReveal(data, person.id, filter, expandedSide);
       if (plan.branches.size || plan.families.size) {
         setOpenBranches((current) => new Set([...current, ...plan.branches]));
         setOpenFamilies((current) => new Set([...current, ...plan.families]));
@@ -452,6 +471,10 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             onToggleBranch={toggleBranch}
             onToggleFamily={toggleFamily}
             onExpandAll={() => {
+              if (expandedSide) {
+                expandSelectedSide();
+                return;
+              }
               setFamilyFocusId(null);
               setFocusTrail([]);
               treeBeforeFocus.current = null;
@@ -459,7 +482,10 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
               tapFeedback();
             }}
             onExpandSide={expandSide}
-            onCollapse={collapseTree}
+            onCollapse={() => {
+              if (expandedSide) collapseSelectedSide();
+              else collapseTree();
+            }}
             onOpen={openPerson}
             onFocus={enterFamilyFocus}
             onShowEveryone={leaveFamilyFocus}

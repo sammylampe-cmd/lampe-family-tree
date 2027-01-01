@@ -88,7 +88,13 @@ export function TreeCanvas({
     () =>
       familyFocusId
         ? layoutFocus(data, familyFocusId, includeRing)
-        : layoutTree(data, { filter, openBranches, openFamilies, showEveryone: expandAll, side: expandedSide }),
+        : layoutTree(data, {
+            filter,
+            openBranches,
+            openFamilies,
+            showEveryone: expandAll,
+            side: expandedSide,
+          }),
     [data, filter, openBranches, openFamilies, expandAll, expandedSide, familyFocusId, includeRing],
   );
   const peopleById = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
@@ -292,7 +298,7 @@ export function TreeCanvas({
 
   useEffect(() => {
     if (familyFocusId) fitFocus();
-    else if (expandAll || expandedSide) fitAll();
+    else if (expandAll) fitAll();
     else centerOn(null);
     // Recenter when the filter, expanded layout, family focus, or peek card changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -307,7 +313,7 @@ export function TreeCanvas({
   useEffect(() => {
     const opened = [...openBranches].find((branch) => !seenBranches.current.has(branch));
     seenBranches.current = openBranches;
-    if (expandAll || expandedSide || seenExpand.current !== expandAll) {
+    if (expandAll || seenExpand.current !== expandAll) {
       seenExpand.current = expandAll;
       return;
     }
@@ -508,7 +514,22 @@ export function TreeCanvas({
     <div className="tree-stage">
       {familyFocusId ? null : (
         <div className="branch-strip" aria-label="Family branches">
-          {expandAll || expandedSide ? (
+          {expandedSide ? (
+            <span className="chip active side-state" role="status">
+              {expandedSide === "sammy" ? "Sammy's side" : "Frasier's side"} · {expandAll ? "Expanded" : "Collapsed"}
+            </span>
+          ) : null}
+          {expandedSide ? (
+            expandAll ? (
+              <button type="button" className="chip active" onClick={onCollapse}>
+                Collapse all
+              </button>
+            ) : (
+              <button type="button" className="chip" onClick={onExpandAll}>
+                Expand all
+              </button>
+            )
+          ) : expandAll ? (
             <button type="button" className="chip active" onClick={onCollapse}>
               Collapse
             </button>
@@ -517,6 +538,19 @@ export function TreeCanvas({
               Expand all
             </button>
           )}
+          {expandedSide
+            ? layout.clusters.map((cluster) => (
+                <button
+                  key={cluster.id}
+                  type="button"
+                  className={`chip ${cluster.open ? "active" : ""}`}
+                  data-branch={cluster.id}
+                  onClick={() => onToggleBranch(cluster.id)}
+                >
+                  {cluster.open && cluster.hiddenCount === 0 ? `Hide ${cluster.id}` : cluster.label}
+                </button>
+              ))
+            : null}
           <button
             type="button"
             className={`chip ${expandedSide === "sammy" ? "active" : ""}`}
@@ -531,17 +565,19 @@ export function TreeCanvas({
           >
             Frasier&apos;s side
           </button>
-          {layout.clusters.map((cluster) => (
-            <button
-              key={cluster.id}
-              type="button"
-              className={`chip ${cluster.open ? "active" : ""}`}
-              data-branch={cluster.id}
-              onClick={() => onToggleBranch(cluster.id)}
-            >
-              {cluster.open && cluster.hiddenCount === 0 ? `Hide ${cluster.id}` : cluster.label}
-            </button>
-          ))}
+          {expandedSide
+            ? null
+            : layout.clusters.map((cluster) => (
+                <button
+                  key={cluster.id}
+                  type="button"
+                  className={`chip ${cluster.open ? "active" : ""}`}
+                  data-branch={cluster.id}
+                  onClick={() => onToggleBranch(cluster.id)}
+                >
+                  {cluster.open && cluster.hiddenCount === 0 ? `Hide ${cluster.id}` : cluster.label}
+                </button>
+              ))}
         </div>
       )}
       <div
@@ -657,8 +693,8 @@ export function TreeCanvas({
           <button
             className="icon-btn"
             type="button"
-            onClick={() => (familyFocusId ? fitFocus() : expandAll || expandedSide ? fitAll() : centerOn(null))}
-            aria-label={familyFocusId ? "Center the focused family" : expandAll || expandedSide ? "Fit the whole tree" : "Center on Brooks and Lottie"}
+            onClick={() => (familyFocusId ? fitFocus() : expandAll ? fitAll() : centerOn(null))}
+            aria-label={familyFocusId ? "Center the focused family" : expandAll ? "Fit the whole tree" : "Center on Brooks and Lottie"}
           >
             <LocateIcon />
           </button>

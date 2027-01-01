@@ -74,18 +74,61 @@ const sammyLayout = layoutTree(data, {
   filter: "sammy",
   openBranches: new Set(),
   openFamilies: new Set(),
+  showEveryone: true,
   side: "sammy",
 });
 const frasierLayout = layoutTree(data, {
   filter: "frasier",
   openBranches: new Set(),
   openFamilies: new Set(),
+  showEveryone: true,
   side: "frasier",
 });
 if (sammyLayout.nodes.length !== sammySide.size) fail(`Sammy's side rendered ${sammyLayout.nodes.length}, expected ${sammySide.size}`);
 if (frasierLayout.nodes.length !== frasierSide.size) {
   fail(`Frasier's side rendered ${frasierLayout.nodes.length}, expected ${frasierSide.size}`);
 }
+
+const sammyCollapsed = layoutTree(data, {
+  filter: "sammy",
+  openBranches: new Set(),
+  openFamilies: new Set(),
+  side: "sammy",
+});
+const frasierCollapsed = layoutTree(data, {
+  filter: "frasier",
+  openBranches: new Set(),
+  openFamilies: new Set(),
+  side: "frasier",
+});
+if (sammyCollapsed.nodes.length >= sammySide.size) fail("Sammy's side collapsed view is not smaller than the expanded side");
+if (frasierCollapsed.nodes.length >= frasierSide.size) fail("Frasier's side collapsed view is not smaller than the expanded side");
+if (!sammyCollapsed.clusters.length) fail("Sammy's side collapsed view has no branch chips");
+if (!frasierCollapsed.clusters.length) fail("Frasier's side collapsed view has no branch chips");
+for (const id of ["I3", "I6", "I1", "I2", "I7"]) {
+  if (!sammyCollapsed.visibleIds.has(id)) fail(`Sammy's side collapsed view is missing ${id}`);
+}
+for (const id of ["I3", "I6", "I1", "I2", "I84"]) {
+  if (!frasierCollapsed.visibleIds.has(id)) fail(`Frasier's side collapsed view is missing ${id}`);
+}
+if (sammyCollapsed.visibleIds.has("I297") || frasierCollapsed.visibleIds.has("I297")) {
+  fail("Collapsed side views should start without Pamela");
+}
+if (sammyCollapsed.visibleIds.has("I85") || frasierCollapsed.visibleIds.has("I85")) {
+  fail("Collapsed side views should start without Forrest");
+}
+if (frasierCollapsed.visibleIds.has("I13")) fail("Frasier's side collapsed view should hide Bennett");
+if (!frasierLayout.visibleIds.has("I13")) fail("Frasier's side expanded view is missing Bennett");
+const frasierBranch = frasierCollapsed.clusters.find((cluster) => cluster.id === "Laviage / Nathan");
+if (!frasierBranch) fail("Frasier's side collapsed view is missing the Laviage / Nathan branch");
+const frasierOpened = layoutTree(data, {
+  filter: "frasier",
+  openBranches: new Set(["Laviage / Nathan"]),
+  openFamilies: new Set(),
+  side: "frasier",
+});
+if (!frasierOpened.visibleIds.has("I297")) fail("Opening Laviage / Nathan on Frasier's side did not reveal Pamela");
+if (frasierOpened.visibleIds.has("I7")) fail("Opening a Frasier-side branch crossed into Sammy's ancestry");
 
 for (const id of ["I3", "I6", "I1", "I2", "I7", "I10"]) {
   if (!sammySide.has(id)) fail(`Sammy's side is missing ${id}`);
@@ -108,3 +151,5 @@ if (!pamelaFocus.visibleIds.has("I30")) fail("Focus on Pamela does not show Patr
 console.log(`rendered nodes ${everyone.nodes.length} == ${expected} people`);
 console.log(`Sammy's side ${sammySide.size}`);
 console.log(`Frasier's side ${frasierSide.size}`);
+console.log(`Sammy's side collapsed ${sammyCollapsed.nodes.length}`);
+console.log(`Frasier's side collapsed ${frasierCollapsed.nodes.length}`);
