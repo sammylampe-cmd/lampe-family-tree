@@ -11,7 +11,7 @@
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190133",
       "confidence": "confirmed",
-      "primary": true
+      "primary": false
     },
     {
       "personIds": [
@@ -40,6 +40,19 @@
       "sourceUrl": "https://www.findagrave.com/memorial/139190133",
       "confidence": "confirmed",
       "primary": false
+    },
+    {
+      "personIds": [
+        "I17"
+      ],
+      "file": "gallery/I17-kolman-m-punkie-lampe-portrait-1940.webp",
+      "thumb": "avatar/I17-kolman-m-punkie-lampe-portrait-1940.webp",
+      "kind": "portrait",
+      "caption": "Baltimore City College yearbook, 1940",
+      "year": 1940,
+      "sourceUrl": "https://archive.org/details/greenbag1940balt",
+      "confidence": "confirmed",
+      "primary": true
     },
     {
       "personIds": [

@@ -354,9 +354,7 @@ export function normalizeTree(raw: RawTree): FamilyData {
     const wife =
       female && female.id !== husband
         ? female.id
-        : partners[1]?.id && partners[1].id !== husband
-          ? partners[1].id
-          : null;
+        : partners.find((person) => person.id !== husband)?.id ?? null;
     const confidences = [...partners, ...family.children.map((child) => peopleById.get(child.id))]
       .filter((person): person is Person => Boolean(person))
       .map((person) => person.confidence);

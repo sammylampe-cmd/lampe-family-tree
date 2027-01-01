@@ -2,10 +2,10 @@
   "title": "Lampe and Lipton-Weisz Family Tree",
   "updated": "Jan 1, 2027",
   "counts": {
-    "people": 524,
+    "people": 533,
     "generations": 8,
-    "confirmed": 447,
-    "probable": 72,
+    "confirmed": 454,
+    "probable": 74,
     "possible": 5
   },
   "people": [
@@ -468,7 +468,7 @@
     {
       "id": "I85",
       "name": "Forrest Lipton",
-      "relationship": "Daughter of Bobby Lipton; sister of Frasier Sterling (Lipton) Lampe",
+      "relationship": "Daughter of Bobby Lipton and Lisa (Weisz) Lipton; sister of Frasier Sterling (Lipton) Lampe",
       "generation": 2,
       "side": "frasier",
       "branch": "Lipton / Weisz",
@@ -491,6 +491,10 @@
           {
             "id": "I84",
             "type": "parent"
+          },
+          {
+            "id": "I14",
+            "type": "biological"
           }
         ],
         "children": [],
@@ -1062,7 +1066,7 @@
     {
       "id": "I14",
       "name": "Lisa (Weisz) Lipton",
-      "relationship": "Mother of Frasier Sterling (Lipton) Lampe; daughter of Robert Alan Weisz and Harriet Weisz",
+      "relationship": "Mother of Frasier Sterling (Lipton) Lampe and Forrest Lipton; daughter of Robert Alan Weisz and Harriet Weisz",
       "generation": 3,
       "side": "frasier",
       "branch": "Weisz / Laviage",
@@ -1094,6 +1098,10 @@
         "children": [
           {
             "id": "I6",
+            "type": "biological"
+          },
+          {
+            "id": "I85",
             "type": "biological"
           }
         ],
@@ -1370,10 +1378,26 @@
         {
           "label": "Baltimore Hebrew Cemetery Lampe Burials",
           "url": "https://www.findagrave.com/cemetery/80730/memorial-search?firstName=&lastName=Lampe&includeMaidenName=true"
+        },
+        {
+          "label": "Find a Grave #139190133 (Kolman M. Lampe)",
+          "url": "https://www.findagrave.com/memorial/139190133/kolman_m-lampe"
+        },
+        {
+          "label": "Find a Grave #139190136 (Samuel H. Lampe)",
+          "url": "https://www.findagrave.com/memorial/139190136/samuel-h.-lampe"
+        },
+        {
+          "label": "Baltimore City College, The Green Bag, 1940",
+          "url": "https://archive.org/details/greenbag1940balt"
+        },
+        {
+          "label": "National Archives, World War II Army Enlistment Records (likely)",
+          "url": "https://aad.archives.gov/aad/record-detail.jsp?dt=893&mtch=2&cat=WR26&tf=F&sc=24994,24995,24996,24998,24997,24993,24981,24983&q=LAMPE+K&bc=sl,fd&rpp=10&pg=1&rid=4032340&rlst=4032340,1090795"
         }
       ],
-      "story": "Known to family as 'Punkie.' Died young at age 33 in Baltimore, when David Ira Lampe was just under three years old.",
-      "bio": "Kolman M. 'Punkie' Lampe was born in 1923 in Baltimore, Maryland, the son of Samuel H. Lampe and Ethel Mopsikov. He married Myra Irene Baker and had two children, David Ira and Eileen, building his young family in Baltimore. Kolman died tragically young on April 11, 1956, at age 33, when his son David was not yet three years old. He is buried at Baltimore Hebrew Cemetery."
+      "story": "Known as \"Punkie\". Baltimore City College class of 1940; he likely entered the U.S. Army in 1943. His last address was 5609 Belle Avenue in Baltimore.",
+      "bio": "Kolman M. Lampe, known as \"Punkie\" and also recorded as Kalman, was born in 1923, likely in Baltimore, and was the son of Samuel H. Lampe and Ethel (Mopsikov) Lampe. He attended Baltimore City College with the class of 1940, taking the Academic Course and playing class basketball and softball; his yearbook plan was \"To study pharmacy.\" He likely entered the U.S. Army as a Private in Baltimore on February 22, 1943, during World War II. He married Myra Irene Baker, and they had two children, Eileen and David Ira Lampe. Kolman died on April 11, 1956, in Baltimore, when his last address was 5609 Belle Avenue, and is buried at Baltimore Hebrew Cemetery."
     },
     {
       "id": "I18",
@@ -1429,6 +1453,10 @@
         {
           "label": "Ethel Mopsikov Lampe (1887-1934)",
           "url": "https://www.findagrave.com/memorial/139190130/ethel-lampe"
+        },
+        {
+          "label": "Find a Grave #255598336 (Irving R. Lampe)",
+          "url": "https://www.findagrave.com/memorial/255598336/irving_r-lampe"
         }
       ],
       "story": null,
@@ -3629,6 +3657,10 @@
         {
           "label": "Death notice of Ethel Mopsikov Lampe, October 1934 (Find a Grave #139190130 photo)",
           "url": "https://www.findagrave.com/memorial/139190130/ethel-lampe"
+        },
+        {
+          "label": "Find a Grave #139190136 (Samuel H. Lampe)",
+          "url": "https://www.findagrave.com/memorial/139190136/samuel-h.-lampe"
         }
       ],
       "story": null,
@@ -3656,7 +3688,12 @@
         "burial": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA"
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I531",
+            "type": "parent"
+          }
+        ],
         "children": [
           {
             "id": "I19",
@@ -3698,11 +3735,15 @@
         {
           "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
           "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Find a Grave #278352792 (Abraham B. Baker)",
+          "url": "https://www.findagrave.com/memorial/278352792/abraham-b-baker"
         }
       ],
       "story": "Immigration: Abraham B. Baker was born 8 January 1895. No record found states whether he was born in the United States or abroad, and no passenger manifest or naturalization record was tied to him.",
       "immigration": "Abraham B. Baker was born 8 January 1895. No record found states whether he was born in the United States or abroad, and no passenger manifest or naturalization record was tied to him.",
-      "bio": "Abraham B. 'Abe' Baker was born on January 8, 1895, and made his early married life in Norfolk, Virginia, with his wife, Sarah Garonsky (Garron). Their daughter Myra Irene was born in Norfolk in 1924, and the family later moved to Baltimore, Maryland. Abe died on February 8, 1963, at age 68, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore. Abe and Sarah had three children: Myra, Harriet, and Gilbert."
+      "bio": "Abraham B. 'Abe' Baker was born on January 8, 1895, and made his early married life in Norfolk, Virginia, with his wife, Sarah Garonsky (Garron). Their daughter Myra Irene was born in Norfolk in 1924, and the family later moved to Baltimore, Maryland. Abe died on February 8, 1963, at age 68, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore. Abe and Sarah had three children: Myra, Harriet, and Gilbert. His gravestone names his father as Meyer Aaron."
     },
     {
       "id": "I47",
@@ -3726,7 +3767,12 @@
         "burial": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA"
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I532",
+            "type": "parent"
+          }
+        ],
         "children": [
           {
             "id": "I19",
@@ -3770,11 +3816,15 @@
         {
           "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
           "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Find a Grave #278352933 (Sarah R. Baker)",
+          "url": "https://www.findagrave.com/memorial/278352933/sarah-r-baker"
         }
       ],
       "story": "Immigration: Sarah R. (Garonsky / Garron) Baker was born in 1901, in Norfolk, Virginia, on the available family records. No immigration record was tied to her or to her parents.",
       "immigration": "Sarah R. (Garonsky / Garron) Baker was born in 1901, in Norfolk, Virginia, on the available family records. No immigration record was tied to her or to her parents.",
-      "bio": "Sarah R. Garonsky (also recorded as Garron) was born in 1901 in Norfolk, Virginia, and married Abraham B. 'Abe' Baker. After their daughter Myra Irene was born in Norfolk in 1924, the family relocated to Baltimore, Maryland. Sarah outlived Abe by more than two decades, dying on March 2, 1984, at age 82, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore. She and Abe had three children: Myra, Harriet, and Gilbert. Her sister was Helen (Garonsky) Levin."
+      "bio": "Sarah R. Garonsky (also recorded as Garron) was born in 1901 in Norfolk, Virginia, and married Abraham B. 'Abe' Baker. After their daughter Myra Irene was born in Norfolk in 1924, the family relocated to Baltimore, Maryland. Sarah outlived Abe by more than two decades, dying on March 2, 1984, at age 82, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore. She and Abe had three children: Myra, Harriet, and Gilbert. Her sister was Helen (Garonsky) Levin. Her gravestone names her father as Aryeh Leib."
     },
     {
       "id": "I48",
@@ -4027,7 +4077,16 @@
         "burial": "United Hebrew Cemetery, Halethorpe, Maryland, USA (Sec L Plot 37)"
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I526",
+            "type": "parent"
+          },
+          {
+            "id": "I527",
+            "type": "parent"
+          }
+        ],
         "children": [
           {
             "id": "I23",
@@ -4069,11 +4128,15 @@
         {
           "label": "David Finifter (1892-1966) & Malka \"Mildred\" (Yankelovich/Jacobs) Finifter (1893-1972)",
           "url": "https://ancestors.familysearch.org/en/G64K-B77/david-finifter-1892-1966"
+        },
+        {
+          "label": "Find a Grave #147060860 (Malka \"Mildred\" Finifter)",
+          "url": "https://www.findagrave.com/memorial/147060860/mildred_malkia-finifter"
         }
       ],
       "story": "Immigration: No birthplace, passenger manifest, or naturalization record was found for Malka \"Mildred\" (Yankelovich / Jacobs) Finifter.",
       "immigration": "No birthplace, passenger manifest, or naturalization record was found for Malka \"Mildred\" (Yankelovich / Jacobs) Finifter.",
-      "bio": "Malka 'Mildred' Yankelovich (also recorded as Jacobs) was born on February 14, 1893, and married David Finifter. After living in Massachusetts around 1920, she and David settled in Baltimore, Maryland, where they raised their children Rose, Morton Benjamin, Irv, and Ethel Lee. Mildred died on January 15, 1972, at age 78, and is buried at United Hebrew Cemetery in Halethorpe, Maryland."
+      "bio": "Malka 'Mildred' Yankelovich (also recorded as Jacobs) was born on February 14, 1893, and married David Finifter. After living in Massachusetts around 1920, she and David settled in Baltimore, Maryland, where they raised their children Rose, Morton Benjamin, Irv, and Ethel Lee. Mildred died on January 15, 1972, at age 78, and is buried at United Hebrew Cemetery in Halethorpe, Maryland. She was the daughter of Isaac Leizer Yankelovich Jacobs and Anna Davidzon Jacobs."
     },
     {
       "id": "I52",
@@ -5583,7 +5646,12 @@
         "burial": "Adas Israel Cemetery, Washington, District of Columbia, USA"
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I534",
+            "type": "parent"
+          }
+        ],
         "children": [
           {
             "id": "I45",
@@ -5613,21 +5681,25 @@
         {
           "label": "Mopsikov Burials",
           "url": "https://www.findagrave.com/memorial/127252164/jacob_israel-mopsikov"
+        },
+        {
+          "label": "Find a Grave #241804339 (Rebecca Mopsikov)",
+          "url": "https://www.findagrave.com/memorial/241804339/rebecca-mopsikov"
         }
       ],
       "story": "Immigration: No passenger manifest or naturalization record was found for Rebecca Mopsikov. She died in Washington, DC, in 1896.",
       "immigration": "No passenger manifest or naturalization record was found for Rebecca Mopsikov. She died in Washington, DC, in 1896.",
-      "bio": "Rebecca Mopsikov was born in 1851 and was the wife of Kalmen Mopsikov and mother of Ethel (Mopsikov) Lampe, who was born in Washington, DC, in 1887. Rebecca died in Washington, DC, on June 13, 1896, at about age 45, and is buried at Adas Israel Cemetery."
+      "bio": "Rebecca Mopsikov was born in 1851 and was the wife of Kalmen Mopsikov and mother of Ethel (Mopsikov) Lampe, who was born in Washington, DC, in 1887. Rebecca died in Washington, DC, on June 13, 1896, at about age 45, and is buried at Adas Israel Cemetery. Her memorial names her father as Sholom Pinchas."
     },
     {
       "id": "I71",
       "name": "Gershon Sibel",
-      "relationship": "Possible father of Samuel Sibel",
+      "relationship": "Likely brother of Jacob Sibel; son of Avraham Aba Soybel (likely)",
       "generation": 6,
       "side": "sammy",
       "branch": "Sibel / Caplan",
       "sex": "M",
-      "direct": true,
+      "direct": false,
       "living": false,
       "dates": {
         "display": "d. 6 Nov 1928",
@@ -5641,10 +5713,17 @@
         "burial": "Hebrew Mt. Carmel Cemetery, Baltimore, Sec 1-C Row 3 Lot 4"
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I533",
+            "type": "parent"
+          }
+        ],
         "children": [],
         "spouses": [],
-        "siblings": [],
+        "siblings": [
+          "I72"
+        ],
         "other": [],
         "namedAfter": [],
         "namesakes": []
@@ -5654,34 +5733,47 @@
         {
           "label": "Find a Grave (same cemetery as Samuel Sibel, one section over)",
           "url": null
+        },
+        {
+          "label": "Find a Grave #220338401 (Gershon Sibel)",
+          "url": "https://www.findagrave.com/memorial/220338401/gershon-sibel"
+        },
+        {
+          "label": "Find a Grave #229173436 (Jacob Sibel)",
+          "url": "https://www.findagrave.com/memorial/229173436"
         }
       ],
-      "story": null,
-      "bio": "Gershon Sibel lived in Baltimore, Maryland, and died on November 6, 1928. He is buried at Hebrew Mt. Carmel Cemetery in Baltimore, in a section close to Samuel Sibel's family plot, making him a possible father or older relative of Samuel Sibel."
+      "story": "Gershon Sibel is more likely the brother of Jacob Sibel, and therefore the uncle of Samuel Sibel, than the father of Samuel Sibel.",
+      "bio": "Gershon Sibel lived in Baltimore, Maryland, and died on November 6, 1928. He is buried at Hebrew Mt. Carmel Cemetery in Baltimore. His gravestone names his father as Avraham Aba. Gershon Sibel is more likely the brother of Jacob Sibel, and therefore the uncle of Samuel Sibel, than the father of Samuel Sibel."
     },
     {
       "id": "I72",
       "name": "Jacob Sibel",
-      "relationship": "Probable father of Samuel, Simcho, and Solomon Sibel",
+      "relationship": "Probable father of Samuel, Simcho, and Solomon Sibel; son of Avraham Aba Soybel",
       "generation": 6,
       "side": "sammy",
       "branch": "Sibel / Caplan",
       "sex": "M",
-      "direct": false,
+      "direct": true,
       "living": false,
       "dates": {
-        "display": null,
+        "display": "d. 9 Sep 1913",
         "birth": null,
-        "death": null
+        "death": "9 SEP 1913"
       },
       "places": {
-        "display": "Russian Empire / USSR",
+        "display": "Briceni, now Moldova (Briceni Jewish Cemetery)",
         "birth": null,
-        "death": null,
-        "burial": null
+        "death": "Briceni, now Moldova",
+        "burial": "Briceni Jewish Cemetery, Briceni, now Moldova"
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I533",
+            "type": "parent"
+          }
+        ],
         "children": [
           {
             "id": "I48",
@@ -5705,7 +5797,9 @@
             "type": "spouse"
           }
         ],
-        "siblings": [],
+        "siblings": [
+          "I71"
+        ],
         "other": [],
         "namedAfter": [],
         "namesakes": []
@@ -5727,11 +5821,15 @@
         {
           "label": "Social Security applications of Samuel, Simcho, and Solomon Louis Sibel, SortedByName",
           "url": "https://sortedbyname.com/letter_s/sibel/index_2.html"
+        },
+        {
+          "label": "Find a Grave #229173436 (Jacob Sibel)",
+          "url": "https://www.findagrave.com/memorial/229173436"
         }
       ],
       "story": "Immigration: Named as the father of Samuel Sibel, who was born in the Russian Empire. No arrival record was found for Jacob Sibel.",
       "immigration": "Named as the father of Samuel Sibel, who was born in the Russian Empire. No arrival record was found for Jacob Sibel.",
-      "bio": "Jacob Sibel was the father of Samuel Sibel. The Social Security applications of Samuel, Simcho, and Solomon Louis Sibel each name their father as Jacob Sibel and their mother as Rivka (also written Rifka or Rebecca) Bernstein or Brunstein. Two of the sons were born in Britchany or Briceni, Bessarabia, now Briceni in Moldova."
+      "bio": "Jacob Sibel was the father of Samuel Sibel. The Social Security applications of Samuel, Simcho, and Solomon Louis Sibel each name their father as Jacob Sibel and their mother as Rivka (also written Rifka or Rebecca) Bernstein or Brunstein. Two of the sons were born in Britchany or Briceni, Bessarabia, now Briceni in Moldova. Jacob was the son of Avraham Aba Soybel. He died on September 9, 1913, in Briceni, now Moldova, and is buried at Briceni Jewish Cemetery. His memorial identifies Gershon Sibel as his brother (likely)."
     },
     {
       "id": "I73",
@@ -5741,7 +5839,7 @@
       "side": "sammy",
       "branch": "Sibel / Caplan",
       "sex": "F",
-      "direct": false,
+      "direct": true,
       "living": false,
       "dates": {
         "display": null,
@@ -24986,7 +25084,7 @@
       "side": "frasier",
       "branch": "Laviage / Nathan",
       "sex": "M",
-      "direct": false,
+      "direct": true,
       "living": false,
       "dates": {
         "display": null,
@@ -25040,7 +25138,7 @@
       "side": "frasier",
       "branch": "Laviage / Nathan",
       "sex": "F",
-      "direct": false,
+      "direct": true,
       "living": false,
       "dates": {
         "display": null,
@@ -25094,7 +25192,7 @@
       "side": "frasier",
       "branch": "Laviage / Nathan",
       "sex": "M",
-      "direct": false,
+      "direct": true,
       "living": false,
       "dates": {
         "display": null,
@@ -25140,7 +25238,7 @@
       "side": "frasier",
       "branch": "Laviage / Harr",
       "sex": "M",
-      "direct": false,
+      "direct": true,
       "living": false,
       "dates": {
         "display": null,
@@ -25190,7 +25288,7 @@
       "side": "frasier",
       "branch": "Laviage / Harr",
       "sex": "M",
-      "direct": false,
+      "direct": true,
       "living": false,
       "dates": {
         "display": null,
@@ -27203,7 +27301,7 @@
       "id": "I455",
       "name": "Sidney Lampe",
       "middleName": null,
-      "relationship": "Son of Samuel H. and Ethel (Mopsikov) Lampe; brother of Kolman M. Lampe; great-granduncle of Sammy",
+      "relationship": "Son of Samuel H. and Ethel (Mopsikov) Lampe; brother of Kolman M. Lampe; great-granduncle of Sammy; living in Los Angeles in 1956",
       "generation": 4,
       "side": "sammy",
       "branch": "Lampe / Mopsikov",
@@ -27254,10 +27352,14 @@
         {
           "label": "Death notice of Samuel H. Lampe, June 1970 (Find a Grave #139190136 photo)",
           "url": "https://www.findagrave.com/memorial/139190136/samuel-h.-lampe"
+        },
+        {
+          "label": "Find a Grave #139190133 (Kolman M. Lampe)",
+          "url": "https://www.findagrave.com/memorial/139190133/kolman_m-lampe"
         }
       ],
       "story": null,
-      "bio": "Sidney Lampe was a son of Samuel H. Lampe and Ethel (Mopsikov) Lampe. Ethel's October 1934 death notice names him among the children injured in an automobile accident that August, and Samuel's June 1970 death notice lists \"the late Sidney\" among his children, so Sidney died before June 1970."
+      "bio": "Sidney Lampe was a son of Samuel H. Lampe and Ethel (Mopsikov) Lampe. Ethel's October 1934 death notice names him among the children injured in an automobile accident that August, and Samuel's June 1970 death notice lists \"the late Sidney\" among his children, so Sidney died before June 1970. In April 1956, when Kolman died, Sidney was living in Los Angeles, California."
     },
     {
       "id": "I456",
@@ -27331,6 +27433,10 @@
         {
           "label": "Social Security record of Abby Carolyn Phillips Blumenthal, SortedByName",
           "url": "https://sortedbyname.com/letter_l/lampe/index_69.html"
+        },
+        {
+          "label": "Find a Grave #139190133 (Kolman M. Lampe)",
+          "url": "https://www.findagrave.com/memorial/139190133/kolman_m-lampe"
         }
       ],
       "story": null,
@@ -27391,6 +27497,10 @@
         {
           "label": "Death notice of Samuel H. Lampe, June 1970 (Find a Grave #139190136 photo)",
           "url": "https://www.findagrave.com/memorial/139190136/samuel-h.-lampe"
+        },
+        {
+          "label": "Find a Grave #139190133 (Kolman M. Lampe)",
+          "url": "https://www.findagrave.com/memorial/139190133/kolman_m-lampe"
         }
       ],
       "story": null,
@@ -27400,7 +27510,7 @@
       "id": "I458",
       "name": "Rosemary Van Stone",
       "middleName": null,
-      "relationship": "Daughter of Samuel H. Lampe named in his 1970 death notice; mother not named",
+      "relationship": "Likely half-sister of Kolman M. Lampe; daughter of Samuel H. Lampe; mother not recorded",
       "generation": 4,
       "side": "sammy",
       "branch": "Lampe / Mopsikov",
@@ -27446,7 +27556,7 @@
         }
       ],
       "story": null,
-      "bio": "Rosemary Van Stone is named in Samuel H. Lampe's June 1970 death notice as one of his daughters, alongside Mrs. Reba Phillips and Mrs. Irene Epstein. Ethel's 1934 death notice does not name her, so which of Samuel's wives was her mother is not recorded."
+      "bio": "Rosemary Van Stone is named in Samuel H. Lampe's June 1970 death notice as one of his daughters, alongside Mrs. Reba Phillips and Mrs. Irene Epstein. Ethel's 1934 death notice does not name her, so which of Samuel's wives was her mother is not recorded. She is likely a half-sister of Kolman, since neither Ethel's 1934 death notice nor Kolman's 1956 death notice mentions her."
     },
     {
       "id": "I459",
@@ -31357,6 +31467,466 @@
         }
       ],
       "story": null
+    },
+    {
+      "id": "I526",
+      "name": "Isaac Leizer Yankelovich Jacobs",
+      "relationship": "Father of Malka \"Mildred\" (Yankelovich / Jacobs) Finifter",
+      "generation": 6,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": "1865 to 7 Jan 1925",
+        "birth": "1865",
+        "death": "7 JAN 1925"
+      },
+      "places": {
+        "display": "Pusalotas, Lithuania to Baltimore, Maryland, USA",
+        "birth": "Pusalotas, Lithuania",
+        "death": "Baltimore, Maryland, USA",
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I528",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I51",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I527",
+            "family": "F209",
+            "order": 1,
+            "marriage": null,
+            "type": "biological co-parent"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #147060860 (Malka \"Mildred\" Finifter)",
+          "url": "https://www.findagrave.com/memorial/147060860/mildred_malkia-finifter"
+        },
+        {
+          "label": "Find a Grave #81558398 (Isaac Leizer Yankelovich Jacobs)",
+          "url": "https://www.findagrave.com/memorial/81558398"
+        }
+      ],
+      "story": null,
+      "bio": "Isaac Leizer Yankelovich Jacobs was born in 1865 in Pusalotas, Lithuania, the son of Mordechai. He and Anna Davidzon Jacobs were the parents of Malka \"Mildred\" (Yankelovich / Jacobs) Finifter. He died on January 7, 1925, in Baltimore."
+    },
+    {
+      "id": "I527",
+      "name": "Anna Davidzon Jacobs",
+      "relationship": "Mother of Malka \"Mildred\" (Yankelovich / Jacobs) Finifter",
+      "generation": 6,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": "1864 to 11 Sep 1938",
+        "birth": "1864",
+        "death": "11 SEP 1938"
+      },
+      "places": {
+        "display": "Linkuva, Lithuania",
+        "birth": "Linkuva, Lithuania",
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I529",
+            "type": "parent"
+          },
+          {
+            "id": "I530",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I51",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I526",
+            "family": "F209",
+            "order": 1,
+            "marriage": null,
+            "type": "biological co-parent"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #147060860 (Malka \"Mildred\" Finifter)",
+          "url": "https://www.findagrave.com/memorial/147060860/mildred_malkia-finifter"
+        },
+        {
+          "label": "Find a Grave #81558396 (Anna Davidzon Jacobs)",
+          "url": "https://www.findagrave.com/memorial/81558396/anna-jacobs"
+        }
+      ],
+      "story": null,
+      "bio": "Anna Davidzon Jacobs was born in 1864 in Linkuva, Lithuania. Her inscription and memorials identify her father as David, and she was likely the daughter of David Lozer Davidzon and Hinde Davidzon. She and Isaac Leizer Yankelovich Jacobs were the parents of Malka \"Mildred\" (Yankelovich / Jacobs) Finifter. She died on September 11, 1938."
+    },
+    {
+      "id": "I528",
+      "name": "Mordechai",
+      "relationship": "Father of Isaac Leizer Yankelovich Jacobs",
+      "generation": 7,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I526",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #81558398 (Isaac Leizer Yankelovich Jacobs)",
+          "url": "https://www.findagrave.com/memorial/81558398"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I529",
+      "name": "David Lozer Davidzon",
+      "relationship": "Likely father of Anna Davidzon Jacobs",
+      "generation": 7,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": "1831 to 1875",
+        "birth": "1831",
+        "death": "1875"
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I527",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I530",
+            "family": "F211",
+            "order": 1,
+            "marriage": null,
+            "type": "biological co-parent"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "probable",
+      "sources": [
+        {
+          "label": "Find a Grave #81558396 (Anna Davidzon Jacobs)",
+          "url": "https://www.findagrave.com/memorial/81558396/anna-jacobs"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I530",
+      "name": "Hinde Davidzon",
+      "relationship": "Likely mother of Anna Davidzon Jacobs",
+      "generation": 7,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I527",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I529",
+            "family": "F211",
+            "order": 1,
+            "marriage": null,
+            "type": "biological co-parent"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "probable",
+      "sources": [
+        {
+          "label": "Find a Grave #81558396 (Anna Davidzon Jacobs)",
+          "url": "https://www.findagrave.com/memorial/81558396/anna-jacobs"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I531",
+      "name": "Meyer Aaron (Baker)",
+      "relationship": "Father of Abraham B. \"Abe\" Baker",
+      "generation": 6,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I46",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #278352792 (Abraham B. Baker)",
+          "url": "https://www.findagrave.com/memorial/278352792/abraham-b-baker"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I532",
+      "name": "Aryeh Leib (Garonsky)",
+      "relationship": "Father of Sarah R. (Garonsky / Garron) Baker",
+      "generation": 6,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I47",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #278352933 (Sarah R. Baker)",
+          "url": "https://www.findagrave.com/memorial/278352933/sarah-r-baker"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I533",
+      "name": "Avraham Aba Soybel",
+      "relationship": "Father of Jacob Sibel; likely father of Gershon Sibel",
+      "generation": 7,
+      "side": "sammy",
+      "branch": "Sibel / Caplan",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I72",
+            "type": "parent"
+          },
+          {
+            "id": "I71",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #229173436 (Jacob Sibel)",
+          "url": "https://www.findagrave.com/memorial/229173436"
+        },
+        {
+          "label": "Find a Grave #220338401 (Gershon Sibel)",
+          "url": "https://www.findagrave.com/memorial/220338401/gershon-sibel"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I534",
+      "name": "Sholom Pinchas (Mopsikov)",
+      "relationship": "Father of Rebecca Mopsikov",
+      "generation": 7,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I70",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #241804339 (Rebecca Mopsikov)",
+          "url": "https://www.findagrave.com/memorial/241804339/rebecca-mopsikov"
+        }
+      ],
+      "story": null
     }
   ],
   "families": [
@@ -31937,6 +32507,10 @@
         {
           "id": "I6",
           "type": "adoptive"
+        },
+        {
+          "id": "I85",
+          "type": "biological"
         }
       ],
       "marriage": null
@@ -31972,19 +32546,6 @@
       "children": [
         {
           "id": "I87",
-          "type": "parent"
-        }
-      ],
-      "marriage": null
-    },
-    {
-      "id": "F29",
-      "partners": [
-        "I84"
-      ],
-      "children": [
-        {
-          "id": "I85",
           "type": "parent"
         }
       ],
@@ -34529,6 +35090,103 @@
       "children": [
         {
           "id": "I525",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F209",
+      "partners": [
+        "I526",
+        "I527"
+      ],
+      "children": [
+        {
+          "id": "I51",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F210",
+      "partners": [
+        "I528"
+      ],
+      "children": [
+        {
+          "id": "I526",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F211",
+      "partners": [
+        "I529",
+        "I530"
+      ],
+      "children": [
+        {
+          "id": "I527",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F212",
+      "partners": [
+        "I531"
+      ],
+      "children": [
+        {
+          "id": "I46",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F213",
+      "partners": [
+        "I532"
+      ],
+      "children": [
+        {
+          "id": "I47",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F214",
+      "partners": [
+        "I533"
+      ],
+      "children": [
+        {
+          "id": "I72",
+          "type": "parent"
+        },
+        {
+          "id": "I71",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F215",
+      "partners": [
+        "I534"
+      ],
+      "children": [
+        {
+          "id": "I70",
           "type": "parent"
         }
       ],

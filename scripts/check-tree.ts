@@ -152,7 +152,7 @@ const marla = people.find((person) => person.id === "I86");
 if (marla?.displayName !== "Marla Cooper" || marla.profileName !== "Marla Cooper") {
   fail(`I86 should be Marla Cooper, found ${marla?.displayName ?? "missing"} / ${marla?.profileName ?? "missing"}`);
 }
-if (people.length !== 524) fail(`Expected 524 people, found ${people.length}`);
+if (people.length !== 533) fail(`Expected 533 people, found ${people.length}`);
 const justin = people.find((person) => person.id === "I520");
 const jackson = people.find((person) => person.id === "I521");
 const macie = people.find((person) => person.id === "I522");
@@ -234,6 +234,122 @@ for (const person of people) {
     fail(`${person.id} profile is missing middle name ${person.middleName}`);
   }
 }
+
+const forrest = people.find((person) => person.id === "I85");
+const lisa = people.find((person) => person.id === "I14");
+if (!forrest?.parentIds.includes("I84") || !forrest.parentIds.includes("I14")) {
+  fail("Forrest Lipton I85 should list Bobby Lipton and Lisa (Weisz) Lipton as parents");
+}
+if (!lisa?.childIds.includes("I85") || !lisa.childIds.includes("I6")) {
+  fail("Lisa (Weisz) Lipton I14 should list Frasier and Forrest as children");
+}
+if (forrest.relationship !== "Daughter of Bobby Lipton and Lisa (Weisz) Lipton; sister of Frasier Sterling (Lipton) Lampe") {
+  fail(`Forrest relationship is ${forrest.relationship}`);
+}
+if (lisa.relationship !== "Mother of Frasier Sterling (Lipton) Lampe and Forrest Lipton; daughter of Robert Alan Weisz and Harriet Weisz") {
+  fail(`Lisa relationship is ${lisa.relationship}`);
+}
+const forrestFocus = layoutFocus(data, "I27", true);
+if (!forrestFocus.visibleIds.has("I85")) fail("Focus on Harriet does not reach Forrest");
+
+const bennett = people.find((person) => person.id === "I13");
+const gershon = people.find((person) => person.id === "I71");
+const jacob = people.find((person) => person.id === "I72");
+const kolman = people.find((person) => person.id === "I17");
+const rosemary = people.find((person) => person.id === "I458");
+if (bennett?.directLine) fail("Bennett L. Rosenthal should stay off the direct line");
+if (gershon?.directLine) fail("Gershon Sibel should stay off the direct line");
+if (!jacob?.directLine) fail("Jacob Sibel should be on the direct line");
+if (!kolman?.bio?.includes("Kalman") || !kolman.bio?.includes("Baltimore City College")) {
+  fail("Kolman Lampe is missing the Kalman biography");
+}
+if (rosemary?.relationship !== "Likely half-sister of Kolman M. Lampe; daughter of Samuel H. Lampe; mother not recorded") {
+  fail(`Rosemary relationship is ${rosemary?.relationship}`);
+}
+const ancestors = ["I526", "I527", "I528", "I529", "I530", "I531", "I532", "I533", "I534"] as const;
+for (const id of ancestors) {
+  const person = people.find((item) => item.id === id);
+  if (!person?.directLine || person.side !== "sammy") fail(`${id} should be a direct Sammy-side ancestor`);
+  if (!sammySide.has(id)) fail(`Sammy's side is missing ${id}`);
+  if (frasierSide.has(id)) fail(`Frasier's side should not include ${id}`);
+}
+const direct = layoutTree(data, {
+  filter: "direct",
+  openBranches: new Set(),
+  openFamilies: new Set(),
+});
+for (const id of ancestors) {
+  if (!direct.visibleIds.has(id)) fail(`Direct line is missing ${id}`);
+}
+if (direct.visibleIds.has("I13") || direct.visibleIds.has("I71")) {
+  fail("Direct line includes Bennett or Gershon");
+}
+const mildred = people.find((person) => person.id === "I51");
+const isaac = people.find((person) => person.id === "I526");
+const avraham = people.find((person) => person.id === "I533");
+if (!mildred?.parentIds.includes("I526") || !mildred.parentIds.includes("I527")) {
+  fail("Mildred Finifter should list Isaac and Anna Jacobs as parents");
+}
+if (!isaac?.parentIds.includes("I528")) fail("Isaac Jacobs should list Mordechai as his father");
+if (!avraham?.childIds.includes("I72") || !avraham.childIds.includes("I71")) {
+  fail("Avraham Aba Soybel should be the father of Jacob and Gershon");
+}
+if (!sammyCollapsed.visibleIds.has("I526") || !sammyCollapsed.visibleIds.has("I533")) {
+  fail("Sammy's side collapsed view is missing the new top generations");
+}
+
+function assertExpandedLayout(label: string, layout: ReturnType<typeof layoutTree>) {
+  const nodes = new Map(layout.nodes.map((node) => [node.id, node]));
+  for (let i = 0; i < layout.nodes.length; i += 1) {
+    for (let j = i + 1; j < layout.nodes.length; j += 1) {
+      const left = layout.nodes[i];
+      const right = layout.nodes[j];
+      if (left.generation === right.generation && Math.abs(left.x - right.x) < 112) {
+        fail(`${label}: ${left.shortName} overlaps ${right.shortName}`);
+      }
+    }
+  }
+  const span = (ids: string[]) => {
+    const xs = ids.map((id) => nodes.get(id)?.x).filter((value): value is number => value != null);
+    return xs.length === ids.length ? Math.max(...xs) - Math.min(...xs) : null;
+  };
+  const mid = (ids: string[]) => {
+    const xs = ids.map((id) => nodes.get(id)?.x).filter((value): value is number => value != null);
+    return xs.length === ids.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : null;
+  };
+  if (nodes.has("I10") && nodes.has("I11") && nodes.has("I12")) {
+    const siblingSpan = span(["I10", "I11", "I12"]);
+    if (siblingSpan == null || siblingSpan > 500) fail(`${label}: Sibel siblings span ${siblingSpan}`);
+    const parentMid = mid(["I21", "I23"]);
+    const childMid = mid(["I10", "I11", "I12"]);
+    if (parentMid == null || childMid == null || Math.abs(parentMid - childMid) > 1200) {
+      fail(`${label}: Sidney and Ethel are not over the Sibel siblings`);
+    }
+  }
+  if (nodes.has("I7") && nodes.has("I10") && Math.abs((nodes.get("I7")?.x ?? 0) - (nodes.get("I10")?.x ?? 0)) > 220) {
+    fail(`${label}: David Lampe is not next to Karen Sibel`);
+  }
+  if (nodes.has("I57") && nodes.has("I55") && nodes.has("I61")) {
+    const siblingSpan = span(["I57", "I55", "I59", "I61", "I62", "I63", "I64"]);
+    if (siblingSpan == null || siblingSpan > 1800) fail(`${label}: Laviage siblings span ${siblingSpan}`);
+    const parentMid = mid(["I75", "I76"]);
+    const childMid = mid(["I57", "I55", "I59", "I61", "I62", "I63", "I64"]);
+    if (parentMid == null || childMid == null || Math.abs(parentMid - childMid) > 1400) {
+      fail(`${label}: Harry and Mary are not over the Laviage siblings`);
+    }
+  }
+  if (nodes.has("I85") && nodes.has("I84") && nodes.has("I14")) {
+    const parentMid = mid(["I84", "I14"]);
+    const childX = nodes.get("I85")?.x;
+    if (parentMid == null || childX == null || Math.abs(childX - parentMid) > 1400) {
+      fail(`${label}: Forrest is not under Bobby and Lisa`);
+    }
+  }
+}
+
+assertExpandedLayout("Sammy's side expanded", sammyLayout);
+assertExpandedLayout("Frasier's side expanded", frasierLayout);
+assertExpandedLayout("Everyone", everyone);
 
 console.log(`rendered nodes ${everyone.nodes.length} == ${expected} people`);
 console.log(`Sammy's side ${sammySide.size}`);

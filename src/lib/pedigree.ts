@@ -5,7 +5,8 @@ export const NODE_H = 124;
 
 const COUPLE_GAP = 42;
 const SIB_GAP = 26;
-const BLOCK_GAP = 78;
+const GROUP_GAP = 36;
+const BLOCK_GAP = 64;
 const MARGIN_X = 96;
 const BAR_LIFT = 28;
 
@@ -23,14 +24,20 @@ type FamilyUnit = {
   probable: boolean;
 };
 
-type Block = {
+type Group = {
   id: string;
-  members: string[];
-  anchor: number;
+  blood: string[];
+  row: string[];
   generation: number;
-  hostId: string | null;
+};
+
+type Cluster = {
+  id: string;
+  groupIds: string[];
+  row: string[];
+  generation: number;
   childIds: string[];
-  peopleWidth: number;
+  rowWidth: number;
   width: number;
   left: number;
 };
@@ -64,99 +71,45 @@ export function layoutPedigree(people: Person[], families: Family[], visible: Se
 
   const home = new Map<string, string>();
   const familiesOf = new Map<string, FamilyUnit[]>();
-  const unitById = new Map<string, FamilyUnit>();
+  const childrenOfFamily = new Map<string, string[]>();
   for (const unit of units) {
-    unitById.set(unit.id, unit);
     for (const partner of unit.partners) {
       const list = familiesOf.get(partner) ?? [];
       list.push(unit);
       familiesOf.set(partner, list);
     }
-    for (const child of unit.children) {
+    const kids = unit.children.filter((id) => visible.has(id));
+    childrenOfFamily.set(unit.id, kids);
+    for (const child of kids) {
       if (!home.has(child)) home.set(child, unit.id);
     }
   }
 
-  const generations = [...new Set([...visible].map((id) => byId.get(id)?.generation ?? 1))].sort((a, b) => b - a);
-  const blocksByGen = new Map<number, Block[]>();
-  const blockById = new Map<string, Block>();
+  const groups = buildGroups(visible, byId, home, childrenOfFamily, familiesOf);
+  let clusters = buildClusters(groups, familiesOf, byId);
+  linkChildren(clusters, groups, byId);
+  clusters = mergeParentClusters(clusters, groups, byId);
+  linkChildren(clusters, groups, byId);
 
-  for (const generation of generations) {
-    const members = [...visible].filter((id) => (byId.get(id)?.generation ?? 1) === generation);
-    const grouped = new Map<string, string[]>();
-    const inSiblingBlock = new Set<string>();
-    for (const id of members) {
-      const familyId = home.get(id);
-      if (!familyId) continue;
-      const list = grouped.get(familyId) ?? [];
-      list.push(id);
-      grouped.set(familyId, list);
-      inSiblingBlock.add(id);
-    }
-
-    const blocks: Block[] = [];
-    for (const [familyId, childIds] of grouped) {
-      const siblings = childIds
-        .map((id) => byId.get(id)!)
-        .sort(byBirth)
-        .map((person) => person.id);
-      blocks.push(makeBlock(familyId, siblings, generation));
-    }
-
-    const floaters = new Set(members.filter((id) => !inSiblingBlock.has(id)));
-    const used = new Set<string>();
-    for (const block of blocks) {
-      block.members = attachFloaters(block.members, floaters, used, familiesOf, byId);
-    }
-
-    const leftover = [...floaters].filter((id) => !used.has(id));
-    const leftoverSet = new Set(leftover);
-    for (const id of leftover) {
-      if (used.has(id)) continue;
-      const group = [id];
-      used.add(id);
-      for (let index = 0; index < group.length; index += 1) {
-        for (const unit of familiesOf.get(group[index]) ?? []) {
-          for (const partner of unit.partners) {
-            if (!leftoverSet.has(partner) || used.has(partner)) continue;
-            group.push(partner);
-            used.add(partner);
-          }
-        }
-      }
-      const ordered = orderHousehold(group, byId, familiesOf);
-      const unit = (familiesOf.get(id) ?? []).find((family) => family.partners.some((partner) => partner !== id && group.includes(partner)));
-      blocks.push(makeBlock(`root-${unit?.id ?? id}`, ordered, generation));
-    }
-
-    joinCrossMarriages(blocks, familiesOf, home, byId);
-    for (const block of blocks) {
-      block.members = faceJoins(block, blocks, familiesOf, home);
-    }
-    const live = blocks.filter((block) => block.members.length);
-    for (const block of live) {
-      block.peopleWidth = packedWidth(block.members, familiesOf);
-      blockById.set(block.id, block);
-    }
-    blocksByGen.set(generation, live);
-  }
-
-  assignHosts(blocksByGen, generations, unitById, home, blockById);
-  for (const generation of [...generations].reverse()) {
-    for (const block of blocksByGen.get(generation) ?? []) {
-      block.width = measureBlock(block, blockById, unitById, familiesOf);
-    }
-  }
-
+  const generations = [...new Set([...clusters.values()].map((cluster) => cluster.generation))].sort((a, b) => b - a);
   const x = new Map<string, number>();
-  placeGenerations(blocksByGen, generations, unitById, blockById, familiesOf, x, byId);
-  separatePeople(blocksByGen, generations, x, familiesOf);
+  placeGenerations(clusters, groups, generations, familiesOf, byId, home, x);
+  separatePeople(groups, generations, familiesOf, x);
+  gatherSplitChildren(groups, familiesOf, byId, x);
+  separatePeople(groups, generations, familiesOf, x);
+  seatNearbySpouses(groups, generations, familiesOf, byId, x);
+  separatePeople(groups, generations, familiesOf, x);
+  seatLoneAncestors(groups, byId, x);
+  separatePeople(groups, generations, familiesOf, x);
+
+  for (const id of visible) {
+    if (!x.has(id)) x.set(id, 0);
+  }
 
   let minX = Infinity;
   let maxX = -Infinity;
   for (const id of visible) {
-    const value = x.get(id);
-    if (value == null) continue;
+    const value = x.get(id) ?? 0;
     minX = Math.min(minX, value - NODE_W / 2);
     maxX = Math.max(maxX, value + NODE_W / 2);
   }
@@ -175,16 +128,78 @@ export function layoutPedigree(people: Person[], families: Family[], visible: Se
   };
 }
 
-function makeBlock(id: string, members: string[], generation: number): Block {
-  return { id, members, anchor: 0, generation, hostId: null, childIds: [], peopleWidth: 0, width: 0, left: Number.NaN };
+function buildGroups(
+  visible: Set<string>,
+  byId: Map<string, Person>,
+  home: Map<string, string>,
+  childrenOfFamily: Map<string, string[]>,
+  familiesOf: Map<string, FamilyUnit[]>,
+) {
+  const groups = new Map<string, Group>();
+  const placed = new Set<string>();
+  for (const [familyId, children] of childrenOfFamily) {
+    const blood = children
+      .filter((id) => home.get(id) === familyId && visible.has(id))
+      .map((id) => byId.get(id)!)
+      .sort(byBirth)
+      .map((person) => person.id);
+    if (!blood.length) continue;
+    const group: Group = { id: familyId, blood, row: [], generation: byId.get(blood[0])?.generation ?? 1 };
+    groups.set(group.id, group);
+    for (const id of blood) placed.add(id);
+  }
+
+  const bloodIds = new Set(placed);
+  const attached = new Set(bloodIds);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const id of visible) {
+      if (attached.has(id)) continue;
+      if ((familiesOf.get(id) ?? []).some((unit) => unit.partners.some((partner) => partner !== id && attached.has(partner)))) {
+        attached.add(id);
+        grew = true;
+      }
+    }
+  }
+  const leftovers = [...visible].filter((id) => !attached.has(id));
+  const leftoverSet = new Set(leftovers);
+  const used = new Set<string>();
+  for (const id of leftovers) {
+    if (used.has(id)) continue;
+    const blood = [id];
+    used.add(id);
+    for (let index = 0; index < blood.length; index += 1) {
+      for (const unit of familiesOf.get(blood[index]) ?? []) {
+        for (const partner of unit.partners) {
+          if (!leftoverSet.has(partner) || used.has(partner) || bloodIds.has(partner)) continue;
+          blood.push(partner);
+          used.add(partner);
+        }
+      }
+    }
+    const ordered = orderRoot(blood, byId, familiesOf);
+    const group: Group = {
+      id: `root-${ordered[0]}`,
+      blood: ordered,
+      row: [],
+      generation: byId.get(ordered[0])?.generation ?? 1,
+    };
+    groups.set(group.id, group);
+    for (const member of ordered) placed.add(member);
+  }
+
+  const bloodIdsAll = new Set<string>();
+  for (const group of groups.values()) for (const id of group.blood) bloodIdsAll.add(id);
+  const claimed = new Set(bloodIdsAll);
+  for (const group of groups.values()) group.row = attachSpouses(group.blood, familiesOf, byId, bloodIdsAll, claimed);
+  return groups;
 }
 
-function orderHousehold(ids: string[], byId: Map<string, Person>, familiesOf: Map<string, FamilyUnit[]>) {
+function orderRoot(ids: string[], byId: Map<string, Person>, familiesOf: Map<string, FamilyUnit[]>) {
   if (ids.length <= 2) return orderCouple(ids, byId);
-  const anchor = ids.find((id) => (familiesOf.get(id) ?? []).filter((unit) => unit.partners.some((partner) => partner !== id && ids.includes(partner))).length > 1) ?? ids[0];
-  const spouses = ids
-    .filter((id) => id !== anchor)
-    .sort((a, b) => marriageOrder(byId.get(anchor), a) - marriageOrder(byId.get(anchor), b) || a.localeCompare(b));
+  const anchor = ids.find((id) => (familiesOf.get(id) ?? []).some((unit) => unit.partners.some((partner) => partner !== id && ids.includes(partner)))) ?? ids[0];
+  const spouses = ids.filter((id) => id !== anchor).sort((a, b) => marriageOrder(byId.get(anchor), a) - marriageOrder(byId.get(anchor), b) || a.localeCompare(b));
   if (!spouses.length) return [anchor];
   return [spouses[0], anchor, ...spouses.slice(1)];
 }
@@ -199,368 +214,1060 @@ function orderCouple(ids: string[], byId: Map<string, Person>) {
   });
 }
 
-function attachFloaters(
-  siblings: string[],
-  floaters: Set<string>,
-  used: Set<string>,
+function attachSpouses(
+  blood: string[],
   familiesOf: Map<string, FamilyUnit[]>,
   byId: Map<string, Person>,
+  bloodIds: Set<string>,
+  claimed: Set<string>,
 ) {
-  const members: string[] = [];
-  for (const sibling of siblings) {
-    const spouses = [...floaters]
-      .filter((id) => !used.has(id) && married(familiesOf, sibling, id))
-      .sort((a, b) => marriageOrder(byId.get(sibling), a) - marriageOrder(byId.get(sibling), b) || a.localeCompare(b));
+  const row: string[] = [];
+  const attachBeside = (personId: string) => {
+    const spouses = [...(familiesOf.get(personId) ?? [])]
+      .flatMap((unit) => unit.partners.filter((id) => id !== personId))
+      .filter((id) => !bloodIds.has(id) && !claimed.has(id))
+      .sort((a, b) => marriageOrder(byId.get(personId), a) - marriageOrder(byId.get(personId), b) || a.localeCompare(b));
+    return spouses;
+  };
+  for (const sibling of blood) {
+    const spouses = attachBeside(sibling);
     if (spouses.length === 1) {
       const spouse = spouses[0];
-      const spouseOnLeft = byId.get(spouse)?.sex === "M" && byId.get(sibling)?.sex !== "M";
-      if (spouseOnLeft) members.push(spouse, sibling);
-      else members.push(sibling, spouse);
+      const siblingIndex = blood.indexOf(sibling);
+      const spouseOnLeft = siblingIndex === 0 && (siblingIndex === blood.length - 1
+        ? byId.get(spouse)?.sex === "M" && byId.get(sibling)?.sex !== "M"
+        : false);
+      if (spouseOnLeft) row.push(spouse, sibling);
+      else row.push(sibling, spouse);
     } else if (spouses.length > 1) {
-      members.push(spouses[0], sibling, ...spouses.slice(1));
+      row.push(spouses[0], sibling, ...spouses.slice(1));
     } else {
-      members.push(sibling);
+      row.push(sibling);
     }
-    for (const spouse of spouses) used.add(spouse);
+    for (const spouse of spouses) claimed.add(spouse);
   }
   let grew = true;
   while (grew) {
     grew = false;
-    for (const id of [...members]) {
-      const spouses = [...floaters]
-        .filter((spouseId) => !used.has(spouseId) && married(familiesOf, id, spouseId))
-        .sort((a, b) => marriageOrder(byId.get(id), a) - marriageOrder(byId.get(id), b) || a.localeCompare(b));
+    for (const id of [...row]) {
+      const spouses = attachBeside(id);
       for (const spouse of spouses) {
-        const index = members.indexOf(id);
-        const leftTaken = index > 0 && married(familiesOf, id, members[index - 1]);
-        members.splice(leftTaken ? index + 1 : index, 0, spouse);
-        used.add(spouse);
+        const index = row.indexOf(id);
+        const leftTaken = index > 0 && married(familiesOf, id, row[index - 1]);
+        row.splice(leftTaken ? index + 1 : index, 0, spouse);
+        claimed.add(spouse);
         grew = true;
       }
     }
   }
-  return members;
+  return row;
 }
 
-function joinCrossMarriages(
-  blocks: Block[],
-  familiesOf: Map<string, FamilyUnit[]>,
-  home: Map<string, string>,
-  byId: Map<string, Person>,
-) {
-  const blockOf = (personId: string) => blocks.find((block) => block.members.includes(personId));
-  for (const block of blocks) {
-    block.anchor = block.members.reduce((sum, id) => sum + (byId.get(id)?.birthYear ?? 0), 0);
+function groupOfPerson(groups: Map<string, Group>) {
+  const groupOf = new Map<string, string>();
+  for (const group of groups.values()) {
+    for (const id of group.blood) groupOf.set(id, group.id);
+    for (const id of group.row) groupOf.set(id, group.id);
   }
-  const seen = new Set<string>();
-  const marriages: { unitId: string; a: string; b: string }[] = [];
-  for (const block of blocks) {
-    for (const personId of block.members) {
-      if (!home.has(personId)) continue;
-      for (const unit of familiesOf.get(personId) ?? []) {
-        const partner = unit.partners.find((id) => id !== personId && home.has(id));
-        if (!partner || seen.has(unit.id)) continue;
-        const other = blockOf(partner);
-        if (!other || other === block) continue;
-        seen.add(unit.id);
-        marriages.push({ unitId: unit.id, a: personId, b: partner });
+  return groupOf;
+}
+
+function buildClusters(groups: Map<string, Group>, familiesOf: Map<string, FamilyUnit[]>, byId: Map<string, Person>) {
+  const groupOf = groupOfPerson(groups);
+  const parent = new Map<string, string>();
+  for (const id of groups.keys()) parent.set(id, id);
+  const find = (id: string): string => {
+    const current = parent.get(id) ?? id;
+    if (current === id) return id;
+    const root = find(current);
+    parent.set(id, root);
+    return root;
+  };
+  const union = (a: string, b: string) => {
+    const left = find(a);
+    const right = find(b);
+    if (left !== right) parent.set(right, left);
+  };
+
+  for (const group of groups.values()) {
+    for (const id of group.blood) {
+      for (const unit of familiesOf.get(id) ?? []) {
+        const partner = unit.partners.find((other) => other !== id);
+        if (!partner) continue;
+        const otherGroup = groupOf.get(partner);
+        if (otherGroup && otherGroup !== group.id && groups.get(otherGroup)?.generation === group.generation) union(group.id, otherGroup);
       }
     }
   }
 
-  for (const marriage of marriages) {
-    const blockA = blockOf(marriage.a);
-    const blockB = blockOf(marriage.b);
-    if (!blockA || !blockB || blockA === blockB) continue;
-    const host = blockA.members.length >= blockB.members.length ? marriage.a : marriage.b;
-    const guest = host === marriage.a ? marriage.b : marriage.a;
-    const hostBlock = blockOf(host);
-    const guestBlock = blockOf(guest);
-    if (!hostBlock || !guestBlock || hostBlock === guestBlock) continue;
-    const moving = household(guestBlock.members, guest, familiesOf, home);
-    guestBlock.members = guestBlock.members.filter((id) => !moving.includes(id));
-    insertGroup(hostBlock.members, host, moving, guest, guestBlock.anchor < hostBlock.anchor, familiesOf);
+  const byParent = new Map<string, string[]>();
+  for (const group of groups.values()) {
+    const parents = new Set<string>();
+    for (const id of group.blood) {
+      for (const parentId of byId.get(id)?.parentIds ?? []) {
+        if (groupOf.has(parentId)) parents.add(parentId);
+      }
+    }
+    for (const parentId of parents) {
+      const list = byParent.get(parentId) ?? [];
+      list.push(group.id);
+      byParent.set(parentId, list);
+    }
+  }
+  for (const groupIds of byParent.values()) {
+    for (let index = 1; index < groupIds.length; index += 1) union(groupIds[0], groupIds[index]);
+  }
+
+  return clustersFromParents(groups, parent, find);
+}
+
+function clustersFromParents(groups: Map<string, Group>, parent: Map<string, string>, find: (id: string) => string) {
+  const buckets = new Map<string, string[]>();
+  for (const id of groups.keys()) {
+    const root = find(id);
+    const list = buckets.get(root) ?? [];
+    list.push(id);
+    buckets.set(root, list);
+  }
+  const clusters = new Map<string, Cluster>();
+  for (const [root, groupIds] of buckets) {
+    clusters.set(root, {
+      id: root,
+      groupIds,
+      row: [],
+      generation: groups.get(groupIds[0])?.generation ?? 1,
+      childIds: [],
+      rowWidth: 0,
+      width: 0,
+      left: 0,
+    });
+  }
+  void parent;
+  return clusters;
+}
+
+function clusterIndex(clusters: Map<string, Cluster>) {
+  const clusterOfGroup = new Map<string, string>();
+  for (const cluster of clusters.values()) {
+    for (const groupId of cluster.groupIds) clusterOfGroup.set(groupId, cluster.id);
+  }
+  return clusterOfGroup;
+}
+
+function linkChildren(clusters: Map<string, Cluster>, groups: Map<string, Group>, byId: Map<string, Person>) {
+  const clusterOfGroup = clusterIndex(clusters);
+  const clusterOfPerson = new Map<string, string>();
+  for (const group of groups.values()) {
+    const clusterId = clusterOfGroup.get(group.id);
+    if (!clusterId) continue;
+    for (const id of group.blood) clusterOfPerson.set(id, clusterId);
+    for (const id of group.row) clusterOfPerson.set(id, clusterId);
+  }
+  for (const cluster of clusters.values()) cluster.childIds = [];
+  for (const child of clusters.values()) {
+    const parentClusters = new Set<string>();
+    for (const groupId of child.groupIds) {
+      for (const id of groups.get(groupId)?.blood ?? []) {
+        for (const parentId of byId.get(id)?.parentIds ?? []) {
+          const parentCluster = clusterOfPerson.get(parentId);
+          if (parentCluster && parentCluster !== child.id) parentClusters.add(parentCluster);
+        }
+      }
+    }
+    for (const parentCluster of parentClusters) {
+      const parent = clusters.get(parentCluster);
+      if (parent && !parent.childIds.includes(child.id)) parent.childIds.push(child.id);
+    }
   }
 }
 
-function insertGroup(
-  members: string[],
-  host: string,
-  moving: string[],
-  guest: string,
-  preferLeft: boolean,
+function mergeParentClusters(clusters: Map<string, Cluster>, groups: Map<string, Group>, byId: Map<string, Person>) {
+  let current = clusters;
+  for (let pass = 0; pass < 12; pass += 1) {
+    linkChildren(current, groups, byId);
+    const parent = new Map<string, string>();
+    for (const cluster of current.values()) parent.set(cluster.id, cluster.id);
+    const find = (id: string): string => {
+      const next = parent.get(id) ?? id;
+      if (next === id) return id;
+      const root = find(next);
+      parent.set(id, root);
+      return root;
+    };
+    let changed = false;
+    const clusterOfPerson = personClusterMap(current, groups);
+    for (const child of current.values()) {
+      const parents = new Set<string>();
+      for (const groupId of child.groupIds) {
+        for (const id of groups.get(groupId)?.blood ?? []) {
+          for (const parentId of byId.get(id)?.parentIds ?? []) {
+            const parentCluster = clusterOfPerson.get(parentId);
+            if (parentCluster) parents.add(parentCluster);
+          }
+        }
+      }
+      const list = [...parents];
+      for (let index = 1; index < list.length; index += 1) {
+        if (find(list[0]) !== find(list[index]) && current.get(list[0])?.generation === current.get(list[index])?.generation) {
+          parent.set(find(list[index]), find(list[0]));
+          changed = true;
+        }
+      }
+    }
+    if (!changed) return current;
+    const buckets = new Map<string, Cluster[]>();
+    for (const cluster of current.values()) {
+      const root = find(cluster.id);
+      const list = buckets.get(root) ?? [];
+      list.push(cluster);
+      buckets.set(root, list);
+    }
+    const merged = new Map<string, Cluster>();
+    for (const [root, parts] of buckets) {
+      const groupIds = parts.flatMap((part) => part.groupIds);
+      merged.set(root, {
+        id: root,
+        groupIds,
+        row: [],
+        generation: parts[0].generation,
+        childIds: [],
+        rowWidth: 0,
+        width: 0,
+        left: 0,
+      });
+    }
+    current = merged;
+  }
+  return current;
+}
+
+function personClusterMap(clusters: Map<string, Cluster>, groups: Map<string, Group>) {
+  const clusterOfGroup = clusterIndex(clusters);
+  const clusterOfPerson = new Map<string, string>();
+  for (const group of groups.values()) {
+    const clusterId = clusterOfGroup.get(group.id);
+    if (!clusterId) continue;
+    for (const id of group.blood) clusterOfPerson.set(id, clusterId);
+    for (const id of group.row) clusterOfPerson.set(id, clusterId);
+  }
+  return clusterOfPerson;
+}
+
+function orderGroupIds(
+  groupIds: string[],
+  groups: Map<string, Group>,
   familiesOf: Map<string, FamilyUnit[]>,
+  byId: Map<string, Person>,
+  groupOf: Map<string, string>,
+  x: Map<string, number>,
 ) {
-  const index = members.indexOf(host);
-  if (index < 0) {
-    members.push(...moving);
-    return;
+  if (groupIds.length <= 1) return [...groupIds];
+  const neighbors = new Map<string, Set<string>>();
+  for (const id of groupIds) neighbors.set(id, new Set());
+  for (const groupId of groupIds) {
+    const group = groups.get(groupId);
+    if (!group) continue;
+    for (const id of group.blood) {
+      for (const unit of familiesOf.get(id) ?? []) {
+        for (const partner of unit.partners) {
+          const other = groupOf.get(partner);
+          if (other && other !== groupId && neighbors.has(other)) neighbors.get(groupId)!.add(other);
+        }
+      }
+      for (const parentId of byId.get(id)?.parentIds ?? []) {
+        for (const otherId of groupIds) {
+          if (otherId === groupId) continue;
+          const other = groups.get(otherId);
+          if (other?.blood.some((childId) => byId.get(childId)?.parentIds.includes(parentId))) neighbors.get(groupId)!.add(otherId);
+        }
+      }
+    }
   }
-  const leftTaken = index > 0 && married(familiesOf, host, members[index - 1]);
-  const rightTaken = index < members.length - 1 && married(familiesOf, host, members[index + 1]);
-  let putLeft = preferLeft;
-  if (putLeft && leftTaken && !rightTaken) putLeft = false;
-  if (!putLeft && rightTaken && !leftTaken) putLeft = true;
-  const others = moving.filter((id) => id !== guest);
-  const ordered = putLeft ? [...others, guest] : [guest, ...others];
-  members.splice(putLeft ? index : index + 1, 0, ...ordered);
+  const anchor = (groupId: string) => {
+    const group = groups.get(groupId);
+    const parentXs = (group?.blood ?? []).flatMap((id) => (byId.get(id)?.parentIds ?? []).map((parentId) => x.get(parentId)).filter((value): value is number => value != null));
+    if (parentXs.length) return parentXs.reduce((sum, value) => sum + value, 0) / parentXs.length;
+    const years = (group?.blood ?? []).map((id) => byId.get(id)?.birthYear ?? 9999);
+    return Math.min(...years, 9999);
+  };
+  const remaining = new Set(groupIds);
+  const start = [...remaining].sort((a, b) => anchor(a) - anchor(b) || a.localeCompare(b))[0];
+  const ordered = [start];
+  remaining.delete(start);
+  while (remaining.size) {
+    const current = ordered[ordered.length - 1];
+    const next = [...(neighbors.get(current) ?? [])]
+      .filter((id) => remaining.has(id))
+      .sort((a, b) => anchor(a) - anchor(b) || a.localeCompare(b))[0];
+    const pick = next ?? [...remaining].sort((a, b) => anchor(a) - anchor(b) || a.localeCompare(b))[0];
+    ordered.push(pick);
+    remaining.delete(pick);
+  }
+  return repairMarriageOrder(ordered, groups, familiesOf, groupOf, byId);
 }
 
-function faceJoins(block: Block, blocks: Block[], familiesOf: Map<string, FamilyUnit[]>, home: Map<string, string>) {
-  const others = blocks.filter((item) => item !== block);
-  const joinTarget = (personId: string) => {
-    if (home.get(personId) !== block.id && !block.id.startsWith("root-")) return null;
+function repairMarriageOrder(
+  ordered: string[],
+  groups: Map<string, Group>,
+  familiesOf: Map<string, FamilyUnit[]>,
+  groupOf: Map<string, string>,
+  byId: Map<string, Person>,
+) {
+  const next = [...ordered];
+  const sharesParent = (leftId: string, rightId: string) => {
+    const left = groups.get(leftId);
+    const right = groups.get(rightId);
+    if (!left || !right) return false;
+    return left.blood.some((id) => (byId.get(id)?.parentIds ?? []).some((parentId) => right.blood.some((childId) => byId.get(childId)?.parentIds.includes(parentId))));
+  };
+  const bringBeside = (hostId: string, otherId: string) => {
+    const otherIndex = next.indexOf(otherId);
+    const hostIndex = next.indexOf(hostId);
+    if (otherIndex < 0 || hostIndex < 0 || Math.abs(otherIndex - hostIndex) === 1) return;
+    next.splice(otherIndex, 1);
+    const insertAt = next.indexOf(hostId);
+    const leftHalf = insertAt > 0 && sharesParent(hostId, next[insertAt - 1]);
+    const rightHalf = insertAt < next.length - 1 && sharesParent(hostId, next[insertAt + 1]);
+    const placeLeft = leftHalf && !rightHalf ? false : rightHalf && !leftHalf ? true : otherIndex < hostIndex;
+    next.splice(placeLeft ? insertAt : insertAt + 1, 0, otherId);
+  };
+  for (let pass = 0; pass < next.length; pass += 1) {
+    for (const groupId of [...next]) {
+      const group = groups.get(groupId);
+      if (!group) continue;
+      for (const id of group.blood) {
+        for (const parentId of byId.get(id)?.parentIds ?? []) {
+          for (const otherId of next) {
+            if (otherId === groupId) continue;
+            const other = groups.get(otherId);
+            if (other?.blood.some((childId) => byId.get(childId)?.parentIds.includes(parentId))) bringBeside(groupId, otherId);
+          }
+        }
+      }
+    }
+  }
+  for (let pass = 0; pass < next.length; pass += 1) {
+    for (const groupId of [...next]) {
+      const group = groups.get(groupId);
+      if (!group) continue;
+      for (const id of group.blood) {
+        for (const unit of familiesOf.get(id) ?? []) {
+          const partner = unit.partners.find((other) => other !== id);
+          const otherGroup = partner ? groupOf.get(partner) : null;
+          if (otherGroup && otherGroup !== groupId && next.includes(otherGroup)) bringBeside(groupId, otherGroup);
+        }
+      }
+    }
+  }
+  for (const groupId of [...next]) {
+    const group = groups.get(groupId);
+    if (!group) continue;
+    const hostIndex = next.indexOf(groupId);
+    const marriedNeighbor = [next[hostIndex - 1], next[hostIndex + 1]].find((otherId) => {
+      const other = otherId ? groups.get(otherId) : null;
+      return other && group.blood.some((id) => (familiesOf.get(id) ?? []).some((unit) => unit.partners.some((partner) => other.blood.includes(partner) || other.row.includes(partner))));
+    });
+    for (const id of group.blood) {
+      for (const parentId of byId.get(id)?.parentIds ?? []) {
+        for (const otherId of [...next]) {
+          if (otherId === groupId || otherId === marriedNeighbor) continue;
+          const other = groups.get(otherId);
+          if (!other?.blood.some((childId) => byId.get(childId)?.parentIds.includes(parentId))) continue;
+          if (Math.abs(next.indexOf(otherId) - next.indexOf(groupId)) === 1) continue;
+          next.splice(next.indexOf(otherId), 1);
+          const insertAt = next.indexOf(groupId);
+          const marriedIndex = marriedNeighbor ? next.indexOf(marriedNeighbor) : -1;
+          next.splice(marriedIndex > insertAt ? insertAt : insertAt + 1, 0, otherId);
+        }
+      }
+    }
+  }
+  for (let pass = 0; pass < next.length; pass += 1) {
+    for (const groupId of [...next]) {
+      const group = groups.get(groupId);
+      if (!group) continue;
+      for (const id of group.blood) {
+        for (const unit of familiesOf.get(id) ?? []) {
+          const partner = unit.partners.find((other) => other !== id);
+          const otherGroup = partner ? groupOf.get(partner) : null;
+          if (otherGroup && otherGroup !== groupId && next.includes(otherGroup)) bringBeside(groupId, otherGroup);
+        }
+      }
+    }
+  }
+  for (const groupId of [...next]) {
+    const group = groups.get(groupId);
+    if (!group) continue;
+    const hostIndex = next.indexOf(groupId);
+    const marriedTo = (otherId: string | undefined) => {
+      const other = otherId ? groups.get(otherId) : null;
+      return Boolean(other && group.blood.some((id) => (familiesOf.get(id) ?? []).some((unit) => unit.partners.some((partner) => other.blood.includes(partner) || other.row.includes(partner)))));
+    };
+    const leftMarried = marriedTo(next[hostIndex - 1]);
+    const rightMarried = marriedTo(next[hostIndex + 1]);
+    for (const id of group.blood) {
+      for (const parentId of byId.get(id)?.parentIds ?? []) {
+        for (const otherId of [...next]) {
+          if (otherId === groupId) continue;
+          const other = groups.get(otherId);
+          if (!other?.blood.some((childId) => byId.get(childId)?.parentIds.includes(parentId))) continue;
+          if (Math.abs(next.indexOf(otherId) - next.indexOf(groupId)) === 1) continue;
+          next.splice(next.indexOf(otherId), 1);
+          const insertAt = next.indexOf(groupId);
+          if (leftMarried && rightMarried) next.splice(Math.max(0, insertAt - 1), 0, otherId);
+          else {
+            const placeLeft = rightMarried && !leftMarried ? true : leftMarried && !rightMarried ? false : true;
+            next.splice(placeLeft ? insertAt : insertAt + 1, 0, otherId);
+          }
+        }
+      }
+    }
+  }
+  for (const groupId of [...next]) {
+    const group = groups.get(groupId);
+    if (!group) continue;
+    for (const id of group.row) {
+      for (const childId of byId.get(id)?.childIds ?? []) {
+        for (const spouseId of byId.get(childId)?.spouseIds ?? []) {
+          for (const parentId of byId.get(spouseId)?.parentIds ?? []) {
+            const otherGroup = groupOf.get(parentId);
+            if (otherGroup && otherGroup !== groupId && next.includes(otherGroup)) bringBeside(groupId, otherGroup);
+          }
+        }
+      }
+    }
+  }
+  for (let pass = 0; pass < next.length; pass += 1) {
+    for (const groupId of [...next]) {
+      const group = groups.get(groupId);
+      if (!group) continue;
+      for (const id of group.blood) {
+        for (const unit of familiesOf.get(id) ?? []) {
+          const partner = unit.partners.find((other) => other !== id);
+          const otherGroup = partner ? groupOf.get(partner) : null;
+          if (otherGroup && otherGroup !== groupId && next.includes(otherGroup)) bringBeside(groupId, otherGroup);
+        }
+      }
+    }
+  }
+  for (const groupId of [...next]) {
+    const group = groups.get(groupId);
+    if (!group) continue;
+    for (const otherId of [...next]) {
+      if (otherId === groupId || !sharesParent(groupId, otherId)) continue;
+      if (Math.abs(next.indexOf(otherId) - next.indexOf(groupId)) === 1) continue;
+      next.splice(next.indexOf(otherId), 1);
+      const insertAt = next.indexOf(groupId);
+      const marriedNeighbor = (neighborId: string | undefined) => {
+        const neighbor = neighborId ? groups.get(neighborId) : null;
+        const host = groups.get(groupId);
+        return Boolean(neighbor && host?.blood.some((id) => (familiesOf.get(id) ?? []).some((unit) => unit.partners.some((partner) => neighbor.blood.includes(partner) || neighbor.row.includes(partner)))));
+      };
+      const leftMarried = marriedNeighbor(next[insertAt - 1]);
+      const rightMarried = marriedNeighbor(next[insertAt + 1]);
+      if (leftMarried && rightMarried) next.splice(Math.max(0, insertAt - 1), 0, otherId);
+      else next.splice(rightMarried && !leftMarried ? insertAt : insertAt + 1, 0, otherId);
+    }
+  }
+  for (let pass = 0; pass < next.length; pass += 1) {
+    for (const groupId of [...next]) {
+      const group = groups.get(groupId);
+      if (!group) continue;
+      for (const id of group.blood) {
+        for (const unit of familiesOf.get(id) ?? []) {
+          const partner = unit.partners.find((other) => other !== id);
+          const otherGroup = partner ? groupOf.get(partner) : null;
+          if (otherGroup && otherGroup !== groupId && next.includes(otherGroup)) bringBeside(groupId, otherGroup);
+        }
+      }
+    }
+  }
+  return next;
+}
+
+function orientGroup(
+  group: Group,
+  previous: Group | null,
+  next: Group | null,
+  familiesOf: Map<string, FamilyUnit[]>,
+  byId: Map<string, Person>,
+  home: Map<string, string>,
+) {
+  const partnerIn = (personId: string, other: Group | null) => {
+    if (!other) return null;
     for (const unit of familiesOf.get(personId) ?? []) {
-      const partner = unit.partners.find((id) => id !== personId && others.some((other) => other.members.includes(id) && home.has(id)));
+      const partner = unit.partners.find((id) => id !== personId && (other.blood.includes(id) || other.row.includes(id)));
       if (partner) return partner;
     }
     return null;
   };
-  const movers = block.members.filter((id) => (home.get(id) === block.id || block.id.startsWith("root-")) && joinTarget(id));
-  if (!movers.length) return block.members;
-  const left: string[] = [];
-  const right: string[] = [];
-  for (const id of movers) {
-    const partner = joinTarget(id);
-    const partnerBlock = others.find((other) => partner && other.members.includes(partner));
-    const group = household(block.members, id, familiesOf, home);
-    if (partnerBlock && partnerBlock.anchor <= block.anchor) left.push(...group);
-    else right.push(...group);
-  }
-  const moved = new Set([...left, ...right]);
-  const middle = block.members.filter((id) => !moved.has(id));
-  return [...left, ...middle, ...right];
+  const leftMarried = group.blood.filter((id) => partnerIn(id, previous));
+  const rightMarried = group.blood.filter((id) => partnerIn(id, next) && !leftMarried.includes(id));
+  const middle = group.blood.filter((id) => !leftMarried.includes(id) && !rightMarried.includes(id));
+  const blood = [...leftMarried, ...middle, ...rightMarried];
+  const row: string[] = [];
+  blood.forEach((sibling) => {
+    const companions = householdSlice(group.row, sibling, familiesOf, group.blood).filter((id) => id !== sibling);
+    const siblingIndex = group.row.indexOf(sibling);
+    const facesLeft = Boolean(partnerIn(sibling, previous));
+    const facesRight = Boolean(partnerIn(sibling, next));
+    let leftCompanions = companions.filter((id) => group.row.indexOf(id) < siblingIndex);
+    let rightCompanions = companions.filter((id) => group.row.indexOf(id) >= siblingIndex);
+    if (facesLeft && !facesRight) {
+      rightCompanions = [...leftCompanions, ...rightCompanions];
+      leftCompanions = [];
+    } else if (facesRight && !facesLeft) {
+      leftCompanions = [...leftCompanions, ...rightCompanions];
+      rightCompanions = [];
+    }
+    row.push(...leftCompanions, sibling, ...rightCompanions);
+  });
+  const placed = new Set(row);
+  for (const id of group.row) if (!placed.has(id)) row.push(id);
+  void home;
+  return row;
 }
 
-function household(members: string[], personId: string, familiesOf: Map<string, FamilyUnit[]>, home: Map<string, string>) {
-  const index = members.indexOf(personId);
+function householdSlice(row: string[], personId: string, familiesOf: Map<string, FamilyUnit[]>, blood: string[]) {
+  const index = row.indexOf(personId);
   if (index < 0) return [personId];
-  const group = [personId];
-  for (let cursor = index - 1; cursor >= 0; cursor -= 1) {
-    const id = members[cursor];
-    if (home.has(id) || !married(familiesOf, personId, id)) break;
-    group.unshift(id);
-  }
-  for (let cursor = index + 1; cursor < members.length; cursor += 1) {
-    const id = members[cursor];
-    if (home.has(id) || !married(familiesOf, personId, id)) break;
-    group.push(id);
-  }
-  return group;
+  const slice = [personId];
+  const take = (ids: string[], intoStart: boolean) => {
+    const pending = [...ids];
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (let cursor = 0; cursor < pending.length; cursor += 1) {
+        const id = pending[cursor];
+        if (!slice.some((member) => married(familiesOf, member, id))) continue;
+        if (intoStart) slice.unshift(id);
+        else slice.push(id);
+        pending.splice(cursor, 1);
+        grew = true;
+        break;
+      }
+    }
+  };
+  const left: string[] = [];
+  for (let cursor = index - 1; cursor >= 0 && !blood.includes(row[cursor]); cursor -= 1) left.unshift(row[cursor]);
+  const right: string[] = [];
+  for (let cursor = index + 1; cursor < row.length && !blood.includes(row[cursor]); cursor += 1) right.push(row[cursor]);
+  take(left, true);
+  take(right, false);
+  return slice;
 }
 
 function packedWidth(members: string[], familiesOf: Map<string, FamilyUnit[]>) {
   if (!members.length) return 0;
   let width = NODE_W;
   for (let index = 1; index < members.length; index += 1) {
-    width += (married(familiesOf, members[index - 1], members[index]) ? COUPLE_GAP : SIB_GAP) + NODE_W;
+    width += gapBetween(members[index - 1], members[index], familiesOf) + NODE_W;
   }
   return width;
 }
 
-function placeMembers(members: string[], left: number, x: Map<string, number>, familiesOf: Map<string, FamilyUnit[]>) {
-  let cursor = left;
-  members.forEach((id, index) => {
-    if (index > 0) cursor += married(familiesOf, members[index - 1], id) ? COUPLE_GAP : SIB_GAP;
-    x.set(id, cursor + NODE_W / 2);
-    cursor += NODE_W;
-  });
+function gapBetween(left: string, right: string, familiesOf: Map<string, FamilyUnit[]>) {
+  return married(familiesOf, left, right) ? COUPLE_GAP : SIB_GAP;
 }
 
-function assignHosts(
-  blocksByGen: Map<number, Block[]>,
-  generations: number[],
-  unitById: Map<string, FamilyUnit>,
-  home: Map<string, string>,
-  blockById: Map<string, Block>,
+function chainKey(chain: string[]) {
+  return [...chain].sort().join("|");
+}
+
+function parentChainFor(
+  child: string[],
+  parents: string[][],
+  groups: Map<string, Group>,
+  byId: Map<string, Person>,
 ) {
-  const blockOfPerson = new Map<string, Block>();
-  for (const generation of generations) {
-    for (const block of blocksByGen.get(generation) ?? []) {
-      for (const id of block.members) blockOfPerson.set(id, block);
+  let best: string[] | null = null;
+  let bestCount = 0;
+  for (const parent of parents) {
+    const members = new Set(parent.flatMap((groupId) => groups.get(groupId)?.row ?? []));
+    let count = 0;
+    for (const groupId of child) {
+      for (const id of groups.get(groupId)?.blood ?? []) {
+        for (const parentId of byId.get(id)?.parentIds ?? []) {
+          if (members.has(parentId)) count += 1;
+        }
+      }
+    }
+    if (count > bestCount) {
+      best = parent;
+      bestCount = count;
     }
   }
-  for (const generation of generations) {
-    for (const block of blocksByGen.get(generation) ?? []) {
-      const familyId = home.get(block.members.find((id) => home.get(id) === block.id) ?? "") ?? (block.id.startsWith("root-") ? "" : block.id);
-      const unit = unitById.get(familyId || block.id);
-      if (!unit) continue;
-      const parentBlocks = unit.partners.map((id) => blockOfPerson.get(id)).filter((item): item is Block => Boolean(item));
-      if (!parentBlocks.length) continue;
-      const shared = parentBlocks.find((item) => parentBlocks.every((other) => other === item));
-      const host = shared ?? parentBlocks[0];
-      block.hostId = host.id;
-      host.childIds.push(block.id);
+  return best;
+}
+
+function childChainsOf(
+  parent: string[],
+  children: string[][],
+  groups: Map<string, Group>,
+  byId: Map<string, Person>,
+  childParent: Map<string, string>,
+) {
+  const key = chainKey(parent);
+  return children
+    .filter((child) => childParent.get(chainKey(child)) === key)
+    .sort((a, b) => parentAnchor(a, parent, groups, byId) - parentAnchor(b, parent, groups, byId) || chainKey(a).localeCompare(chainKey(b)));
+}
+
+function parentAnchor(child: string[], parent: string[], groups: Map<string, Group>, byId: Map<string, Person>) {
+  const row = parent.flatMap((groupId) => groups.get(groupId)?.row ?? []);
+  const indexes: number[] = [];
+  for (const groupId of child) {
+    for (const id of groups.get(groupId)?.blood ?? []) {
+      for (const parentId of byId.get(id)?.parentIds ?? []) {
+        const index = row.indexOf(parentId);
+        if (index >= 0) indexes.push(index);
+      }
     }
   }
-  for (const block of blockById.values()) {
-    block.childIds.sort((a, b) => a.localeCompare(b));
-  }
+  return indexes.length ? Math.min(...indexes) : row.length;
 }
 
-function splitHouseholds(members: string[], familiesOf: Map<string, FamilyUnit[]>) {
-  const groups: string[][] = [];
-  for (const id of members) {
-    const current = groups[groups.length - 1];
-    if (current?.some((member) => married(familiesOf, member, id))) current.push(id);
-    else groups.push([id]);
-  }
-  return groups;
-}
-
-function householdChildren(block: Block, household: string[], blockById: Map<string, Block>, unitById: Map<string, FamilyUnit>) {
-  return block.childIds
-    .map((id) => blockById.get(id))
-    .filter((child): child is Block => Boolean(child))
-    .filter((child) => {
-      const unit = unitById.get(child.id);
-      if (!unit) return false;
-      return unit.partners.some((partner) => household.includes(partner));
-    })
-    .sort((a, b) => childOrder(a, household, unitById) - childOrder(b, household, unitById) || a.id.localeCompare(b.id));
-}
-
-function childOrder(child: Block, household: string[], unitById: Map<string, FamilyUnit>) {
-  const unit = unitById.get(child.id);
-  const indexes = (unit?.partners ?? []).map((id) => household.indexOf(id)).filter((index) => index >= 0);
-  if (!indexes.length) return household.length;
-  return indexes.reduce((sum, index) => sum + index, 0) / indexes.length;
-}
-
-function measureBlock(
-  block: Block,
-  blockById: Map<string, Block>,
-  unitById: Map<string, FamilyUnit>,
-  familiesOf: Map<string, FamilyUnit[]>,
+function childParentMid(
+  child: string[],
+  parent: string[],
+  groups: Map<string, Group>,
+  byId: Map<string, Person>,
+  x: Map<string, number>,
 ) {
-  const households = splitHouseholds(block.members, familiesOf);
-  let width = 0;
-  households.forEach((household, index) => {
-    if (index > 0) width += BLOCK_GAP;
-    width += householdWidth(block, household, blockById, unitById, familiesOf);
-  });
-  return width;
-}
-
-function householdWidth(
-  block: Block,
-  household: string[],
-  blockById: Map<string, Block>,
-  unitById: Map<string, FamilyUnit>,
-  familiesOf: Map<string, FamilyUnit[]>,
-) {
-  const scratch = new Map<string, number>();
-  return placeHousehold(block, household, 0, blockById, unitById, familiesOf, scratch, false);
+  const members = new Set(parent.flatMap((groupId) => groups.get(groupId)?.row ?? []));
+  const xs: number[] = [];
+  for (const groupId of child) {
+    for (const id of groups.get(groupId)?.blood ?? []) {
+      for (const parentId of byId.get(id)?.parentIds ?? []) {
+        if (!members.has(parentId)) continue;
+        const value = x.get(parentId);
+        if (value != null) xs.push(value);
+      }
+    }
+  }
+  if (!xs.length) return null;
+  return xs.reduce((sum, value) => sum + value, 0) / xs.length;
 }
 
 function placeGenerations(
-  blocksByGen: Map<number, Block[]>,
+  clusters: Map<string, Cluster>,
+  groups: Map<string, Group>,
   generations: number[],
-  unitById: Map<string, FamilyUnit>,
-  blockById: Map<string, Block>,
   familiesOf: Map<string, FamilyUnit[]>,
-  x: Map<string, number>,
   byId: Map<string, Person>,
+  home: Map<string, string>,
+  x: Map<string, number>,
 ) {
-  let cursor = 0;
+  const chainsByGen = new Map<number, string[][]>();
   for (const generation of generations) {
-    const blocks = [...(blocksByGen.get(generation) ?? [])].sort((a, b) => {
-      const leftA = Number.isFinite(a.left) ? a.left : rootAnchor(a, byId);
-      const leftB = Number.isFinite(b.left) ? b.left : rootAnchor(b, byId);
-      return leftA - leftB || a.id.localeCompare(b.id);
+    const rowGroups = [...groups.values()].filter((group) => group.generation === generation && group.row.length);
+    const chains = placementChains(rowGroups, groups, familiesOf);
+    for (const chain of chains) orderChain(chain, groups, familiesOf, byId, home, x);
+    chainsByGen.set(generation, chains);
+  }
+  for (const generation of generations) {
+    for (const chain of chainsByGen.get(generation) ?? []) orderChain(chain, groups, familiesOf, byId, home, x);
+  }
+
+  const childParent = new Map<string, string>();
+  const youngest = Math.min(...generations);
+  for (const generation of generations) {
+    if (generation === youngest) continue;
+    const parents = chainsByGen.get(generation) ?? [];
+    const children = chainsByGen.get(generation - 1) ?? [];
+    for (const child of children) {
+      const parent = parentChainFor(child, parents, groups, byId);
+      if (parent) childParent.set(chainKey(child), chainKey(parent));
+    }
+  }
+
+  const subtree = new Map<string, number>();
+  const measure = (chain: string[], generation: number): number => {
+    const key = chainKey(chain);
+    const cached = subtree.get(key);
+    if (cached != null) return cached;
+    const rowWidth = chainWidth(chain, groups, familiesOf);
+    const kids = childChainsOf(chain, chainsByGen.get(generation - 1) ?? [], groups, byId, childParent);
+    const kidsWidth = kids.reduce((sum, child, index) => sum + measure(child, generation - 1) + (index ? GROUP_GAP : 0), 0);
+    const width = Math.max(rowWidth, kidsWidth, NODE_W);
+    subtree.set(key, width);
+    return width;
+  };
+  for (const generation of generations) {
+    for (const chain of chainsByGen.get(generation) ?? []) measure(chain, generation);
+  }
+
+  const placed = new Set<string>();
+  const placeSubtree = (chain: string[], generation: number, left: number) => {
+    const key = chainKey(chain);
+    if (placed.has(key)) return;
+    placed.add(key);
+    orderChain(chain, groups, familiesOf, byId, home, x);
+    const width = subtree.get(key) ?? chainWidth(chain, groups, familiesOf);
+    const rowWidth = chainWidth(chain, groups, familiesOf);
+    placeChain(chain, left + Math.max(0, (width - rowWidth) / 2), groups, familiesOf, x);
+    const kids = childChainsOf(chain, chainsByGen.get(generation - 1) ?? [], groups, byId, childParent);
+    const items = kids.map((child) => {
+      const childWidth = subtree.get(chainKey(child)) ?? 0;
+      const ideal = childParentMid(child, chain, groups, byId, x);
+      return { child, childWidth, ideal, leftIdeal: ideal == null ? null : ideal - childWidth / 2 };
     });
-    for (const block of blocks) {
-      if (!Number.isFinite(block.left)) {
-        block.left = cursor;
-        cursor += block.width + BLOCK_GAP;
-      }
-      layoutBlock(block, block.left, blockById, unitById, familiesOf, x);
-      cursor = Math.max(cursor, block.left + block.width + BLOCK_GAP);
+    items.sort((a, b) => (a.leftIdeal ?? 0) - (b.leftIdeal ?? 0) || chainKey(a.child).localeCompare(chainKey(b.child)));
+    let cursor = left;
+    for (const item of items) {
+      const want = item.leftIdeal ?? cursor;
+      const at = Math.max(cursor, want);
+      placeSubtree(item.child, generation - 1, at);
+      cursor = at + item.childWidth + GROUP_GAP;
+    }
+  };
+
+  let cursor = 0;
+  const roots = generations.flatMap((generation) => (chainsByGen.get(generation) ?? [])
+    .filter((chain) => !childParent.has(chainKey(chain)))
+    .map((chain) => ({ chain, generation })));
+  roots.sort((a, b) => b.generation - a.generation || chainKey(a.chain).localeCompare(chainKey(b.chain)));
+  for (const root of roots) {
+    placeSubtree(root.chain, root.generation, cursor);
+    cursor += (subtree.get(chainKey(root.chain)) ?? 0) + BLOCK_GAP;
+  }
+  void clusters;
+}
+
+function shiftGroupTree(
+  group: Group,
+  delta: number,
+  groups: Map<string, Group>,
+  byId: Map<string, Person>,
+  x: Map<string, number>,
+  seen: Set<string>,
+) {
+  if (seen.has(group.id) || Math.abs(delta) < 1) return;
+  seen.add(group.id);
+  shiftGroup(group, delta, x);
+  const groupOf = groupOfPerson(groups);
+  for (const id of group.blood) {
+    for (const childId of byId.get(id)?.childIds ?? []) {
+      const childGroup = groups.get(groupOf.get(childId) ?? "");
+      if (childGroup) shiftGroupTree(childGroup, delta, groups, byId, x, seen);
     }
   }
 }
 
-function layoutBlock(
-  block: Block,
+function householdSpan(
+  anchor: string[],
+  groups: Map<string, Group>,
+  familiesOf: Map<string, FamilyUnit[]>,
+  byId: Map<string, Person>,
+  x: Map<string, number>,
+) {
+  const groupOf = groupOfPerson(groups);
+  const ids = new Set<string>();
+  const addGroup = (id: string) => {
+    const group = groups.get(groupOf.get(id) ?? "");
+    for (const member of group?.row ?? [id]) if (x.has(member)) ids.add(member);
+  };
+  for (const id of anchor) {
+    addGroup(id);
+    for (const unit of familiesOf.get(id) ?? []) {
+      const spouse = unit.partners.find((partner) => partner !== id);
+      if (!spouse || !x.has(spouse)) continue;
+      const spouseGroup = groups.get(groupOf.get(spouse) ?? "");
+      ids.add(spouse);
+      if (spouseGroup) {
+        for (const member of householdSlice(spouseGroup.row, spouse, familiesOf, spouseGroup.blood)) {
+          if (x.has(member)) ids.add(member);
+        }
+      }
+    }
+  }
+  const xs = [...ids].map((id) => x.get(id)!);
+  void byId;
+  return { left: Math.min(...xs), right: Math.max(...xs) };
+}
+
+function gatherSplitChildren(
+  groups: Map<string, Group>,
+  familiesOf: Map<string, FamilyUnit[]>,
+  byId: Map<string, Person>,
+  x: Map<string, number>,
+) {
+  const groupOf = groupOfPerson(groups);
+  for (const person of byId.values()) {
+    const kids = person.childIds.filter((id) => x.has(id));
+    if (kids.length < 2) continue;
+    const xs = kids.map((id) => x.get(id)!).sort((a, b) => a - b);
+    if (xs[xs.length - 1] - xs[0] < 900) continue;
+    const median = xs[Math.floor(xs.length / 2)];
+    const anchor = kids.filter((id) => Math.abs((x.get(id) ?? 0) - median) < 900);
+    if (!anchor.length) continue;
+    const anchorParents = new Set(anchor.flatMap((id) => byId.get(id)?.parentIds ?? []));
+    const span = householdSpan(anchor, groups, familiesOf, byId, x);
+    const crossSpouses = anchor.flatMap((id) =>
+      (familiesOf.get(id) ?? []).flatMap((unit) => {
+        const spouse = unit.partners.find((partner) => partner !== id);
+        if (!spouse || !x.has(spouse)) return [];
+        const spouseGroup = groups.get(groupOf.get(spouse) ?? "");
+        const anchorGroup = groups.get(groupOf.get(id) ?? "");
+        if (!spouseGroup || spouseGroup.id === anchorGroup?.id || spouseGroup.blood.length < 2) return [];
+        return [spouse];
+      }),
+    );
+    const siblingsOutside = (side: "left" | "right") =>
+      crossSpouses.some((spouse) => {
+        const group = groups.get(groupOf.get(spouse) ?? "");
+        return (group?.blood ?? []).some((sibling) => sibling !== spouse && x.has(sibling) && (side === "left" ? (x.get(sibling) ?? 0) < span.left : (x.get(sibling) ?? 0) > span.right));
+      });
+    const blockedLeft = siblingsOutside("left");
+    const blockedRight = siblingsOutside("right");
+    const directCross = crossSpouses.filter((spouse) => byId.get(spouse)?.directLine);
+    const directOnRight = directCross.some((spouse) => (x.get(spouse) ?? 0) > median);
+    const directOnLeft = directCross.some((spouse) => (x.get(spouse) ?? 0) < median);
+    for (const id of kids) {
+      if (anchor.includes(id)) continue;
+      const otherParents = (byId.get(id)?.parentIds ?? []).filter((parentId) => parentId !== person.id);
+      if (!otherParents.length || otherParents.every((parentId) => anchorParents.has(parentId))) continue;
+      const group = groups.get(groupOf.get(id) ?? "");
+      if (!group) continue;
+      const members = group.row.filter((member) => x.has(member));
+      if (!members.length) continue;
+      const groupLeft = Math.min(...members.map((member) => x.get(member)!));
+      const groupRight = Math.max(...members.map((member) => x.get(member)!));
+      const width = groupRight - groupLeft;
+      const placeLeft = blockedRight && !blockedLeft
+        ? true
+        : blockedLeft && !blockedRight
+          ? false
+          : directOnRight && !directOnLeft
+            ? true
+            : directOnLeft && !directOnRight
+              ? false
+              : (x.get(id) ?? 0) < median;
+      const targetLeft = placeLeft ? span.left - SIB_GAP - NODE_W - width : span.right + SIB_GAP + NODE_W;
+      const targetRight = targetLeft + width;
+      const moving = new Set(members);
+      const blockers = [...x.entries()].filter(([other, value]) => {
+        if (moving.has(other) || byId.get(other)?.generation !== group.generation) return false;
+        return placeLeft ? value < span.left && value >= targetLeft - NODE_W : value > span.right && value <= targetRight + NODE_W;
+      });
+      if (blockers.length) {
+        const shift = placeLeft
+          ? targetLeft - SIB_GAP - NODE_W - Math.max(...blockers.map(([, value]) => value))
+          : targetRight + SIB_GAP + NODE_W - Math.min(...blockers.map(([, value]) => value));
+        const seen = new Set<string>();
+        for (const [blocker] of blockers) shiftPersonTree(blocker, shift, byId, x, seen);
+      }
+      shiftGroupTree(group, targetLeft - groupLeft, groups, byId, x, new Set());
+    }
+  }
+}
+
+function placementChains(
+  rowGroups: Group[],
+  groups: Map<string, Group>,
+  familiesOf: Map<string, FamilyUnit[]>,
+) {
+  const parent = new Map<string, string>();
+  for (const group of rowGroups) parent.set(group.id, group.id);
+  const find = (id: string): string => {
+    const next = parent.get(id) ?? id;
+    if (next === id) return id;
+    const root = find(next);
+    parent.set(id, root);
+    return root;
+  };
+  const groupOf = groupOfPerson(groups);
+  for (const group of rowGroups) {
+    for (const id of group.row) {
+      for (const unit of familiesOf.get(id) ?? []) {
+        const partner = unit.partners.find((other) => other !== id);
+        const otherGroup = partner ? groupOf.get(partner) : null;
+        if (otherGroup && otherGroup !== group.id && parent.has(otherGroup)) parent.set(find(otherGroup), find(group.id));
+      }
+    }
+  }
+  const chains = new Map<string, string[]>();
+  for (const group of rowGroups) {
+    const root = find(group.id);
+    const list = chains.get(root) ?? [];
+    list.push(group.id);
+    chains.set(root, list);
+  }
+  return [...chains.values()];
+}
+
+function orderChain(
+  chain: string[],
+  groups: Map<string, Group>,
+  familiesOf: Map<string, FamilyUnit[]>,
+  byId: Map<string, Person>,
+  home: Map<string, string>,
+  x: Map<string, number>,
+) {
+  const groupOf = groupOfPerson(groups);
+  const ordered = orderGroupIds(chain, groups, familiesOf, byId, groupOf, x);
+  chain.splice(0, chain.length, ...ordered);
+  for (let index = 0; index < chain.length; index += 1) {
+    const group = groups.get(chain[index]);
+    if (!group) continue;
+    const previous = index > 0 ? groups.get(chain[index - 1]) ?? null : null;
+    const next = index < chain.length - 1 ? groups.get(chain[index + 1]) ?? null : null;
+    group.row = orientGroup(group, previous, next, familiesOf, byId, home);
+  }
+}
+
+function chainWidth(chain: string[], groups: Map<string, Group>, familiesOf: Map<string, FamilyUnit[]>) {
+  let width = 0;
+  chain.forEach((groupId, index) => {
+    const group = groups.get(groupId);
+    if (!group?.row.length) return;
+    if (index) {
+      const prev = groups.get(chain[index - 1]);
+      const left = prev?.row[prev.row.length - 1];
+      const right = group.row[0];
+      width += left && right && married(familiesOf, left, right) ? COUPLE_GAP : GROUP_GAP;
+    }
+    width += packedWidth(group.row, familiesOf);
+  });
+  return width;
+}
+
+function placeChain(
+  chain: string[],
   left: number,
-  blockById: Map<string, Block>,
-  unitById: Map<string, FamilyUnit>,
+  groups: Map<string, Group>,
   familiesOf: Map<string, FamilyUnit[]>,
   x: Map<string, number>,
 ) {
   let cursor = left;
-  const households = splitHouseholds(block.members, familiesOf);
-  households.forEach((household, index) => {
-    if (index > 0) cursor += BLOCK_GAP;
-    cursor += placeHousehold(block, household, cursor, blockById, unitById, familiesOf, x, true);
+  chain.forEach((groupId, index) => {
+    const group = groups.get(groupId);
+    if (!group?.row.length) return;
+    if (index) {
+      const prev = groups.get(chain[index - 1]);
+      const edgeLeft = prev?.row[prev.row.length - 1];
+      const edgeRight = group.row[0];
+      cursor += edgeLeft && edgeRight && married(familiesOf, edgeLeft, edgeRight) ? COUPLE_GAP : GROUP_GAP;
+    }
+    placeMembers(group.row, cursor, familiesOf, x);
+    cursor += packedWidth(group.row, familiesOf);
   });
 }
 
-function placeHousehold(
-  block: Block,
-  household: string[],
-  left: number,
-  blockById: Map<string, Block>,
-  unitById: Map<string, FamilyUnit>,
+function placeMembers(members: string[], left: number, familiesOf: Map<string, FamilyUnit[]>, x: Map<string, number>) {
+  let cursor = left;
+  members.forEach((id, index) => {
+    if (index > 0) cursor += gapBetween(members[index - 1], id, familiesOf) + NODE_W;
+    x.set(id, cursor + NODE_W / 2);
+  });
+}
+
+function seatNearbySpouses(
+  groups: Map<string, Group>,
+  generations: number[],
   familiesOf: Map<string, FamilyUnit[]>,
+  byId: Map<string, Person>,
   x: Map<string, number>,
-  commit: boolean,
 ) {
-  const children = householdChildren(block, household, blockById, unitById);
-  const peopleWidth = packedWidth(household, familiesOf);
-  placeMembers(household, left, x, familiesOf);
-  let prevRight = Number.NEGATIVE_INFINITY;
-  let minLeft = left;
-  let maxRight = left + peopleWidth;
-  for (const child of children) {
-    const unit = unitById.get(child.id);
-    const target = coupleMidpoint(unit, x) ?? left + peopleWidth / 2;
-    let childLeft = target - child.width / 2;
-    if (childLeft < prevRight + BLOCK_GAP) childLeft = prevRight + BLOCK_GAP;
-    if (commit) child.left = childLeft;
-    prevRight = childLeft + child.width;
-    minLeft = Math.min(minLeft, childLeft);
-    maxRight = Math.max(maxRight, childLeft + child.width);
-  }
-  const shift = left - minLeft;
-  if (shift) {
-    for (const id of household) {
-      const current = x.get(id);
-      if (current != null) x.set(id, current + shift);
+  const groupOf = groupOfPerson(groups);
+  const siblingCount = (id: string) => groups.get(groupOf.get(id) ?? "")?.blood.length ?? 1;
+  for (const generation of generations) {
+    const seen = new Set<string>();
+    const couples: { mover: string; keeper: string }[] = [];
+    for (const group of groups.values()) {
+      if (group.generation !== generation) continue;
+      for (const id of group.row) {
+        for (const unit of familiesOf.get(id) ?? []) {
+          const spouse = unit.partners.find((partner) => partner !== id);
+          if (!spouse || !x.has(id) || !x.has(spouse) || seen.has(unit.id)) continue;
+          seen.add(unit.id);
+          const gap = Math.abs((x.get(id) ?? 0) - (x.get(spouse) ?? 0));
+          if (gap <= NODE_W + COUPLE_GAP + 1 || gap > 1200) continue;
+          const mover = siblingCount(id) < siblingCount(spouse) ? id : spouse;
+          const keeper = mover === id ? spouse : id;
+          couples.push({ mover, keeper });
+        }
+      }
     }
-    if (commit) {
-      for (const child of children) child.left += shift;
+    couples.sort((a, b) => (x.get(a.keeper) ?? 0) - (x.get(b.keeper) ?? 0));
+    for (const { mover, keeper } of couples) {
+      const keeperX = x.get(keeper) ?? 0;
+      const moverX = x.get(mover) ?? 0;
+      if (Math.abs(moverX - keeperX) <= NODE_W + COUPLE_GAP + 1) continue;
+      const preferLeft = moverX < keeperX;
+      const sideOccupied = (side: number) =>
+        [...x.entries()].some(([other, value]) => other !== mover && other !== keeper && byId.get(other)?.generation === generation && Math.sign(value - keeperX) === side && Math.abs(value - keeperX) < NODE_W + COUPLE_GAP + 2 && married(familiesOf, keeper, other));
+      const side = preferLeft && !sideOccupied(-1) ? -1 : !preferLeft && !sideOccupied(1) ? 1 : sideOccupied(-1) ? 1 : -1;
+      const target = keeperX + side * 1;
+      shiftPersonTree(mover, target - moverX, byId, x, new Set());
     }
   }
-  return maxRight - minLeft;
 }
 
-function coupleMidpoint(unit: FamilyUnit | undefined, x: Map<string, number>) {
-  const xs = (unit?.partners ?? []).map((id) => x.get(id)).filter((value): value is number => value != null);
-  if (!xs.length) return null;
-  return (Math.min(...xs) + Math.max(...xs)) / 2;
+function shiftPersonTree(id: string, delta: number, byId: Map<string, Person>, x: Map<string, number>, seen: Set<string>) {
+  if (seen.has(id) || Math.abs(delta) < 1) return;
+  seen.add(id);
+  const current = x.get(id);
+  if (current != null) x.set(id, current + delta);
+  for (const childId of byId.get(id)?.childIds ?? []) {
+    if (x.has(childId)) shiftPersonTree(childId, delta, byId, x, seen);
+  }
 }
 
-function rootAnchor(block: Block, byId: Map<string, Person>) {
-  const person = byId.get(block.members.find((id) => byId.get(id)?.side === "sammy" || byId.get(id)?.side === "frasier") ?? block.members[0]);
-  const side = person?.side === "sammy" ? 0 : person?.side === "both" ? 1 : 2;
-  return side * 100000 + (person?.birthYear ?? 0);
+function seatLoneAncestors(
+  groups: Map<string, Group>,
+  byId: Map<string, Person>,
+  x: Map<string, number>,
+) {
+  const groupOf = groupOfPerson(groups);
+  for (const person of byId.values()) {
+    if (!x.has(person.id) || person.generation < 6) continue;
+    if (person.parentIds.length || person.spouseIds.length) continue;
+    const kids = person.childIds.filter((id) => x.has(id));
+    if (kids.length !== 1) continue;
+    const childId = kids[0];
+    const childX = x.get(childId);
+    const parentX = x.get(person.id);
+    if (childX == null || parentX == null || Math.abs(parentX - childX) <= 700) continue;
+    const otherXs = (byId.get(childId)?.parentIds ?? [])
+      .filter((id) => id !== person.id && x.has(id))
+      .map((id) => x.get(id)!);
+    let target = childX;
+    if (otherXs.length) {
+      const otherMid = otherXs.reduce((sum, value) => sum + value, 0) / otherXs.length;
+      const gap = NODE_W + COUPLE_GAP;
+      target = childX <= otherMid ? Math.min(...otherXs) - gap : Math.max(...otherXs) + gap;
+    }
+    const group = groups.get(groupOf.get(person.id) ?? "");
+    if (!group) continue;
+    shiftGroup(group, target - parentX, x);
+  }
+}
+
+function shiftGroup(group: Group, delta: number, x: Map<string, number>) {
+  if (Math.abs(delta) < 1) return;
+  for (const id of group.row) {
+    const current = x.get(id);
+    if (current != null) x.set(id, current + delta);
+  }
 }
 
 function separatePeople(
-  blocksByGen: Map<number, Block[]>,
+  groups: Map<string, Group>,
   generations: number[],
-  x: Map<string, number>,
   familiesOf: Map<string, FamilyUnit[]>,
+  x: Map<string, number>,
 ) {
   for (const generation of generations) {
-    const people = (blocksByGen.get(generation) ?? [])
-      .flatMap((block) => block.members)
+    const people = [...groups.values()]
+      .filter((group) => group.generation === generation)
+      .flatMap((group) => group.row)
+      .filter((id) => x.has(id))
       .sort((a, b) => (x.get(a) ?? 0) - (x.get(b) ?? 0));
     for (let index = 1; index < people.length; index += 1) {
       const prev = people[index - 1];
       const id = people[index];
-      const gap = married(familiesOf, prev, id) ? COUPLE_GAP : SIB_GAP;
+      const gap = gapBetween(prev, id, familiesOf);
       const minX = (x.get(prev) ?? 0) + NODE_W + gap;
       if ((x.get(id) ?? 0) + 0.5 < minX) x.set(id, minX);
     }
