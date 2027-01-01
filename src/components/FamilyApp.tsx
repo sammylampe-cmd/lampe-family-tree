@@ -248,7 +248,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     setFocusTrail([]);
     treeBeforeFocus.current = null;
     setFilter(next);
-    setExpandAll(false);
+    setExpandAll(next === "all");
     setOpenBranches(new Set());
     setOpenFamilies(new Set());
     compactView.current = null;

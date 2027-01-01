@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "tsx scripts/write-family.ts",
+    "prebuild": "tsx scripts/check-tree.ts && tsx scripts/write-family.ts",
     "build": "next build && node scripts/write-404.mjs",
     "dev": "tsx scripts/write-family.ts && next dev",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:tree": "tsx scripts/check-tree.ts"
   },
   "dependencies": {
     "next": "15.5.9",

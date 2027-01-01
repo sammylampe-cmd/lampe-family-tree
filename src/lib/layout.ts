@@ -111,9 +111,7 @@ export function visiblePeople(data: FamilyData, options: LayoutOptions) {
   const visible = new Set<string>();
 
   if (options.showEveryone) {
-    for (const person of data.people) {
-      if (inScope(person, options.filter, byId)) visible.add(person.id);
-    }
+    for (const person of data.people) visible.add(person.id);
     return { visible, anchors, hops, byId };
   }
 
@@ -131,9 +129,7 @@ export function visiblePeople(data: FamilyData, options: LayoutOptions) {
   for (const person of data.people) {
     if (visible.has(person.id) || !inScope(person, options.filter, byId)) continue;
     if (!options.openBranches.has(branchKey(person))) continue;
-    const hop = hops.get(person.id);
-    const disconnectedRoot = hop == null && person.parentIds.length === 0;
-    if (hop === 1 || disconnectedRoot) visible.add(person.id);
+    visible.add(person.id);
   }
 
   let grew = true;
@@ -321,7 +317,7 @@ export function layoutFocus(data: FamilyData, focusId: string, includeRing: bool
   const byId = new Map(data.people.map((person) => [person.id, person]));
   const focus = byId.get(focusId);
   const empty = { nodes: [] as Placed[], clusters: [] as Cluster[], canvasW: 420, canvasH: 640, visibleIds: new Set<string>() };
-  if (!focus || focus.hideFromTree) return empty;
+  if (!focus) return empty;
 
   const taken = new Set<string>([focus.id]);
   const spouses = visibleRelatives(byId, focus.spouseIds, taken);

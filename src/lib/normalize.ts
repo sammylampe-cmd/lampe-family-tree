@@ -357,7 +357,7 @@ export function normalizeTree(raw: RawTree): FamilyData {
         ? { date: family.marriage.date, place: family.marriage.place }
         : null,
       confidence,
-      onTree: family.id !== "F3",
+      onTree: true,
     };
   });
 
