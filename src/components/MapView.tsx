@@ -489,10 +489,10 @@ export function MapView({
             );
           })}
           <div className="journey-photos">
-            {journeyPhotos(photos, journey.peopleIds, peopleById).length === 0 ? (
+            {journeyPhotos(photos, journey.peopleIds).length === 0 ? (
               <p className="hint inset-copy">Place, ship, and ancestor photos will appear here when they are added.</p>
             ) : (
-              journeyPhotos(photos, journey.peopleIds, peopleById).map((photo) => (
+              journeyPhotos(photos, journey.peopleIds).map((photo) => (
                 <figure key={photo.file}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={photoSrc(photo.file, photoBase)} alt={photo.caption} loading="lazy" decoding="async" />

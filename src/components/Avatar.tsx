@@ -14,16 +14,12 @@ export function initials(person: Person) {
   return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
 }
 
-export function canShowPhotos(person: Person) {
-  return !(person.living && person.generation === 1);
-}
-
 export function Avatar({ person, large = false }: { person: Person; large?: boolean }) {
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
   const base = BASE_PATH;
   const records = usePhotoManifest(`${BASE_PATH}/photos/manifest.json`);
-  const portrait = canShowPhotos(person) ? primaryPortrait(records, person.id) : null;
+  const portrait = primaryPortrait(records, person.id);
   const src = portrait ? avatarSrc(portrait, base) : null;
   useEffect(() => {
     const node = imgRef.current;

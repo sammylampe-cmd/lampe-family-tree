@@ -2,7 +2,6 @@
 
 import { useMemo } from "react";
 import { VirtualList } from "./VirtualList";
-import { canShowPhotos } from "./Avatar";
 import { tapFeedback } from "@/lib/haptics";
 import { usePhotoManifest } from "@/lib/photo-store";
 import { storyPhoto, storySrc } from "@/lib/photos";
@@ -19,17 +18,15 @@ function storyTitle(item: StoryItem) {
 function StoryPerson({
   person,
   photos,
-  people,
   photoBase,
   onOpen,
 }: {
   person: Person;
   photos: ReturnType<typeof usePhotoManifest>;
-  people: Map<string, Person>;
   photoBase: string;
   onOpen: (person: Person) => void;
 }) {
-  const photo = canShowPhotos(person) ? storyPhoto(photos, person.id, people) : null;
+  const photo = storyPhoto(photos, person.id);
   return (
     <button
       className="result story-result"
@@ -65,7 +62,6 @@ export function StoriesView({
   photoBase?: string;
 }) {
   const photos = usePhotoManifest(`${photoBase}/photos/manifest.json`);
-  const people = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data.people]);
   const stories = useMemo(() => {
     const items: StoryItem[] = [
       { kind: "marriages", title: data.callout.title, summary: data.callout.summary },
@@ -105,7 +101,6 @@ export function StoriesView({
             <StoryPerson
               person={item.person}
               photos={photos}
-              people={people}
               photoBase={photoBase}
               onOpen={onOpen}
             />

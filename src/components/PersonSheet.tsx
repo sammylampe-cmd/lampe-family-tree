@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Avatar, canShowPhotos } from "./Avatar";
+import { Avatar } from "./Avatar";
 import { BASE_PATH } from "@/lib/base-path";
 import { PhotoGallery } from "./PhotoGallery";
 import { prefersReducedMotion, tapFeedback } from "@/lib/haptics";
@@ -434,7 +434,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
           </div>
         )}
 
-        {canShowPhotos(person) && <PhotoGallery personId={person.id} records={photos} people={data.people} base={photoBase} />}
+        <PhotoGallery personId={person.id} records={photos} base={photoBase} />
 
       </section>
     </>

@@ -1,5 +1,3 @@
-import type { Person } from "./types";
-
 export type PhotoRecord = {
   personIds: string[];
   file: string;
@@ -55,25 +53,17 @@ export function loadPhotoManifest(url: string) {
   return pending;
 }
 
-export function isMinor(person: Person | undefined) {
-  return Boolean(person?.living && person.generation === 1);
+export function photosFor(records: PhotoRecord[], personId: string) {
+  return records.filter((record) => record.personIds.includes(personId));
 }
 
-export function showsMinor(record: PhotoRecord, people: ReadonlyMap<string, Person>) {
-  return record.personIds.some((id) => isMinor(people.get(id)));
-}
-
-export function photosFor(records: PhotoRecord[], personId: string, people?: ReadonlyMap<string, Person>) {
-  return records.filter((record) => record.personIds.includes(personId) && !(people && showsMinor(record, people)));
-}
-
-export function primaryPortrait(records: PhotoRecord[], personId: string, people?: ReadonlyMap<string, Person>) {
-  const portraits = photosFor(records, personId, people).filter((record) => record.kind === "portrait");
+export function primaryPortrait(records: PhotoRecord[], personId: string) {
+  const portraits = photosFor(records, personId).filter((record) => record.kind === "portrait");
   return portraits.find((record) => record.primary) ?? portraits[0] ?? null;
 }
 
-export function storyPhoto(records: PhotoRecord[], personId: string, people?: ReadonlyMap<string, Person>) {
-  const mine = photosFor(records, personId, people);
+export function storyPhoto(records: PhotoRecord[], personId: string) {
+  const mine = photosFor(records, personId);
   return (
     mine.find((record) => record.kind === "portrait" && record.primary) ??
     mine.find((record) => record.kind === "portrait") ??
@@ -92,10 +82,10 @@ const JOURNEY_KIND_ORDER: Record<string, number> = {
   other: 4,
 };
 
-export function journeyPhotos(records: PhotoRecord[], personIds: string[], people?: ReadonlyMap<string, Person>) {
+export function journeyPhotos(records: PhotoRecord[], personIds: string[]) {
   const ids = new Set(personIds);
   return records
-    .filter((record) => record.personIds.some((id) => ids.has(id)) && !(people && showsMinor(record, people)))
+    .filter((record) => record.personIds.some((id) => ids.has(id)))
     .sort((a, b) => (JOURNEY_KIND_ORDER[a.kind] ?? 9) - (JOURNEY_KIND_ORDER[b.kind] ?? 9));
 }
 
