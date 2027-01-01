@@ -15,7 +15,6 @@ type Props = {
   onToggleBranch: (branch: string) => void;
   onToggleFamily: (personId: string) => void;
   onOpen: (person: Person, rect?: DOMRect | null) => void;
-  onCallout: () => void;
   onPan?: () => void;
   focusId: string | null;
 };
@@ -38,7 +37,6 @@ export function TreeCanvas({
   onToggleBranch,
   onToggleFamily,
   onOpen,
-  onCallout,
   onPan,
   focusId,
 }: Props) {
@@ -263,10 +261,6 @@ export function TreeCanvas({
           </button>
         ))}
       </div>
-      <button className="callout" onClick={onCallout} type="button">
-        <strong>Three Laviage–Nathan marriages</strong>
-        <span>Tap for the three sibling marriages around Harriet.</span>
-      </button>
       <div
         ref={wrapRef}
         className="tree-wrap"

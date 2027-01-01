@@ -289,14 +289,20 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             onToggleBranch={toggleBranch}
             onToggleFamily={toggleFamily}
             onOpen={openPerson}
-            onCallout={() => setCalloutOpen(true)}
             onPan={() => setCollapsed(true)}
             focusId={focusId}
           />
         </div>
         {timelineOpen && <TimelineView data={data} onOpen={openPerson} onScroll={(top) => setCollapsed(top > 12)} />}
         {tab === "map" && !timelineOpen && <MapView data={data} onOpen={openPerson} />}
-        {tab === "stories" && !timelineOpen && <StoriesView data={data} onOpen={openPerson} onScroll={(top) => setCollapsed(top > 12)} />}
+        {tab === "stories" && !timelineOpen && (
+          <StoriesView
+            data={data}
+            onOpen={openPerson}
+            onOpenMarriages={() => setCalloutOpen(true)}
+            onScroll={(top) => setCollapsed(top > 12)}
+          />
+        )}
         {tab === "search" && !timelineOpen && <SearchView data={data} onOpen={openPerson} />}
       </main>
 

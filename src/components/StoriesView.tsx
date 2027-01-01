@@ -5,19 +5,32 @@ import { VirtualList } from "./VirtualList";
 import { tapFeedback } from "@/lib/haptics";
 import type { FamilyData, Person } from "@/lib/types";
 
+type StoryItem =
+  | { kind: "marriages"; title: string; summary: string }
+  | { kind: "person"; person: Person };
+
+function storyTitle(item: StoryItem) {
+  return item.kind === "person" ? item.person.displayName : item.title;
+}
+
 export function StoriesView({
   data,
   onOpen,
+  onOpenMarriages,
   onScroll,
 }: {
   data: FamilyData;
   onOpen: (person: Person) => void;
+  onOpenMarriages: () => void;
   onScroll?: (top: number) => void;
 }) {
-  const stories = useMemo(
-    () => data.people.filter((person) => person.bio).sort((a, b) => a.displayName.localeCompare(b.displayName)),
-    [data.people],
-  );
+  const stories = useMemo(() => {
+    const items: StoryItem[] = [
+      { kind: "marriages", title: data.callout.title, summary: data.callout.summary },
+      ...data.people.filter((person) => person.bio).map((person) => ({ kind: "person" as const, person })),
+    ];
+    return items.sort((a, b) => storyTitle(a).localeCompare(storyTitle(b)));
+  }, [data]);
 
   return (
     <div className="panel search-panel" onScroll={(event) => onScroll?.(event.currentTarget.scrollTop)}>
@@ -32,19 +45,33 @@ export function StoriesView({
             <p>Stories appear here for people who have one.</p>
           </div>
         }
-        render={(person) => (
-          <button
-            className="result story-result"
-            type="button"
-            onClick={() => {
-              tapFeedback();
-              onOpen(person);
-            }}
-          >
-            <strong className={person.nameUnknown ? "unknown" : undefined}>{person.displayName}</strong>
-            <div className="hint">{person.bio}</div>
-          </button>
-        )}
+        render={(item) =>
+          item.kind === "marriages" ? (
+            <button
+              className="result story-result"
+              type="button"
+              onClick={() => {
+                tapFeedback();
+                onOpenMarriages();
+              }}
+            >
+              <strong>{item.title}</strong>
+              <div className="hint">{item.summary}</div>
+            </button>
+          ) : (
+            <button
+              className="result story-result"
+              type="button"
+              onClick={() => {
+                tapFeedback();
+                onOpen(item.person);
+              }}
+            >
+              <strong className={item.person.nameUnknown ? "unknown" : undefined}>{item.person.displayName}</strong>
+              <div className="hint">{item.person.bio}</div>
+            </button>
+          )
+        }
       />
     </div>
   );
