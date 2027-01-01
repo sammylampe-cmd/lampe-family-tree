@@ -2,9 +2,9 @@
   "title": "Lampe and Lipton-Weisz Family Tree",
   "updated": "Jan 1, 2027",
   "counts": {
-    "people": 511,
+    "people": 512,
     "generations": 8,
-    "confirmed": 434,
+    "confirmed": 435,
     "probable": 72,
     "possible": 5
   },
@@ -9569,7 +9569,7 @@
     {
       "id": "I140",
       "name": "Zachary Weisz",
-      "relationship": "Son of Jonathan Weisz and Kimberly Weisz; one of three triplets; first cousin of Frasier",
+      "relationship": "Son of Jonathan Weisz and Kimberly Weisz; one of three triplets; first cousin of Frasier; married to Meghan",
       "generation": 2,
       "side": "frasier",
       "branch": "Lipton / Weisz",
@@ -9599,7 +9599,15 @@
           }
         ],
         "children": [],
-        "spouses": [],
+        "spouses": [
+          {
+            "id": "I513",
+            "family": "F202",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
         "siblings": [
           "I141",
           "I139"
@@ -30533,6 +30541,48 @@
       "sources": [],
       "story": null,
       "bio": null
+    },
+    {
+      "id": "I513",
+      "name": "Meghan (Megan) Weisz",
+      "relationship": "Wife of Zachary Weisz",
+      "generation": 2,
+      "side": "frasier",
+      "branch": "Lipton / Weisz",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I140",
+            "family": "F202",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null
     }
   ],
   "families": [
@@ -33592,6 +33642,15 @@
           "type": "adoptive"
         }
       ],
+      "marriage": null
+    },
+    {
+      "id": "F202",
+      "partners": [
+        "I140",
+        "I513"
+      ],
+      "children": [],
       "marriage": null
     }
   ]
