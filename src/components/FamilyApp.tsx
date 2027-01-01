@@ -1,0 +1,366 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { MapIcon, MeIcon, MoonIcon, SearchIcon, StoriesIcon, SunIcon, TreeIcon } from "./Icons";
+import { PersonSheet } from "./PersonSheet";
+import { TreeCanvas } from "./TreeCanvas";
+import { withBase } from "@/lib/base-path";
+import { tapFeedback } from "@/lib/haptics";
+import { planReveal } from "@/lib/layout";
+import type { FamilyData, FilterId, Person } from "@/lib/types";
+
+const MapView = dynamic(() => import("./MapView").then((mod) => mod.MapView), {
+  ssr: false,
+  loading: () => <div className="panel"><p className="hint">Loading map…</p></div>,
+});
+const TimelineView = dynamic(() => import("./TimelineView").then((mod) => mod.TimelineView), {
+  ssr: false,
+  loading: () => <div className="panel"><p className="hint">Loading timeline…</p></div>,
+});
+const SearchView = dynamic(() => import("./SearchView").then((mod) => mod.SearchView), {
+  ssr: false,
+  loading: () => <div className="panel"><p className="hint">Loading search…</p></div>,
+});
+const StoriesView = dynamic(() => import("./StoriesView").then((mod) => mod.StoriesView), {
+  ssr: false,
+  loading: () => <div className="panel"><p className="hint">Loading stories…</p></div>,
+});
+
+type Tab = "tree" | "search" | "stories" | "map";
+
+const FILTERS: { id: FilterId; label: string }[] = [
+  { id: "direct", label: "Direct line" },
+  { id: "all", label: "Everyone" },
+  { id: "sammy", label: "Sammy's side" },
+  { id: "frasier", label: "Frasier's side" },
+  { id: "laviage", label: "Laviage & Nathan" },
+];
+
+const TABS: { id: Tab; label: string; icon: typeof TreeIcon }[] = [
+  { id: "tree", label: "Tree", icon: TreeIcon },
+  { id: "search", label: "Search", icon: SearchIcon },
+  { id: "stories", label: "Stories", icon: StoriesIcon },
+  { id: "map", label: "Map", icon: MapIcon },
+];
+
+export function FamilyApp({ initialData }: { initialData: FamilyData }) {
+  const [data, setData] = useState<FamilyData>(initialData);
+  const [tab, setTab] = useState<Tab>("tree");
+  const [timelineOpen, setTimelineOpen] = useState(false);
+  const [filter, setFilter] = useState<FilterId>("direct");
+  const [openBranches, setOpenBranches] = useState<Set<string>>(new Set());
+  const [openFamilies, setOpenFamilies] = useState<Set<string>>(new Set());
+  const [selected, setSelected] = useState<Person | null>(null);
+  const [origin, setOrigin] = useState<DOMRect | null>(null);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const [calloutOpen, setCalloutOpen] = useState(false);
+  const [dark, setDark] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [updateReady, setUpdateReady] = useState(false);
+  const pullStart = useRef<number | null>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const stored = localStorage.getItem("theme");
+    const apply = (next: boolean) => {
+      setDark(next);
+      document.documentElement.classList.toggle("dark", next);
+    };
+    apply(stored ? stored === "dark" : media.matches);
+    const onChange = () => {
+      if (!localStorage.getItem("theme")) apply(media.matches);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return;
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    const onControllerChange = () => {
+      if (hadController) setUpdateReady(true);
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+
+    void navigator.serviceWorker.register(withBase("/sw.js"), { scope: withBase("/") }).then((registration) => {
+      const markWaiting = () => {
+        if (registration.waiting && navigator.serviceWorker.controller) setUpdateReady(true);
+      };
+      markWaiting();
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        worker?.addEventListener("statechange", () => {
+          if (worker.state === "installed" || worker.state === "activated") markWaiting();
+          if (worker.state === "activated" && hadController) setUpdateReady(true);
+        });
+      });
+      void registration.update();
+    });
+
+    const onVisible = () => {
+      if (document.visibilityState === "visible") {
+        void navigator.serviceWorker.getRegistration().then((registration) => registration?.update());
+      }
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, []);
+
+  const people = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
+
+  async function loadFamily() {
+    const response = await fetch(withBase("/family.json"));
+    if (!response.ok) return;
+    const payload = (await response.json()) as FamilyData;
+    setData(payload);
+  }
+
+  async function refresh() {
+    setRefreshing(true);
+    await loadFamily();
+    setRefreshing(false);
+  }
+
+  function openPerson(person: Person, rect?: DOMRect | null) {
+    const plan = planReveal(data, person.id, filter);
+    if (plan.branches.size || plan.families.size) {
+      setOpenBranches((current) => new Set([...current, ...plan.branches]));
+      setOpenFamilies((current) => new Set([...current, ...plan.families]));
+    }
+    setOrigin(rect ?? null);
+    setSelected(person);
+    setFocusId(person.id);
+    setCalloutOpen(false);
+    tapFeedback();
+  }
+
+  function changeFilter(next: FilterId) {
+    setFilter(next);
+    setOpenBranches(new Set());
+    setOpenFamilies(new Set());
+    tapFeedback();
+  }
+
+  function toggleBranch(branch: string) {
+    setOpenBranches((current) => {
+      const next = new Set(current);
+      if (next.has(branch)) next.delete(branch);
+      else next.add(branch);
+      return next;
+    });
+    tapFeedback();
+  }
+
+  function toggleFamily(personId: string) {
+    setOpenFamilies((current) => {
+      const next = new Set(current);
+      if (next.has(personId)) next.delete(personId);
+      else next.add(personId);
+      return next;
+    });
+    setFocusId(personId);
+    tapFeedback();
+  }
+
+  function toggleTheme() {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+    tapFeedback();
+  }
+
+  function jumpToSammy() {
+    const sammy = people.get("I3");
+    if (!sammy) return;
+    setTab("tree");
+    setTimelineOpen(false);
+    setFilter("direct");
+    openPerson(sammy);
+  }
+
+  function selectTab(next: Tab) {
+    setTab(next);
+    setTimelineOpen(false);
+    setCollapsed(false);
+    tapFeedback();
+  }
+
+  const title = timelineOpen
+    ? "Timeline"
+    : tab === "tree"
+      ? "Family Tree"
+      : tab === "map"
+        ? "Map"
+        : tab === "stories"
+          ? "Stories"
+          : "Search";
+
+  return (
+    <div
+      className="app-shell"
+      onPointerDown={(event) => {
+        const panel = (event.target as HTMLElement).closest(".panel");
+        if (panel && panel.scrollTop <= 0) pullStart.current = event.clientY;
+      }}
+      onPointerUp={(event) => {
+        if (pullStart.current == null) return;
+        const dy = event.clientY - pullStart.current;
+        pullStart.current = null;
+        if (dy > 72) void refresh();
+      }}
+    >
+      <header className={`topbar ${collapsed ? "collapsed" : ""}`}>
+        <div className="nav-row">
+          <p className="nav-title">{collapsed ? title : "Brooks and Lottie"}</p>
+          <div className="nav-actions">
+            <button className="icon-btn" type="button" onClick={jumpToSammy} aria-label="Jump to Sammy">
+              <MeIcon />
+            </button>
+            <button className="icon-btn" type="button" onClick={toggleTheme} aria-label="Toggle appearance">
+              {dark ? <SunIcon /> : <MoonIcon />}
+            </button>
+          </div>
+        </div>
+        <h1 className="large-title">{title}</h1>
+        {tab === "tree" && !timelineOpen && (
+          <>
+            <div className="segmented filters" role="tablist" aria-label="Tree filters">
+              {FILTERS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={filter === item.id ? "active" : ""}
+                  onClick={() => changeFilter(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <button
+              className="text-btn timeline-link"
+              type="button"
+              onClick={() => {
+                setTimelineOpen(true);
+                setCollapsed(false);
+                tapFeedback();
+              }}
+            >
+              Timeline
+            </button>
+          </>
+        )}
+        {timelineOpen && (
+          <button
+            className="text-btn timeline-link"
+            type="button"
+            onClick={() => {
+              setTimelineOpen(false);
+              tapFeedback();
+            }}
+          >
+            Back to tree
+          </button>
+        )}
+        {refreshing && <p className="hint refresh-hint">Updating…</p>}
+      </header>
+
+      {updateReady && (
+        <div className="update-banner" role="status">
+          <span>Update available</span>
+          <button className="text-btn" type="button" onClick={() => window.location.reload()}>
+            Reload
+          </button>
+        </div>
+      )}
+
+      <main className="stage">
+        <div className={`tree-pane ${tab === "tree" && !timelineOpen ? "" : "away"}`} aria-hidden={tab !== "tree" || timelineOpen}>
+          <TreeCanvas
+            data={data}
+            filter={filter}
+            openBranches={openBranches}
+            openFamilies={openFamilies}
+            onToggleBranch={toggleBranch}
+            onToggleFamily={toggleFamily}
+            onOpen={openPerson}
+            onCallout={() => setCalloutOpen(true)}
+            onPan={() => setCollapsed(true)}
+            focusId={focusId}
+          />
+        </div>
+        {timelineOpen && <TimelineView data={data} onOpen={openPerson} onScroll={(top) => setCollapsed(top > 12)} />}
+        {tab === "map" && !timelineOpen && <MapView data={data} onOpen={openPerson} />}
+        {tab === "stories" && !timelineOpen && <StoriesView data={data} onOpen={openPerson} onScroll={(top) => setCollapsed(top > 12)} />}
+        {tab === "search" && !timelineOpen && <SearchView data={data} onOpen={openPerson} />}
+      </main>
+
+      <nav className="tabbar" aria-label="Views">
+        {TABS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`tab ${tab === item.id && !timelineOpen ? "active" : ""}`}
+              onClick={() => selectTab(item.id)}
+            >
+              <Icon />
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
+
+      {selected && (
+        <PersonSheet
+          person={people.get(selected.id) ?? selected}
+          data={data}
+          origin={origin}
+          onClose={() => setSelected(null)}
+          onJump={(person) => openPerson(person)}
+        />
+      )}
+
+      {calloutOpen && (
+        <>
+          <button className="sheet-backdrop" aria-label="Close" onClick={() => setCalloutOpen(false)} type="button" />
+          <section className="sheet detent-medium" role="dialog" aria-modal="true">
+            <div className="grabber" />
+            <h2>{data.callout.title}</h2>
+            <p className="story">{data.callout.summary}</p>
+            <div className="inset-group" style={{ marginTop: 16 }}>
+              {data.callout.marriages.map((marriage) => {
+                const husband = people.get(marriage.husband);
+                const wife = people.get(marriage.wife);
+                return (
+                  <div key={marriage.familyId} className="inset-row source-row">
+                    <strong>
+                      {husband?.displayName} & {wife?.displayName}
+                    </strong>
+                    <small>{marriage.note}</small>
+                    {husband && (
+                      <button className="text-btn" type="button" onClick={() => openPerson(husband)}>
+                        {husband.displayName}
+                      </button>
+                    )}
+                    {wife && (
+                      <button className="text-btn" type="button" onClick={() => openPerson(wife)}>
+                        {wife.displayName}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </>
+      )}
+    </div>
+  );
+}

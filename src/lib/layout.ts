@@ -1,0 +1,299 @@
+import type { FamilyData, FilterId, Person } from "./types";
+
+export const NODE_W = 112;
+export const NODE_H = 124;
+
+const GEN_Y: Record<number, number> = {
+  7: 110,
+  6: 310,
+  5: 510,
+  4: 710,
+  3: 910,
+  2: 1110,
+  1: 1310,
+};
+
+const SLOT = NODE_W + 22;
+const MARGIN_X = 168;
+
+export type Placed = Person & { x: number; y: number; hiddenFamily: number };
+
+export type Cluster = {
+  id: string;
+  label: string;
+  open: boolean;
+  hiddenCount: number;
+  memberIds: string[];
+};
+
+export type LayoutOptions = {
+  filter: FilterId;
+  openBranches: ReadonlySet<string>;
+  openFamilies: ReadonlySet<string>;
+};
+
+export type TreeLayout = {
+  nodes: Placed[];
+  clusters: Cluster[];
+  canvasW: number;
+  canvasH: number;
+  visibleIds: Set<string>;
+};
+
+export function matchesFilter(person: Person, filter: FilterId) {
+  if (person.hideFromTree) return false;
+  if (filter === "all") return true;
+  if (filter === "sammy") return person.side === "sammy" || person.side === "both";
+  if (filter === "frasier") return person.side === "frasier" || person.side === "both";
+  if (filter === "direct") return person.directLine;
+  return person.laviageNathan;
+}
+
+function inScope(person: Person, filter: FilterId, byId: Map<string, Person>) {
+  if (person.hideFromTree) return false;
+  if (filter === "direct") return true;
+  if (matchesFilter(person, filter)) return true;
+  return person.spouseIds.some((id) => {
+    const spouse = byId.get(id);
+    return Boolean(spouse && matchesFilter(spouse, filter));
+  });
+}
+
+function branchKey(person: Person) {
+  return person.branch || "Family";
+}
+
+function neighbors(person: Person) {
+  return [...person.parentIds, ...person.childIds, ...person.spouseIds, ...person.siblingIds];
+}
+
+function anchorIds(data: FamilyData) {
+  const byId = new Map(data.people.map((person) => [person.id, person]));
+  const ids = new Set<string>();
+  for (const person of data.people) {
+    if (person.hideFromTree || !person.directLine) continue;
+    ids.add(person.id);
+    for (const spouseId of person.spouseIds) {
+      const spouse = byId.get(spouseId);
+      if (spouse && !spouse.hideFromTree) ids.add(spouse.id);
+    }
+  }
+  return ids;
+}
+
+function hopMap(data: FamilyData, anchors: Set<string>) {
+  const byId = new Map(data.people.map((person) => [person.id, person]));
+  const hops = new Map<string, number>();
+  const queue: string[] = [];
+  for (const id of anchors) {
+    hops.set(id, 0);
+    queue.push(id);
+  }
+  for (let index = 0; index < queue.length; index += 1) {
+    const current = byId.get(queue[index]);
+    if (!current) continue;
+    const nextHop = (hops.get(current.id) ?? 0) + 1;
+    for (const nextId of neighbors(current)) {
+      if (hops.has(nextId) || !byId.has(nextId)) continue;
+      hops.set(nextId, nextHop);
+      queue.push(nextId);
+    }
+  }
+  return hops;
+}
+
+export function visiblePeople(data: FamilyData, options: LayoutOptions) {
+  const byId = new Map(data.people.map((person) => [person.id, person]));
+  const anchors = anchorIds(data);
+  const hops = hopMap(data, anchors);
+  const visible = new Set<string>();
+
+  for (const person of data.people) {
+    if (!anchors.has(person.id) || !inScope(person, options.filter, byId)) continue;
+    visible.add(person.id);
+  }
+
+  const addIfScoped = (id: string) => {
+    const person = byId.get(id);
+    if (!person || !inScope(person, options.filter, byId)) return;
+    visible.add(id);
+  };
+
+  for (const person of data.people) {
+    if (visible.has(person.id) || !inScope(person, options.filter, byId)) continue;
+    if (!options.openBranches.has(branchKey(person))) continue;
+    const hop = hops.get(person.id);
+    const disconnectedRoot = hop == null && person.parentIds.length === 0;
+    if (hop === 1 || disconnectedRoot) visible.add(person.id);
+  }
+
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const personId of options.openFamilies) {
+      const person = byId.get(personId);
+      if (!person || !visible.has(person.id)) continue;
+      for (const relatedId of [...person.childIds, ...person.spouseIds]) {
+        if (visible.has(relatedId)) continue;
+        const before = visible.size;
+        addIfScoped(relatedId);
+        if (visible.size > before) grew = true;
+      }
+    }
+    for (const id of [...visible]) {
+      const person = byId.get(id);
+      if (!person) continue;
+      for (const spouseId of person.spouseIds) {
+        if (visible.has(spouseId)) continue;
+        const spouse = byId.get(spouseId);
+        if (!spouse || !inScope(spouse, options.filter, byId)) continue;
+        visible.add(spouseId);
+        grew = true;
+      }
+    }
+  }
+
+  return { visible, anchors, hops, byId };
+}
+
+export function planReveal(data: FamilyData, personId: string, filter: FilterId) {
+  const byId = new Map(data.people.map((person) => [person.id, person]));
+  const person = byId.get(personId);
+  const branches = new Set<string>();
+  const families = new Set<string>();
+  if (!person || person.hideFromTree) return { branches, families };
+  const anchors = anchorIds(data);
+  if (anchors.has(person.id) && inScope(person, filter, byId)) return { branches, families };
+
+  branches.add(branchKey(person));
+  const queue = [person.id];
+  const seen = new Set<string>([person.id]);
+  while (queue.length) {
+    const current = byId.get(queue.shift()!);
+    if (!current) continue;
+    branches.add(branchKey(current));
+    for (const parentId of current.parentIds) {
+      families.add(parentId);
+      const parent = byId.get(parentId);
+      if (parent) branches.add(branchKey(parent));
+      if (!seen.has(parentId)) {
+        seen.add(parentId);
+        queue.push(parentId);
+      }
+    }
+    for (const spouseId of current.spouseIds) {
+      families.add(spouseId);
+      families.add(current.id);
+      const spouse = byId.get(spouseId);
+      if (spouse) branches.add(branchKey(spouse));
+      if (!seen.has(spouseId)) {
+        seen.add(spouseId);
+        queue.push(spouseId);
+      }
+    }
+  }
+  return { branches, families };
+}
+
+function sideRank(person: Person) {
+  if (person.side === "sammy") return 0;
+  if (person.side === "both") return 1;
+  return 2;
+}
+
+function orderRow(row: Person[]) {
+  const byId = new Map(row.map((person) => [person.id, person]));
+  const placed = new Set<string>();
+  const ordered: Person[] = [];
+  for (const person of row) {
+    if (placed.has(person.id)) continue;
+    ordered.push(person);
+    placed.add(person.id);
+    for (const spouseId of person.spouseIds) {
+      const spouse = byId.get(spouseId);
+      if (!spouse || placed.has(spouse.id)) continue;
+      ordered.push(spouse);
+      placed.add(spouse.id);
+    }
+  }
+  return ordered;
+}
+
+export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout {
+  const { visible, anchors, byId } = visiblePeople(data, options);
+  const generations = [7, 6, 5, 4, 3, 2, 1];
+  const rows = new Map<number, Person[]>();
+  let widest = 1;
+
+  for (const generation of generations) {
+    const row = orderRow(
+      data.people
+        .filter((person) => person.generation === generation && visible.has(person.id))
+        .sort((a, b) => {
+          const side = sideRank(a) - sideRank(b);
+          if (side) return side;
+          const branch = branchKey(a).localeCompare(branchKey(b));
+          if (branch) return branch;
+          return a.displayName.localeCompare(b.displayName);
+        }),
+    );
+    rows.set(generation, row);
+    widest = Math.max(widest, row.length);
+  }
+
+  const canvasW = Math.max(720, MARGIN_X * 2 + Math.max(widest - 1, 0) * SLOT + NODE_W);
+  const canvasH = (GEN_Y[1] ?? 1310) + 180;
+  const placed = new Map<string, Placed>();
+
+  for (const generation of generations) {
+    const row = rows.get(generation) ?? [];
+    const span = Math.max(row.length - 1, 0) * SLOT;
+    const start = canvasW / 2 - span / 2;
+    row.forEach((person, index) => {
+      const hiddenFamily = [...person.childIds, ...person.spouseIds].filter((id) => {
+        const related = byId.get(id);
+        return related && inScope(related, options.filter, byId) && !visible.has(id);
+      }).length;
+      placed.set(person.id, {
+        ...person,
+        x: row.length === 1 ? canvasW / 2 : start + index * SLOT,
+        y: GEN_Y[generation] ?? 1310,
+        hiddenFamily,
+      });
+    });
+  }
+
+  const nodes = [...placed.values()];
+  const membersByBranch = new Map<string, Person[]>();
+  for (const person of data.people) {
+    if (!inScope(person, options.filter, byId) || anchors.has(person.id)) continue;
+    const key = branchKey(person);
+    const list = membersByBranch.get(key) ?? [];
+    list.push(person);
+    membersByBranch.set(key, list);
+  }
+
+  const clusters: Cluster[] = [];
+  for (const [branch, members] of [...membersByBranch.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const hidden = members.filter((person) => !visible.has(person.id));
+    if (!hidden.length && !options.openBranches.has(branch)) continue;
+    clusters.push({
+      id: branch,
+      label: hidden.length ? `${branch} · ${hidden.length}` : branch,
+      open: options.openBranches.has(branch),
+      hiddenCount: hidden.length,
+      memberIds: members.map((person) => person.id),
+    });
+  }
+
+  return { nodes, clusters, canvasW, canvasH, visibleIds: visible };
+}
+
+export function focusPoint(nodes: Placed[], canvasW: number, canvasH: number) {
+  const kids = nodes.filter((node) => node.id === "I1" || node.id === "I2");
+  if (!kids.length) return { x: canvasW / 2, y: canvasH / 2 };
+  return {
+    x: kids.reduce((sum, node) => sum + node.x, 0) / kids.length,
+    y: kids.reduce((sum, node) => sum + node.y, 0) / kids.length - 40,
+  };
+}

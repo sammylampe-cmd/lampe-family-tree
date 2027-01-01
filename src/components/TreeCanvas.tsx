@@ -1,0 +1,348 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Avatar } from "./Avatar";
+import { LocateIcon } from "./Icons";
+import { prefersReducedMotion } from "@/lib/haptics";
+import { focusPoint, layoutTree, NODE_H } from "@/lib/layout";
+import type { FamilyData, FilterId, Person } from "@/lib/types";
+
+type Props = {
+  data: FamilyData;
+  filter: FilterId;
+  openBranches: ReadonlySet<string>;
+  openFamilies: ReadonlySet<string>;
+  onToggleBranch: (branch: string) => void;
+  onToggleFamily: (personId: string) => void;
+  onOpen: (person: Person, rect?: DOMRect | null) => void;
+  onCallout: () => void;
+  onPan?: () => void;
+  focusId: string | null;
+};
+
+function years(person: Person) {
+  if (person.living) return "Living";
+  if (!person.birthYear && !person.deathYear) return "";
+  return `${person.birthYear ?? "?"}–${person.deathYear ?? ""}`;
+}
+
+function clampScale(scale: number) {
+  return Math.min(1.8, Math.max(0.22, scale));
+}
+
+export function TreeCanvas({
+  data,
+  filter,
+  openBranches,
+  openFamilies,
+  onToggleBranch,
+  onToggleFamily,
+  onOpen,
+  onCallout,
+  onPan,
+  focusId,
+}: Props) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const layout = useMemo(
+    () => layoutTree(data, { filter, openBranches, openFamilies }),
+    [data, filter, openBranches, openFamilies],
+  );
+  const byId = useMemo(() => new Map(layout.nodes.map((node) => [node.id, node])), [layout.nodes]);
+  const [view, setView] = useState({ x: 0, y: 0, scale: 0.42 });
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const lastPan = useRef<{ x: number; y: number; t: number } | null>(null);
+  const velocity = useRef({ x: 0, y: 0 });
+  const pinch = useRef<{ dist: number; scale: number; cx: number; cy: number } | null>(null);
+  const moved = useRef(false);
+  const inertia = useRef<number | null>(null);
+  const viewRef = useRef(view);
+  viewRef.current = view;
+
+  const stopInertia = () => {
+    if (inertia.current != null) {
+      cancelAnimationFrame(inertia.current);
+      inertia.current = null;
+    }
+  };
+
+  const centerOn = (id?: string | null) => {
+    const wrap = wrapRef.current;
+    if (!wrap || layout.nodes.length === 0) return;
+    stopInertia();
+    const target = id ? byId.get(id) : null;
+    const fallback = focusPoint(layout.nodes, layout.canvasW, layout.canvasH);
+    const point = target
+      ? { x: target.x, y: target.y, generation: target.generation }
+      : { x: fallback.x, y: fallback.y, generation: 1 };
+    const nearby = layout.nodes.filter((node) => Math.abs(node.generation - point.generation) <= 2);
+    const top = Math.min(...nearby.map((node) => node.y)) - NODE_H / 2;
+    const bottom = Math.max(...nearby.map((node) => node.y)) + NODE_H / 2 + 28;
+    const pad = 16;
+    const fitScale = (wrap.clientHeight - pad * 2) / Math.max(bottom - top, 1);
+    const scale = Math.min(wrap.clientWidth < 700 ? 0.68 : 0.56, Math.max(0.38, fitScale));
+    let y = pad - top * scale;
+    const focusBottom = y + (point.y + NODE_H / 2 + 28) * scale;
+    if (focusBottom > wrap.clientHeight - pad) y -= focusBottom - (wrap.clientHeight - pad);
+    if (y + top * scale < pad) y = pad - top * scale;
+    setView({
+      scale,
+      x: wrap.clientWidth / 2 - point.x * scale,
+      y,
+    });
+  };
+
+  const seenBranches = useRef(openBranches);
+
+  useEffect(() => {
+    centerOn(null);
+    // Recenter when the filter changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter]);
+
+  useEffect(() => {
+    if (focusId) centerOn(focusId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusId, layout.visibleIds.has(focusId ?? "")]);
+
+  useEffect(() => {
+    const opened = [...openBranches].find((branch) => !seenBranches.current.has(branch));
+    seenBranches.current = openBranches;
+    if (!opened) return;
+    const chip = document.querySelector<HTMLElement>(`.branch-strip [data-branch="${CSS.escape(opened)}"]`);
+    chip?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    const node =
+      layout.nodes.find((item) => item.branch === opened && !item.directLine) ??
+      layout.nodes.find((item) => item.branch === opened);
+    if (node) centerOn(node.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openBranches, layout.nodes]);
+
+  useEffect(() => () => stopInertia(), []);
+
+  const zoomAt = (nextScale: number, clientX: number, clientY: number) => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    setView((current) => {
+      const scale = clampScale(nextScale);
+      const ratio = scale / current.scale;
+      return {
+        scale,
+        x: px - (px - current.x) * ratio,
+        y: py - (py - current.y) * ratio,
+      };
+    });
+  };
+
+  const startInertia = () => {
+    if (prefersReducedMotion()) return;
+    stopInertia();
+    let vx = velocity.current.x;
+    let vy = velocity.current.y;
+    if (Math.hypot(vx, vy) < 0.08) return;
+    const step = () => {
+      vx *= 0.92;
+      vy *= 0.92;
+      if (Math.hypot(vx, vy) < 0.02) {
+        inertia.current = null;
+        return;
+      }
+      setView((current) => ({ ...current, x: current.x + vx * 16, y: current.y + vy * 16 }));
+      inertia.current = requestAnimationFrame(step);
+    };
+    inertia.current = requestAnimationFrame(step);
+  };
+
+  const onPointerDown = (event: React.PointerEvent) => {
+    stopInertia();
+    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    moved.current = false;
+    velocity.current = { x: 0, y: 0 };
+    if (pointers.current.size === 1) lastPan.current = { x: event.clientX, y: event.clientY, t: performance.now() };
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
+      pinch.current = {
+        dist: Math.hypot(a.x - b.x, a.y - b.y),
+        scale: viewRef.current.scale,
+        cx: (a.x + b.x) / 2,
+        cy: (a.y + b.y) / 2,
+      };
+      (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    }
+  };
+
+  const onPointerMove = (event: React.PointerEvent) => {
+    if (!pointers.current.has(event.pointerId)) return;
+    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.current.size === 2 && pinch.current) {
+      const [a, b] = [...pointers.current.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      const cx = (a.x + b.x) / 2;
+      const cy = (a.y + b.y) / 2;
+      const wrap = wrapRef.current;
+      const rect = wrap?.getBoundingClientRect();
+      const nextScale = clampScale(pinch.current.scale * (dist / pinch.current.dist));
+      const px = rect ? cx - rect.left : cx;
+      const py = rect ? cy - rect.top : cy;
+      const panX = cx - pinch.current.cx;
+      const panY = cy - pinch.current.cy;
+      setView((current) => {
+        const ratio = nextScale / current.scale;
+        return {
+          scale: nextScale,
+          x: px - (px - current.x) * ratio + panX,
+          y: py - (py - current.y) * ratio + panY,
+        };
+      });
+      pinch.current = { ...pinch.current, cx, cy };
+      moved.current = true;
+      onPan?.();
+      return;
+    }
+    if (lastPan.current) {
+      const now = performance.now();
+      const dx = event.clientX - lastPan.current.x;
+      const dy = event.clientY - lastPan.current.y;
+      const dt = Math.max(8, now - lastPan.current.t);
+      if (!moved.current && Math.hypot(dx, dy) > 8) {
+        moved.current = true;
+        (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+        onPan?.();
+      }
+      if (!moved.current) return;
+      velocity.current = { x: dx / dt, y: dy / dt };
+      lastPan.current = { x: event.clientX, y: event.clientY, t: now };
+      setView((current) => ({ ...current, x: current.x + dx, y: current.y + dy }));
+    }
+  };
+
+  const onPointerUp = (event: React.PointerEvent) => {
+    pointers.current.delete(event.pointerId);
+    if (pointers.current.size < 2) pinch.current = null;
+    if (pointers.current.size === 0) {
+      lastPan.current = null;
+      if (moved.current) startInertia();
+    }
+  };
+
+  const lines = useMemo(() => {
+    return data.families.flatMap((family) => {
+      if (family.onTree === false) return [];
+      const parents = [family.husband, family.wife]
+        .map((id) => (id ? byId.get(id) : null))
+        .filter((node): node is NonNullable<typeof node> => Boolean(node));
+      return family.children.flatMap((childId) => {
+        const child = byId.get(childId);
+        if (!child) return [];
+        return parents.map((parent) => ({
+          key: `${family.id}-${parent.id}-${child.id}`,
+          x1: parent.x,
+          y1: parent.y + NODE_H / 2 - 8,
+          x2: child.x,
+          y2: child.y - NODE_H / 2 + 8,
+          probable: family.confidence === "Probable",
+        }));
+      });
+    });
+  }, [data.families, byId]);
+
+  return (
+    <div className="tree-stage">
+      <div className="branch-strip" aria-label="Family branches">
+        {layout.clusters.map((cluster) => (
+          <button
+            key={cluster.id}
+            type="button"
+            className={`chip ${cluster.open ? "active" : ""}`}
+            data-branch={cluster.id}
+            onClick={() => onToggleBranch(cluster.id)}
+          >
+            {cluster.open && cluster.hiddenCount === 0 ? `Hide ${cluster.id}` : cluster.label}
+          </button>
+        ))}
+      </div>
+      <button className="callout" onClick={onCallout} type="button">
+        <strong>Three Laviage–Nathan marriages</strong>
+        <span>Tap for the three sibling marriages around Harriet.</span>
+      </button>
+      <div
+        ref={wrapRef}
+        className="tree-wrap"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onWheel={(event) => {
+          event.preventDefault();
+          zoomAt(viewRef.current.scale * (event.deltaY > 0 ? 0.92 : 1.08), event.clientX, event.clientY);
+        }}
+      >
+        <div
+          className="tree-canvas"
+          style={{
+            width: layout.canvasW,
+            height: layout.canvasH,
+            transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
+          }}
+        >
+          <div className="side-label" style={{ left: 24, top: 24 }}>Sammy’s side</div>
+          <div className="side-label" style={{ right: 24, top: 24 }}>Frasier’s side</div>
+          <svg width={layout.canvasW} height={layout.canvasH} style={{ position: "absolute", inset: 0 }}>
+            {lines.map((line) => (
+              <path
+                key={line.key}
+                d={`M ${line.x1} ${line.y1} C ${line.x1} ${(line.y1 + line.y2) / 2}, ${line.x2} ${(line.y1 + line.y2) / 2}, ${line.x2} ${line.y2}`}
+                fill="none"
+                stroke={line.probable ? "rgba(154,107,18,0.55)" : "rgba(90,80,68,0.35)"}
+                strokeWidth={line.probable ? 2 : 1.6}
+                strokeDasharray={line.probable ? "6 5" : undefined}
+              />
+            ))}
+          </svg>
+          {layout.nodes.map((node) => (
+            <div key={node.id} className="person-slot" style={{ left: node.x, top: node.y }}>
+              <button
+                type="button"
+                className={`person-node ${node.directLine ? "direct" : ""} ${node.nameUnknown ? "unknown" : ""} ${node.bio ? "has-story" : ""}`}
+                aria-label={node.bio ? `${node.shortName}, has a story` : node.shortName}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  if (!moved.current) onOpen(node, event.currentTarget.getBoundingClientRect());
+                }}
+              >
+                <div className="person-card">
+                  <Avatar person={node} />
+                  <div className={`node-name ${node.nameUnknown ? "unknown" : ""}`}>{node.shortName}</div>
+                  <div className="node-meta">
+                    {years(node)}
+                    {node.bio ? <span className="story-dot" aria-hidden="true" /> : null}
+                  </div>
+                </div>
+              </button>
+              {node.hiddenFamily > 0 && (
+                <button
+                  type="button"
+                  className="family-toggle"
+                  aria-label={`Show family of ${node.shortName}`}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onToggleFamily(node.id);
+                  }}
+                >
+                  +{node.hiddenFamily}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="float-tools">
+          <button className="icon-btn" type="button" onClick={() => centerOn(null)} aria-label="Center on Brooks and Lottie">
+            <LocateIcon />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
