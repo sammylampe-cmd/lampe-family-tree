@@ -20,6 +20,7 @@ function matchRank(person: Person, query: string) {
 function haystack(person: Person) {
   return [
     person.displayName,
+    person.profileName,
     person.shortName,
     person.nameUnknown ? "name unknown" : "",
     person.surname,
@@ -42,12 +43,12 @@ function haystack(person: Person) {
 export function SearchView({
   data,
   onOpen,
-  onRelated,
+  onOpenBranch,
   onScroll,
 }: {
   data: FamilyData;
   onOpen: (person: Person) => void;
-  onRelated?: () => void;
+  onOpenBranch?: (branch: string) => void;
   onScroll?: (top: number) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -89,14 +90,20 @@ export function SearchView({
   const recentPeople = recents.map((id) => people.get(id)).filter((person): person is Person => Boolean(person));
   const searching = deferred.trim().length > 0;
   const list = searching ? results : recentPeople;
+  const branches = useMemo(() => {
+    const names = new Set<string>();
+    for (const person of data.people) {
+      if (person.branch) names.add(person.branch);
+    }
+    return [...names].sort((a, b) => a.localeCompare(b));
+  }, [data.people]);
+  const branchQuery = deferred.trim().toLowerCase();
+  const shownBranches = branchQuery
+    ? branches.filter((branch) => branch.toLowerCase().includes(branchQuery))
+    : branches;
 
   return (
     <div className="panel search-panel" onScroll={(event) => onScroll?.(event.currentTarget.scrollTop)}>
-      {onRelated && (
-        <button className="related-launch" type="button" onClick={onRelated}>
-          How are we related
-        </button>
-      )}
       <label className="search-field">
         <span className="sr-only">Search</span>
         <input
@@ -113,6 +120,27 @@ export function SearchView({
             ? "Recent"
             : "Search by name, surname, or town."}
       </p>
+      {onOpenBranch && shownBranches.length > 0 && (
+        <div className="branch-search">
+          <p className="hint">Branches</p>
+          <div className="branch-search-list">
+            {shownBranches.map((branch) => (
+              <button
+                key={branch}
+                type="button"
+                className="chip"
+                data-branch={branch}
+                onClick={() => {
+                  tapFeedback();
+                  onOpenBranch(branch);
+                }}
+              >
+                {branch}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <VirtualList
         items={list}
         rowHeight={88}

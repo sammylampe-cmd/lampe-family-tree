@@ -3750,7 +3750,7 @@
       "year": 2020,
       "sourceUrl": "https://thebuzzmagazines.com/articles/2020/07/rumor-has-it-july-2020",
       "confidence": "confirmed",
-      "primary": true
+      "primary": false
     },
     {
       "personIds": [
@@ -3934,6 +3934,595 @@
       "sourceUrl": "family photo",
       "confidence": "confirmed",
       "primary": false
+    },
+    {
+      "personIds": [
+        "I1"
+      ],
+      "file": "gallery/I1-brooks-gphotos-1.webp",
+      "thumb": "avatar/I1-brooks-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Brooks",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I1"
+      ],
+      "file": "gallery/I1-brooks-gphotos-2.webp",
+      "thumb": "avatar/I1-brooks-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Brooks, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I2"
+      ],
+      "file": "gallery/I2-lottie-gphotos-1.webp",
+      "thumb": "avatar/I2-lottie-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Lottie, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I3"
+      ],
+      "file": "gallery/I3-samuel-jay-sammy-lampe-gphotos-2.webp",
+      "thumb": "avatar/I3-samuel-jay-sammy-lampe-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Sammy Lampe as a baby",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I4"
+      ],
+      "file": "gallery/I4-daniel-lampe-gphotos-1.webp",
+      "thumb": "avatar/I4-daniel-lampe-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Daniel Lampe",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I4"
+      ],
+      "file": "gallery/I4-daniel-lampe-gphotos-2.webp",
+      "thumb": "avatar/I4-daniel-lampe-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Daniel Lampe as a child",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I5"
+      ],
+      "file": "gallery/I5-kara-lampe-gphotos-1.webp",
+      "thumb": "avatar/I5-kara-lampe-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Kara Lampe",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I5"
+      ],
+      "file": "gallery/I5-kara-lampe-gphotos-2.webp",
+      "thumb": "avatar/I5-kara-lampe-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Kara Lampe as a toddler",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I9"
+      ],
+      "file": "gallery/I9-abby-rozga-gphotos-1.webp",
+      "thumb": "avatar/I9-abby-rozga-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Abby Rozga, 2023",
+      "year": 2023,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I14"
+      ],
+      "file": "gallery/I14-lisa-weisz-lipton-gphotos-1.webp",
+      "thumb": "avatar/I14-lisa-weisz-lipton-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Lisa Lipton",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I14"
+      ],
+      "file": "gallery/I14-lisa-weisz-lipton-gphotos-2.webp",
+      "thumb": "avatar/I14-lisa-weisz-lipton-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Lisa Lipton",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I15"
+      ],
+      "file": "gallery/I15-jonathan-weisz-gphotos-1.webp",
+      "thumb": "avatar/I15-jonathan-weisz-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Jonathan Weisz, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I16"
+      ],
+      "file": "gallery/I16-allison-weisz-goldberg-gphotos-1.webp",
+      "thumb": "avatar/I16-allison-weisz-goldberg-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Allison Goldberg, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I25"
+      ],
+      "file": "gallery/I25-robert-alan-weisz-gphotos-1.webp",
+      "thumb": "avatar/I25-robert-alan-weisz-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Robert Alan Weisz",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I27"
+      ],
+      "file": "gallery/I27-harriet-nini-laviage-weisz-gphotos-1.webp",
+      "thumb": "avatar/I27-harriet-nini-laviage-weisz-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Harriet \"Nini\" Weisz, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I33"
+      ],
+      "file": "gallery/I33-elaine-laviage-gphotos-1.webp",
+      "thumb": "avatar/I33-elaine-laviage-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Elaine Argovitz, 2017",
+      "year": 2017,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I84"
+      ],
+      "file": "gallery/I84-bobby-lipton-gphotos-1.webp",
+      "thumb": "avatar/I84-bobby-lipton-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Bobby Lipton, 2017",
+      "year": 2017,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I84"
+      ],
+      "file": "gallery/I84-bobby-lipton-gphotos-2.webp",
+      "thumb": "avatar/I84-bobby-lipton-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Bobby Lipton, 2018",
+      "year": 2018,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I85"
+      ],
+      "file": "gallery/I85-forrest-lipton-gphotos-1.webp",
+      "thumb": "avatar/I85-forrest-lipton-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Forrest Lipton",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I88"
+      ],
+      "file": "gallery/I88-diane-berger-lipton-deroche-gphotos-1.webp",
+      "thumb": "avatar/I88-diane-berger-lipton-deroche-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Diane Lipton DeRoche, 2018",
+      "year": 2018,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I88"
+      ],
+      "file": "gallery/I88-diane-berger-lipton-deroche-gphotos-2.webp",
+      "thumb": "avatar/I88-diane-berger-lipton-deroche-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Diane Lipton DeRoche, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I137"
+      ],
+      "file": "gallery/I137-kimberly-kim-weisz-gphotos-1.webp",
+      "thumb": "avatar/I137-kimberly-kim-weisz-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Kim Weisz, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I138"
+      ],
+      "file": "gallery/I138-joel-goldberg-gphotos-1.webp",
+      "thumb": "avatar/I138-joel-goldberg-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Joel Goldberg, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I140"
+      ],
+      "file": "gallery/I140-zachary-weisz-gphotos-1.webp",
+      "thumb": "avatar/I140-zachary-weisz-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Zachary Weisz, 2018",
+      "year": 2018,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I143"
+      ],
+      "file": "gallery/I143-natalie-goldberg-gphotos-1.webp",
+      "thumb": "avatar/I143-natalie-goldberg-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Natalie Goldberg, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I294"
+      ],
+      "file": "gallery/I294-adam-strauss-gphotos-1.webp",
+      "thumb": "avatar/I294-adam-strauss-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Adam Strauss, 2018",
+      "year": 2018,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I295"
+      ],
+      "file": "gallery/I295-lexi-strauss-gphotos-1.webp",
+      "thumb": "avatar/I295-lexi-strauss-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Lexi Strauss",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I295"
+      ],
+      "file": "gallery/I295-lexi-strauss-gphotos-2.webp",
+      "thumb": "avatar/I295-lexi-strauss-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Lexi Strauss, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I299"
+      ],
+      "file": "gallery/I299-max-rozga-gphotos-1.webp",
+      "thumb": "avatar/I299-max-rozga-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Max Rozga, 2023",
+      "year": 2023,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I300"
+      ],
+      "file": "gallery/I300-matthew-gphotos-1.webp",
+      "thumb": "avatar/I300-matthew-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Matthew Rozga, 2023",
+      "year": 2023,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I303"
+      ],
+      "file": "gallery/I303-sierra-sibel-gphotos-1.webp",
+      "thumb": "avatar/I303-sierra-sibel-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Sierra Sibel, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I305"
+      ],
+      "file": "gallery/I305-kenny-weinman-gphotos-1.webp",
+      "thumb": "avatar/I305-kenny-weinman-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Kenny Weinman, 2023",
+      "year": 2023,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I307"
+      ],
+      "file": "gallery/I307-mandy-gphotos-1.webp",
+      "thumb": "avatar/I307-mandy-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Mandy Weinman, 2023",
+      "year": 2023,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I371"
+      ],
+      "file": "gallery/I371-alexis-alexa-allota-gphotos-1.webp",
+      "thumb": "avatar/I371-alexis-alexa-allota-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Alexis Allota",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I412"
+      ],
+      "file": "gallery/I412-davi-gphotos-1.webp",
+      "thumb": "avatar/I412-davi-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Davi",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I413"
+      ],
+      "file": "gallery/I413-sydney-gphotos-1.webp",
+      "thumb": "avatar/I413-sydney-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Sydney",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I514"
+      ],
+      "file": "gallery/I514-cole-banner-gphotos-1.webp",
+      "thumb": "avatar/I514-cole-banner-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Cole Banner, 2018",
+      "year": 2018,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I85",
+        "I6",
+        "I27"
+      ],
+      "file": "gallery/I85-forrest-lipton-gphotos-2.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Forrest Lipton, Frasier Lampe, and Harriet \"Nini\" Weisz",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I33",
+        "I27",
+        "I29"
+      ],
+      "file": "gallery/I33-elaine-laviage-gphotos-2.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Elaine Argovitz, Harriet \"Nini\" Weisz, and Marcia Strauss",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I1",
+        "I3",
+        "I6",
+        "I412",
+        "I10",
+        "I4",
+        "I5",
+        "I414",
+        "I9",
+        "I300",
+        "I299"
+      ],
+      "file": "gallery/I299-max-rozga-gphotos-2.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Dillon and Ben's Bar Mitzvah, April 2, 2023",
+      "year": 2023,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I307",
+        "I304",
+        "I308",
+        "I309"
+      ],
+      "file": "gallery/I307-mandy-gphotos-2.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Mandy and Dennis Weinman with Dillon and Benjamin, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I139"
+      ],
+      "file": "gallery/I139-chandler-weisz-gphotos-1.webp",
+      "thumb": "avatar/I139-chandler-weisz-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Chandler Weisz, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I139"
+      ],
+      "file": "gallery/I139-chandler-weisz-gphotos-2.webp",
+      "thumb": "avatar/I139-chandler-weisz-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Chandler Weisz",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I12"
+      ],
+      "file": "gallery/I12-stuart-sibel-gphotos-1.webp",
+      "thumb": "avatar/I12-stuart-sibel-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Stuart Sibel",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
     }
   ]
 }

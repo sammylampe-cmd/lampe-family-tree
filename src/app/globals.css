@@ -158,8 +158,32 @@ button { -webkit-tap-highlight-color: transparent; }
   background: var(--card);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
-.filters { margin-top: 8px; padding-right: 12px; }
-.filters button { flex: 0 0 auto; }
+.filters { margin-top: 8px; }
+.filters button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.view-subtitle {
+  margin: -4px 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.topbar.collapsed .view-subtitle { display: none; }
+.more-row {
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+}
+.branch-search { margin: 4px 0 12px; }
+.branch-search-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
 .icon-btn, .text-btn, .chip, .tab, .primary-btn {
   border: 0;
@@ -530,6 +554,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .person-node.direct .person-card {
   border-color: color-mix(in srgb, var(--direct) 40%, var(--line));
   box-shadow: 0 8px 22px color-mix(in srgb, var(--direct) 16%, transparent);
+}
+.person-node.married-in .person-card {
+  background: transparent;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 28%, var(--line));
+  box-shadow: none;
 }
 .avatar {
   position: relative;

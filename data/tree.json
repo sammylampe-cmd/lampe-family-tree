@@ -2,9 +2,9 @@
   "title": "Lampe and Lipton-Weisz Family Tree",
   "updated": "Jan 1, 2027",
   "counts": {
-    "people": 512,
+    "people": 521,
     "generations": 8,
-    "confirmed": 435,
+    "confirmed": 444,
     "probable": 72,
     "possible": 5
   },
@@ -115,7 +115,8 @@
       },
       "confidence": "confirmed",
       "sources": [],
-      "story": null
+      "story": null,
+      "middleName": "Isabella"
     },
     {
       "id": "I3",
@@ -2123,6 +2124,14 @@
           {
             "id": "I375",
             "type": "first cousin once removed"
+          },
+          {
+            "id": "I33",
+            "type": "double first cousin"
+          },
+          {
+            "id": "I515",
+            "type": "double first cousin"
           }
         ],
         "namedAfter": [],
@@ -2343,25 +2352,9 @@
           {
             "id": "I107",
             "type": "parent"
-          },
-          {
-            "id": "I297",
-            "type": "parent"
-          },
-          {
-            "id": "I298",
-            "type": "parent"
           }
         ],
-        "spouses": [
-          {
-            "id": "I403",
-            "family": "F164",
-            "order": 1,
-            "marriage": null,
-            "type": "spouse"
-          }
-        ],
+        "spouses": [],
         "siblings": [
           "I29",
           "I31"
@@ -2403,7 +2396,7 @@
         }
       ],
       "story": "Patricia became a Houston jewelry designer and seller in the early 1980s and ran her business for 40 years. Like her, her double first cousin Harriet 'Nini' Weisz designed jewelry. Patricia is buried at Emanu El Memorial Park in Houston.",
-      "bio": "Patricia Helene Nathan was born in Houston, Texas, on May 1, 1944, the middle child of Alexander and Florence (Laviage) Nathan, and graduated from Bellaire High School before attending the University of Texas at Austin. In the early 1980s she started her own jewelry design and sales business and ran it for 40 years, sharing that craft with her double first cousin Harriet 'Nini' Weisz. She loved gardening, cooking, tennis, golf, animals, and hosting her grandchildren for weekends of movies and activities; she was the mother of Marc, Kathy, Amy, Alyssa, Pamela, and Chris. Patricia died in Houston on April 4, 2024, at age 79, and is buried at Emanu El Memorial Park."
+      "bio": "Patricia Helene Nathan was born in Houston, Texas, on May 1, 1944, the middle child of Alexander and Florence (Laviage) Nathan, and graduated from Bellaire High School before attending the University of Texas at Austin. In the early 1980s she started her own jewelry design and sales business and ran it for 40 years, sharing that craft with her double first cousin Harriet 'Nini' Weisz. She loved gardening, cooking, tennis, golf, animals, and hosting her grandchildren for weekends of movies and activities; she was the mother of Marc, Kathy, Amy, and Alyssa. Patricia died in Houston on April 4, 2024, at age 79, and is buried at Emanu El Memorial Park."
     },
     {
       "id": "I31",
@@ -2574,7 +2567,7 @@
     {
       "id": "I33",
       "name": "Elaine Laviage",
-      "relationship": "Cousin of Harriet Weisz; wife of Jerry Argovitz; mother of Brent Argovitz, Ricky Argovitz, and Kari (Argovitz) Gianopulos",
+      "relationship": "Double first cousin of Harriet Weisz (daughter of Eli Laviage & Libby (Nathan) Laviage); wife of Jerry Argovitz; mother of Brent Argovitz, Ricky Argovitz, and Kari (Argovitz) Gianopulos",
       "generation": 4,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -2593,7 +2586,16 @@
         "burial": null
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I55",
+            "type": "parent"
+          },
+          {
+            "id": "I56",
+            "type": "parent"
+          }
+        ],
         "children": [
           {
             "id": "I374",
@@ -2617,8 +2619,15 @@
             "type": "spouse"
           }
         ],
-        "siblings": [],
-        "other": [],
+        "siblings": [
+          "I515"
+        ],
+        "other": [
+          {
+            "id": "I27",
+            "type": "double first cousin"
+          }
+        ],
         "namedAfter": [],
         "namesakes": []
       },
@@ -2628,8 +2637,8 @@
     },
     {
       "id": "I86",
-      "name": "Marla Straus",
-      "relationship": "First cousin of Harriet Weisz",
+      "name": "Marla Cooper",
+      "relationship": "First cousin of Harriet Weisz; mother of Justin Cooper",
       "generation": 4,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -2649,7 +2658,12 @@
       },
       "relationships": {
         "parents": [],
-        "children": [],
+        "children": [
+          {
+            "id": "I520",
+            "type": "parent"
+          }
+        ],
         "spouses": [],
         "siblings": [],
         "other": [
@@ -4309,6 +4323,14 @@
           {
             "id": "I98",
             "type": "parent"
+          },
+          {
+            "id": "I33",
+            "type": "parent"
+          },
+          {
+            "id": "I515",
+            "type": "parent"
           }
         ],
         "spouses": [
@@ -4355,12 +4377,12 @@
         }
       ],
       "story": "Buried in Beth Yeshurun Section F Lot 145, right next to his brother Sam William Laviage and Lottie Nathan in Lot 146.",
-      "bio": "Eli Laviage was born on November 18, 1913 in Galveston, Galveston County, Texas, USA, the son of Harry Laviage and Mary (Harr / Haar) Laviage. He married Libby (Nathan) Laviage and Pauline (Phillips) Laviage and had 2 children, Carol Sonia (Laviage) Susman and Paul Laviage. He died on October 23, 1981 in Houston, Texas, USA and is buried at Beth Yeshurun Cemetery, Houston, Sec F Lot 145."
+      "bio": "Eli Laviage was born on November 18, 1913 in Galveston, Galveston County, Texas, USA, the son of Harry Laviage and Mary (Harr / Haar) Laviage. He married Libby (Nathan) Laviage and Pauline (Phillips) Laviage and had 4 children, Carol Sonia (Laviage) Susman, Paul Laviage, Elaine Laviage, and Marilyn Laviage (Proler) Tobol. He died on October 23, 1981 in Houston, Texas, USA and is buried at Beth Yeshurun Cemetery, Houston, Sec F Lot 145."
     },
     {
       "id": "I56",
       "name": "Libby (Nathan) Laviage",
-      "relationship": "Aunt of Harriet (Laviage) Weisz on both sides; sister of Lottie Nathan and wife of Eli Laviage",
+      "relationship": "Aunt of Harriet (Laviage) Weisz on both sides; sister of Lottie Nathan and wife of Eli Laviage; mother of Elaine Laviage and Marilyn Laviage (Proler) Tobol",
       "generation": 5,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -4389,7 +4411,16 @@
             "type": "parent"
           }
         ],
-        "children": [],
+        "children": [
+          {
+            "id": "I33",
+            "type": "parent"
+          },
+          {
+            "id": "I515",
+            "type": "parent"
+          }
+        ],
         "spouses": [
           {
             "id": "I55",
@@ -4421,7 +4452,7 @@
         }
       ],
       "story": null,
-      "bio": "Libby (Nathan) Laviage was born on October 15, 1918 in Houston, Harris County, Texas, USA, the daughter of Mendel Nathan (Zipeniuk) and Rebecca (Rosen) Nathan. She married Eli Laviage. She died on June 27, 1995 in Houston, Harris County, Texas, USA and is buried at Beth Yeshurun Cemetery, Houston, Sec F Lot 145 Space 4."
+      "bio": "Libby (Nathan) Laviage was born on October 15, 1918 in Houston, Harris County, Texas, USA, the daughter of Mendel Nathan (Zipeniuk) and Rebecca (Rosen) Nathan. She married Eli Laviage and had two children with him, Elaine Laviage and Marilyn Laviage (Proler) Tobol. She died on June 27, 1995 in Houston, Harris County, Texas, USA and is buried at Beth Yeshurun Cemetery, Houston, Sec F Lot 145 Space 4."
     },
     {
       "id": "I57",
@@ -9569,7 +9600,7 @@
     {
       "id": "I140",
       "name": "Zachary Weisz",
-      "relationship": "Son of Jonathan Weisz and Kimberly Weisz; one of three triplets; first cousin of Frasier; married to Meghan",
+      "relationship": "Son of Jonathan Weisz and Kimberly Weisz; one of three triplets; first cousin of Frasier; married to Megan",
       "generation": 2,
       "side": "frasier",
       "branch": "Lipton / Weisz",
@@ -18183,7 +18214,7 @@
     {
       "id": "I294",
       "name": "Adam Strauss",
-      "relationship": "Son of Marcia (Nathan) Strauss and Neil Strauss",
+      "relationship": "Son of Marcia (Nathan) Strauss and Neil Strauss; father of Lexi Strauss",
       "generation": 3,
       "side": "frasier",
       "branch": "Marcia's (Laviage / Nathan)",
@@ -18212,7 +18243,12 @@
             "type": "parent"
           }
         ],
-        "children": [],
+        "children": [
+          {
+            "id": "I295",
+            "type": "parent"
+          }
+        ],
         "spouses": [
           {
             "id": "I334",
@@ -18245,11 +18281,11 @@
     {
       "id": "I295",
       "name": "Lexi Strauss",
-      "relationship": "Grandchild of Marcia (Nathan) Strauss and Neil Strauss",
+      "relationship": "Daughter of Adam Strauss and Leslie (Laden) Strauss; granddaughter of Marcia (Nathan) Strauss and Neil Strauss",
       "generation": 2,
       "side": "frasier",
       "branch": "Marcia's (Laviage / Nathan)",
-      "sex": "U",
+      "sex": "F",
       "direct": false,
       "living": true,
       "dates": {
@@ -18264,7 +18300,16 @@
         "burial": null
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I294",
+            "type": "parent"
+          },
+          {
+            "id": "I334",
+            "type": "parent"
+          }
+        ],
         "children": [],
         "spouses": [],
         "siblings": [],
@@ -18349,7 +18394,7 @@
     {
       "id": "I297",
       "name": "Pamela (Proler) Rich",
-      "relationship": "Daughter of Patricia Helene Nathan and Bill Proler; wife of Bruce Rich; mother of Dillon Rich and Alexa Allota",
+      "relationship": "Daughter of Marilyn Laviage (Proler) Tobol and Bill Proler; wife of Bruce Rich; mother of Dillon Rich and Alexis (Alexa) Allota",
       "generation": 3,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -18374,7 +18419,7 @@
             "type": "parent"
           },
           {
-            "id": "I30",
+            "id": "I515",
             "type": "parent"
           }
         ],
@@ -18409,6 +18454,10 @@
         {
           "label": "Compass, Pamela Proler Rich",
           "url": "https://www.compass.com/agents/pamela-proler-rich/"
+        },
+        {
+          "label": "Texas marriage and divorce records via SortedByName, Proler",
+          "url": "https://sortedbyname.com/letter_p/proler.html"
         }
       ],
       "story": null,
@@ -18417,11 +18466,11 @@
     {
       "id": "I298",
       "name": "Chris Proler",
-      "relationship": "Child of Patricia Helene Nathan and Bill Proler",
+      "relationship": "Son of Marilyn Laviage (Proler) Tobol and Bill Proler; partner of Kimberly Proler; father of Isabella Proler and London Proler; stepfather of Cole Banner",
       "generation": 3,
       "side": "frasier",
       "branch": "Laviage / Nathan",
-      "sex": "U",
+      "sex": "M",
       "direct": false,
       "living": true,
       "dates": {
@@ -18442,21 +18491,48 @@
             "type": "parent"
           },
           {
-            "id": "I30",
+            "id": "I515",
             "type": "parent"
           }
         ],
-        "children": [],
+        "children": [
+          {
+            "id": "I514",
+            "type": "step-parent"
+          },
+          {
+            "id": "I518",
+            "type": "parent"
+          },
+          {
+            "id": "I519",
+            "type": "parent"
+          }
+        ],
         "spouses": [],
         "siblings": [
           "I297"
         ],
-        "other": [],
+        "other": [
+          {
+            "id": "I517",
+            "type": "partner"
+          }
+        ],
         "namedAfter": [],
         "namesakes": []
       },
       "confidence": "confirmed",
-      "sources": [],
+      "sources": [
+        {
+          "label": "Texas marriage and divorce records via SortedByName, Proler",
+          "url": "https://sortedbyname.com/letter_p/proler.html"
+        },
+        {
+          "label": "Kimberly Proler obituary, Houston Chronicle (2023)",
+          "url": "https://www.legacy.com/us/obituaries/houstonchronicle/name/kimberly-proler-obituary?id=53406063"
+        }
+      ],
       "story": null
     },
     {
@@ -20428,9 +20504,9 @@
     },
     {
       "id": "I334",
-      "name": "Leslie Strauss",
+      "name": "Leslie (Laden) Strauss",
       "middleName": null,
-      "relationship": "Wife of Adam Strauss",
+      "relationship": "Wife of Adam Strauss; mother of Lexi Strauss",
       "generation": 3,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -20450,7 +20526,12 @@
       },
       "relationships": {
         "parents": [],
-        "children": [],
+        "children": [
+          {
+            "id": "I295",
+            "type": "parent"
+          }
+        ],
         "spouses": [
           {
             "id": "I294",
@@ -22376,7 +22457,7 @@
       "id": "I370",
       "name": "Dillon Rich",
       "middleName": null,
-      "relationship": "Son of Pamela (Proler) Rich and Bruce Rich; grandson of Patricia Helene Nathan",
+      "relationship": "Son of Pamela (Proler) Rich and Bruce Rich; grandson of Marilyn Laviage (Proler) Tobol and Bill Proler",
       "generation": 2,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -22420,9 +22501,9 @@
     },
     {
       "id": "I371",
-      "name": "Alexa Allota",
+      "name": "Alexis (Alexa) Allota",
       "middleName": null,
-      "relationship": "Daughter of Pamela (Proler) Rich and Bruce Rich; granddaughter of Patricia Helene Nathan",
+      "relationship": "Daughter of Pamela (Proler) Rich and Bruce Rich; granddaughter of Marilyn Laviage (Proler) Tobol and Bill Proler",
       "generation": 2,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -24331,7 +24412,7 @@
       "id": "I403",
       "name": "Bill Proler",
       "middleName": null,
-      "relationship": "Husband of Patricia Helene Nathan; father of Pamela (Proler) Rich and Chris Proler",
+      "relationship": "Husband of Marilyn Laviage (Proler) Tobol (divorced 8 Dec 1981); father of Pamela (Proler) Rich and Chris Proler",
       "generation": 4,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -24363,10 +24444,14 @@
         ],
         "spouses": [
           {
-            "id": "I30",
+            "id": "I515",
             "family": "F164",
             "order": 1,
-            "marriage": null,
+            "marriage": {
+              "date": "20 DEC 1968",
+              "place": null,
+              "note": "Divorced on 8 Dec 1981 in Harris County, Texas. Two children: Pamela (Proler) Rich and Chris Proler."
+            },
             "type": "spouse"
           }
         ],
@@ -24376,8 +24461,17 @@
         "namesakes": []
       },
       "confidence": "confirmed",
-      "sources": [],
-      "story": null
+      "sources": [
+        {
+          "label": "Texas marriage and divorce records via SortedByName, Proler",
+          "url": "https://sortedbyname.com/letter_p/proler.html"
+        },
+        {
+          "label": "Texas marriage and divorce records via SortedByName, Laviage",
+          "url": "https://sortedbyname.com/letter_l/laviage.html"
+        }
+      ],
+      "story": "Bill Proler (William T. Proler) married Marilyn Laviage (Proler) Tobol on December 20, 1968. They divorced on December 8, 1981 in Harris County, Texas, and had two children, Pamela and Chris. He later married Gaile L. McKinnon in 1982 and Carol N. Cox in 2003."
     },
     {
       "id": "I404",
@@ -30544,7 +30638,7 @@
     },
     {
       "id": "I513",
-      "name": "Meghan (Megan) Weisz",
+      "name": "Megan Weisz",
       "relationship": "Wife of Zachary Weisz",
       "generation": 2,
       "side": "frasier",
@@ -30576,6 +30670,483 @@
           }
         ],
         "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null
+    },
+    {
+      "id": "I514",
+      "name": "Cole Banner",
+      "relationship": "Son of Kimberly Proler; stepson of Chris Proler",
+      "generation": 2,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I298",
+            "type": "step-parent"
+          },
+          {
+            "id": "I517",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I518",
+          "I519"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null
+    },
+    {
+      "id": "I515",
+      "name": "Marilyn Laviage (Proler) Tobol",
+      "relationship": "Double first cousin of Harriet Weisz (daughter of Eli Laviage & Libby (Nathan) Laviage); sister of Elaine Laviage; mother of Pamela (Proler) Rich and Chris Proler; first married to Bill Proler; later married to Daniel L. Tobol",
+      "generation": 4,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I55",
+            "type": "parent"
+          },
+          {
+            "id": "I56",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I297",
+            "type": "parent"
+          },
+          {
+            "id": "I298",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I403",
+            "family": "F164",
+            "order": 1,
+            "marriage": {
+              "date": "20 DEC 1968",
+              "place": null,
+              "note": "Divorced on 8 Dec 1981 in Harris County, Texas. Two children: Pamela (Proler) Rich and Chris Proler."
+            },
+            "type": "spouse"
+          },
+          {
+            "id": "I516",
+            "family": "F203",
+            "order": 2,
+            "marriage": {
+              "date": "12 OCT 1985",
+              "place": "Harris County, Texas, USA",
+              "note": "Second marriage of Marilyn Laviage (Proler) Tobol."
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I33"
+        ],
+        "other": [
+          {
+            "id": "I27",
+            "type": "double first cousin"
+          }
+        ],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Texas marriage and divorce records via SortedByName, Proler",
+          "url": "https://sortedbyname.com/letter_p/proler.html"
+        },
+        {
+          "label": "Texas marriage and divorce records via SortedByName, Laviage",
+          "url": "https://sortedbyname.com/letter_l/laviage.html"
+        }
+      ],
+      "story": "Marilyn married Bill Proler (William T. Proler) on December 20, 1968. They divorced on December 8, 1981 in Harris County, Texas, and had two children, Pamela and Chris. She married Daniel L. Tobol on October 12, 1985 in Harris County, Texas."
+    },
+    {
+      "id": "I516",
+      "name": "Daniel L. Tobol",
+      "relationship": "Husband of Marilyn Laviage (Proler) Tobol",
+      "generation": 4,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I515",
+            "family": "F203",
+            "order": 1,
+            "marriage": {
+              "date": "12 OCT 1985",
+              "place": "Harris County, Texas, USA",
+              "note": "Second marriage of Marilyn Laviage (Proler) Tobol."
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Texas marriage and divorce records via SortedByName, Laviage",
+          "url": "https://sortedbyname.com/letter_l/laviage.html"
+        }
+      ],
+      "story": "Daniel L. Tobol married Marilyn Laviage on October 12, 1985 in Harris County, Texas."
+    },
+    {
+      "id": "I517",
+      "name": "Kimberly Proler",
+      "relationship": "Partner of Chris Proler; mother of Cole Banner, Isabella Proler, and London Proler",
+      "generation": 3,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "9 Sep 1970 to 20 Oct 2023",
+        "birth": "9 SEP 1970",
+        "death": "20 OCT 2023"
+      },
+      "places": {
+        "display": "Lufkin, TX to Houston, TX",
+        "birth": "Lufkin, Texas, USA",
+        "death": "Houston, Texas, USA",
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I518",
+            "type": "parent"
+          },
+          {
+            "id": "I519",
+            "type": "parent"
+          },
+          {
+            "id": "I514",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [],
+        "other": [
+          {
+            "id": "I298",
+            "type": "partner"
+          }
+        ],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Kimberly Proler obituary, Houston Chronicle (2023)",
+          "url": "https://www.legacy.com/us/obituaries/houstonchronicle/name/kimberly-proler-obituary?id=53406063"
+        }
+      ],
+      "story": "Kimberly Proler was born in Lufkin, Texas, on September 9, 1970, and died in Houston, Texas, on October 20, 2023. She was the partner of Chris Proler and the mother of Cole Banner, Isabella Proler, and London Proler."
+    },
+    {
+      "id": "I518",
+      "name": "Isabella Proler",
+      "relationship": "Child of Chris Proler and Kimberly Proler",
+      "generation": 2,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I298",
+            "type": "parent"
+          },
+          {
+            "id": "I517",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I514",
+          "I519"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Kimberly Proler obituary, Houston Chronicle (2023)",
+          "url": "https://www.legacy.com/us/obituaries/houstonchronicle/name/kimberly-proler-obituary?id=53406063"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I519",
+      "name": "London Proler",
+      "relationship": "Child of Chris Proler and Kimberly Proler",
+      "generation": 2,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I298",
+            "type": "parent"
+          },
+          {
+            "id": "I517",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I514",
+          "I518"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Kimberly Proler obituary, Houston Chronicle (2023)",
+          "url": "https://www.legacy.com/us/obituaries/houstonchronicle/name/kimberly-proler-obituary?id=53406063"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I520",
+      "name": "Justin Cooper",
+      "relationship": "Son of Marla Cooper; father of Jackson Cooper and Macie Cooper",
+      "generation": 3,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I86",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I521",
+            "type": "parent"
+          },
+          {
+            "id": "I522",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null
+    },
+    {
+      "id": "I521",
+      "name": "Jackson Cooper",
+      "relationship": "Son of Justin Cooper; grandson of Marla Cooper",
+      "generation": 2,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I520",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I522"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null
+    },
+    {
+      "id": "I522",
+      "name": "Macie Cooper",
+      "relationship": "Daughter of Justin Cooper; granddaughter of Marla Cooper",
+      "generation": 2,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I520",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I521"
+        ],
         "other": [],
         "namedAfter": [],
         "namesakes": []
@@ -30830,7 +31401,16 @@
         "I55",
         "I56"
       ],
-      "children": [],
+      "children": [
+        {
+          "id": "I33",
+          "type": "parent"
+        },
+        {
+          "id": "I515",
+          "type": "parent"
+        }
+      ],
       "marriage": null
     },
     {
@@ -32655,7 +33235,12 @@
         "I294",
         "I334"
       ],
-      "children": [],
+      "children": [
+        {
+          "id": "I295",
+          "type": "parent"
+        }
+      ],
       "marriage": null
     },
     {
@@ -33039,7 +33624,7 @@
       "id": "F164",
       "partners": [
         "I403",
-        "I30"
+        "I515"
       ],
       "children": [
         {
@@ -33051,7 +33636,11 @@
           "type": "parent"
         }
       ],
-      "marriage": null
+      "marriage": {
+        "date": "20 DEC 1968",
+        "place": null,
+        "note": "Divorced on 8 Dec 1981 in Harris County, Texas. Two children: Pamela (Proler) Rich and Chris Proler."
+      }
     },
     {
       "id": "F165",
@@ -33651,6 +34240,80 @@
         "I513"
       ],
       "children": [],
+      "marriage": null
+    },
+    {
+      "id": "F203",
+      "partners": [
+        "I516",
+        "I515"
+      ],
+      "children": [],
+      "marriage": {
+        "date": "12 OCT 1985",
+        "place": "Harris County, Texas, USA",
+        "note": "Second marriage of Marilyn Laviage (Proler) Tobol."
+      }
+    },
+    {
+      "id": "F204",
+      "partners": [
+        "I298",
+        "I517"
+      ],
+      "children": [
+        {
+          "id": "I518",
+          "type": "parent"
+        },
+        {
+          "id": "I519",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F205",
+      "partners": [
+        "I517"
+      ],
+      "children": [
+        {
+          "id": "I514",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F206",
+      "partners": [
+        "I86"
+      ],
+      "children": [
+        {
+          "id": "I520",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F207",
+      "partners": [
+        "I520"
+      ],
+      "children": [
+        {
+          "id": "I521",
+          "type": "parent"
+        },
+        {
+          "id": "I522",
+          "type": "parent"
+        }
+      ],
       "marriage": null
     }
   ]

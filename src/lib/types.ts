@@ -41,6 +41,7 @@ export type Person = {
   given: string;
   surname: string;
   displayName: string;
+  profileName: string;
   shortName: string;
   nameUnknown?: boolean;
   middleName: string | null;

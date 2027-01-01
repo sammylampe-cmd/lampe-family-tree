@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { MapIcon, MeIcon, MoonIcon, SearchIcon, StoriesIcon, SunIcon, TreeIcon } from "./Icons";
+import { MapIcon, MeIcon, MoonIcon, MoreIcon, SearchIcon, StoriesIcon, SunIcon, TreeIcon } from "./Icons";
 import { PersonSheet } from "./PersonSheet";
 import { TreeCanvas } from "./TreeCanvas";
 import { withBase } from "@/lib/base-path";
@@ -46,7 +46,6 @@ const FILTERS: { id: FilterId; label: string }[] = [
   { id: "all", label: "Everyone" },
   { id: "sammy", label: "Sammy's side" },
   { id: "frasier", label: "Frasier's side" },
-  { id: "laviage", label: "Laviage & Nathan" },
 ];
 
 const TABS: { id: Tab; label: string; icon: typeof TreeIcon }[] = [
@@ -86,6 +85,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   const [collapsed, setCollapsed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const pullStart = useRef<number | null>(null);
   const viewKey = relatedOpen ? "related" : timelineOpen ? "timeline" : tab;
   const [shownKey, setShownKey] = useState(viewKey);
@@ -352,17 +352,23 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     tapFeedback();
   }
 
-  const title = relatedOpen
+  const focusedPerson = familyFocusId ? people.get(familyFocusId) ?? null : null;
+  const viewLabel = relatedOpen
     ? "Related"
     : timelineOpen
-    ? "Timeline"
-    : tab === "tree"
-      ? "Family Tree"
-      : tab === "map"
-        ? "Map"
-        : tab === "stories"
-          ? "Stories"
-          : "Search";
+      ? "Timeline"
+      : tab === "tree"
+        ? expandedSide
+          ? `${expandedSide === "sammy" ? "Sammy's side" : "Frasier's side"} · ${expandAll ? "Expanded" : "Collapsed"}`
+          : expandAll || filter === "all"
+            ? "Everyone"
+            : "Direct line"
+        : tab === "map"
+          ? "Map"
+          : tab === "stories"
+            ? "Stories"
+            : "Search";
+  const title = "Lampe & Lipton Family Tree";
 
   return (
     <div
@@ -380,7 +386,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     >
       <header className={`topbar ${collapsed ? "collapsed" : ""}`}>
         <div className="nav-row">
-          <p className="nav-title">{collapsed ? title : "Brooks and Lottie"}</p>
+          <p className="nav-title">{focusedPerson ? focusedPerson.shortName : title}</p>
           <div className="nav-actions">
             <button className="icon-btn" type="button" onClick={jumpToSammy} aria-label="Jump to Sammy">
               <MeIcon />
@@ -388,48 +394,35 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             <button className="icon-btn" type="button" onClick={toggleTheme} aria-label="Toggle appearance">
               {dark ? <SunIcon /> : <MoonIcon />}
             </button>
+            <button
+              className="icon-btn"
+              type="button"
+              aria-label="More"
+              aria-expanded={moreOpen}
+              onClick={() => {
+                setMoreOpen((open) => !open);
+                tapFeedback();
+              }}
+            >
+              <MoreIcon />
+            </button>
           </div>
         </div>
         <h1 className="large-title">{title}</h1>
-        {tab === "tree" && !timelineOpen && !relatedOpen && (
-          <>
-            <div className="segmented filters" role="tablist" aria-label="Tree filters">
-              {FILTERS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={filter === item.id ? "active" : ""}
-                  onClick={() => changeFilter(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <div className="tree-links">
+        <p className="view-subtitle">{viewLabel}</p>
+        {tab === "tree" && !timelineOpen && !relatedOpen && !familyFocusId && (
+          <div className="segmented filters" role="tablist" aria-label="Tree filters">
+            {FILTERS.map((item) => (
               <button
-                className="text-btn timeline-link"
+                key={item.id}
                 type="button"
-                onClick={() => {
-                  setTimelineOpen(true);
-                  setRelatedOpen(false);
-                  setCollapsed(false);
-                  tapFeedback();
-                }}
+                className={filter === item.id ? "active" : ""}
+                onClick={() => changeFilter(item.id)}
               >
-                Timeline
+                {item.label}
               </button>
-              <button
-                className="text-btn timeline-link"
-                type="button"
-                onClick={() => {
-                  setPosterOpen(true);
-                  tapFeedback();
-                }}
-              >
-                Export poster
-              </button>
-            </div>
-          </>
+            ))}
+          </div>
         )}
         {(timelineOpen || relatedOpen) && (
           <button
@@ -541,9 +534,18 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             <SearchView
               data={data}
               onOpen={openPerson}
-              onRelated={() => {
-                setRelatedPerson(null);
-                setRelatedOpen(true);
+              onOpenBranch={(branch) => {
+                setTab("tree");
+                setTimelineOpen(false);
+                setRelatedOpen(false);
+                setFamilyFocusId(null);
+                setFocusTrail([]);
+                if (expandAll) {
+                  setExpandAll(false);
+                  setExpandedSide(null);
+                  setFilter("direct");
+                }
+                setOpenBranches((current) => new Set([...current, branch]));
                 setCollapsed(false);
               }}
               onScroll={(top) => setCollapsed(top > 12)}
@@ -584,6 +586,77 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             setTimelineOpen(false);
           }}
         />
+      )}
+
+      {moreOpen && (
+        <>
+          <button className="sheet-backdrop" aria-label="Close menu" onClick={() => setMoreOpen(false)} type="button" />
+          <section className="sheet detent-medium more-sheet" role="dialog" aria-modal="true" aria-label="More">
+            <div className="grabber" />
+            <h2>More</h2>
+            <div className="inset-group">
+              <button
+                className="inset-row more-row"
+                type="button"
+                onClick={() => {
+                  setMoreOpen(false);
+                  setTimelineOpen(true);
+                  setRelatedOpen(false);
+                  setFamilyFocusId(null);
+                  setCollapsed(false);
+                  tapFeedback();
+                }}
+              >
+                Timeline
+              </button>
+              <button
+                className="inset-row more-row"
+                type="button"
+                onClick={() => {
+                  setMoreOpen(false);
+                  setPosterOpen(true);
+                  tapFeedback();
+                }}
+              >
+                Export poster
+              </button>
+              <button
+                className="inset-row more-row"
+                type="button"
+                onClick={() => {
+                  setMoreOpen(false);
+                  setRelatedPerson(null);
+                  setRelatedOpen(true);
+                  setTimelineOpen(false);
+                  setCollapsed(false);
+                  tapFeedback();
+                }}
+              >
+                How are we related
+              </button>
+              <button
+                className="inset-row more-row"
+                type="button"
+                onClick={() => {
+                  setMoreOpen(false);
+                  selectTab("stories");
+                }}
+              >
+                Stories
+              </button>
+              <button
+                className="inset-row more-row"
+                type="button"
+                onClick={() => {
+                  setMoreOpen(false);
+                  selectTab("map");
+                }}
+              >
+                Immigration journeys
+              </button>
+            </div>
+          </section>
+        </>
       )}
 
       {posterOpen && <PosterSheet data={data} onClose={() => setPosterOpen(false)} />}

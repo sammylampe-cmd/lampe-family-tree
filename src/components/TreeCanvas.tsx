@@ -65,10 +65,8 @@ export function TreeCanvas({
   openFamilies,
   expandAll,
   expandedSide,
-  onToggleBranch,
   onToggleFamily,
   onExpandAll,
-  onExpandSide,
   onCollapse,
   onOpen,
   onFocus,
@@ -483,6 +481,14 @@ export function TreeCanvas({
   );
 
   const lines = useMemo(() => {
+    if (layout.links) {
+      return layout.links.map((link) => ({
+        key: link.key,
+        d: link.d,
+        kind: link.kind,
+        probable: link.probable,
+      }));
+    }
     return data.families.flatMap((family) => {
       if (family.onTree === false) return [];
       const parents = [family.husband, family.wife]
@@ -499,21 +505,19 @@ export function TreeCanvas({
           if (right < windowBox.left || left > windowBox.right || bottom < windowBox.top || top > windowBox.bottom) return [];
           return [{
             key: `${family.id}-${parent.id}-${child.id}`,
-            x1: parent.x,
-            y1: parent.y + NODE_H / 2 - 8,
-            x2: child.x,
-            y2: child.y - NODE_H / 2 + 8,
+            d: `M ${parent.x} ${parent.y + NODE_H / 2 - 8} C ${parent.x} ${(parent.y + child.y) / 2}, ${child.x} ${(parent.y + child.y) / 2}, ${child.x} ${child.y - NODE_H / 2 + 8}`,
+            kind: "descent" as const,
             probable: family.confidence === "Probable",
           }];
         });
       });
     });
-  }, [data.families, byId, windowBox]);
+  }, [data.families, byId, windowBox, layout.links]);
 
   return (
     <div className="tree-stage">
       {familyFocusId ? null : (
-        <div className="branch-strip" aria-label="Family branches">
+        <div className="branch-strip" aria-label="Tree expansion">
           {expandedSide ? (
             <span className="chip active side-state" role="status">
               {expandedSide === "sammy" ? "Sammy's side" : "Frasier's side"} · {expandAll ? "Expanded" : "Collapsed"}
@@ -538,46 +542,6 @@ export function TreeCanvas({
               Expand all
             </button>
           )}
-          {expandedSide
-            ? layout.clusters.map((cluster) => (
-                <button
-                  key={cluster.id}
-                  type="button"
-                  className={`chip ${cluster.open ? "active" : ""}`}
-                  data-branch={cluster.id}
-                  onClick={() => onToggleBranch(cluster.id)}
-                >
-                  {cluster.open && cluster.hiddenCount === 0 ? `Hide ${cluster.id}` : cluster.label}
-                </button>
-              ))
-            : null}
-          <button
-            type="button"
-            className={`chip ${expandedSide === "sammy" ? "active" : ""}`}
-            onClick={() => onExpandSide("sammy")}
-          >
-            Sammy&apos;s side
-          </button>
-          <button
-            type="button"
-            className={`chip ${expandedSide === "frasier" ? "active" : ""}`}
-            onClick={() => onExpandSide("frasier")}
-          >
-            Frasier&apos;s side
-          </button>
-          {expandedSide
-            ? null
-            : layout.clusters.map((cluster) => (
-                <button
-                  key={cluster.id}
-                  type="button"
-                  className={`chip ${cluster.open ? "active" : ""}`}
-                  data-branch={cluster.id}
-                  onClick={() => onToggleBranch(cluster.id)}
-                >
-                  {cluster.open && cluster.hiddenCount === 0 ? `Hide ${cluster.id}` : cluster.label}
-                </button>
-              ))}
         </div>
       )}
       <div
@@ -607,11 +571,12 @@ export function TreeCanvas({
             {lines.map((line) => (
               <path
                 key={line.key}
-                d={`M ${line.x1} ${line.y1} C ${line.x1} ${(line.y1 + line.y2) / 2}, ${line.x2} ${(line.y1 + line.y2) / 2}, ${line.x2} ${line.y2}`}
+                d={line.d}
                 fill="none"
-                stroke={line.probable ? "rgba(154,107,18,0.55)" : "rgba(90,80,68,0.35)"}
-                strokeWidth={(detail === "card" ? (line.probable ? 2 : 1.6) : 1.35) / Math.min(view.scale, 1)}
-                strokeDasharray={line.probable ? "6 5" : undefined}
+                stroke={line.kind === "marriage" ? "rgba(90,80,68,0.72)" : line.probable ? "rgba(154,107,18,0.55)" : "rgba(90,80,68,0.42)"}
+                strokeWidth={(detail === "card" ? (line.kind === "marriage" ? 2.2 : line.probable ? 2 : 1.6) : 1.35) / Math.min(view.scale, 1)}
+                strokeDasharray={line.kind === "step" || line.probable ? "6 5" : undefined}
+                strokeLinecap="round"
               />
             ))}
           </svg>
@@ -624,7 +589,7 @@ export function TreeCanvas({
             >
               <button
                 type="button"
-                className={`person-node ${node.directLine ? "direct" : ""} ${node.nameUnknown ? "unknown" : ""} ${node.bio ? "has-story" : ""}`}
+                className={`person-node ${node.directLine ? "direct" : ""} ${node.marriedIn ? "married-in" : ""} ${node.nameUnknown ? "unknown" : ""} ${node.bio ? "has-story" : ""}`}
                 aria-label={
                   familyFocusId === node.id
                     ? `${node.shortName}, tap for details`

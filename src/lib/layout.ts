@@ -1,7 +1,12 @@
 import type { FamilyData, FilterId, Person } from "./types";
+import { layoutPedigree, type ChartLink } from "./pedigree";
 
 export const NODE_W = 112;
 export const NODE_H = 124;
+export type { ChartLink };
+
+const SLOT = NODE_W + 22;
+const MARGIN_X = 168;
 
 const GEN_Y: Record<number, number> = {
   8: 110,
@@ -14,10 +19,7 @@ const GEN_Y: Record<number, number> = {
   1: 1510,
 };
 
-const SLOT = NODE_W + 22;
-const MARGIN_X = 168;
-
-export type Placed = Person & { x: number; y: number; hiddenFamily: number; faded?: boolean };
+export type Placed = Person & { x: number; y: number; hiddenFamily: number; faded?: boolean; marriedIn?: boolean };
 
 export type Cluster = {
   id: string;
@@ -50,6 +52,7 @@ export type TreeLayout = {
   canvasW: number;
   canvasH: number;
   visibleIds: Set<string>;
+  links?: ChartLink[];
 };
 
 export function matchesFilter(person: Person, filter: FilterId) {
@@ -182,6 +185,14 @@ export function sidePeople(data: FamilyData, side: SideId) {
       if (byId.has(spouseId)) visible.add(spouseId);
     }
   }
+  for (const family of data.families) {
+    const partners = [family.husband, family.wife].filter((id): id is string => Boolean(id));
+    if (partners.some((id) => visible.has(id))) {
+      for (const id of partners) {
+        if (byId.has(id)) visible.add(id);
+      }
+    }
+  }
   for (const id of BRIDGE_IDS) {
     if (byId.has(id)) visible.add(id);
   }
@@ -252,6 +263,17 @@ export function visiblePeople(data: FamilyData, options: LayoutOptions) {
         const spouse = byId.get(spouseId);
         if (!spouse || !inLayoutScope(spouse, options, byId, sideSet)) continue;
         visible.add(spouseId);
+        grew = true;
+      }
+    }
+    for (const family of data.families) {
+      const partners = [family.husband, family.wife].filter((id): id is string => Boolean(id));
+      if (!partners.some((id) => visible.has(id))) continue;
+      for (const id of partners) {
+        if (visible.has(id)) continue;
+        const partner = byId.get(id);
+        if (!partner || !inLayoutScope(partner, options, byId, sideSet)) continue;
+        visible.add(id);
         grew = true;
       }
     }
@@ -331,34 +353,37 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
   const { visible, anchors, byId } = visiblePeople(data, options);
   const generations = [8, 7, 6, 5, 4, 3, 2, 1];
   const rows = new Map<number, Person[]>();
+  const pedigree = options.showEveryone ? layoutPedigree(data.people, data.families, visible, GEN_Y) : null;
   let widest = 1;
 
   for (const generation of generations) {
-    const row = orderRow(
-      data.people
-        .filter((person) => person.generation === generation && visible.has(person.id))
-        .sort((a, b) => {
-          const side = sideRank(a) - sideRank(b);
-          if (side) return side;
-          const branch = branchKey(a).localeCompare(branchKey(b));
-          if (branch) return branch;
-          return a.displayName.localeCompare(b.displayName);
-        }),
-    );
+    const row = pedigree
+      ? data.people.filter((person) => person.generation === generation && visible.has(person.id))
+      : orderRow(
+          data.people
+            .filter((person) => person.generation === generation && visible.has(person.id))
+            .sort((a, b) => {
+              const side = sideRank(a) - sideRank(b);
+              if (side) return side;
+              const branch = branchKey(a).localeCompare(branchKey(b));
+              if (branch) return branch;
+              return a.displayName.localeCompare(b.displayName);
+            }),
+        );
     rows.set(generation, row);
     widest = Math.max(widest, row.length);
   }
 
-  const canvasW = Math.max(720, MARGIN_X * 2 + Math.max(widest - 1, 0) * SLOT + NODE_W);
   const canvasH = (GEN_Y[1] ?? 1510) + 180;
+  const canvasW = pedigree ? pedigree.canvasW : Math.max(720, MARGIN_X * 2 + Math.max(widest - 1, 0) * SLOT + NODE_W);
   const placed = new Map<string, Placed>();
+  const sideSet = options.side ? sidePeople(data, options.side) : null;
 
   for (const generation of generations) {
     const row = rows.get(generation) ?? [];
     const span = Math.max(row.length - 1, 0) * SLOT;
     const start = canvasW / 2 - span / 2;
     row.forEach((person, index) => {
-      const sideSet = options.side ? sidePeople(data, options.side) : null;
       const hiddenFamily = options.showEveryone
         ? 0
         : [...person.childIds, ...person.spouseIds].filter((id) => {
@@ -367,18 +392,18 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
           }).length;
       placed.set(person.id, {
         ...person,
-        x: row.length === 1 ? canvasW / 2 : start + index * SLOT,
+        x: pedigree ? (pedigree.x.get(person.id) ?? canvasW / 2) : row.length === 1 ? canvasW / 2 : start + index * SLOT,
         y: GEN_Y[generation] ?? 1510,
         hiddenFamily,
+        marriedIn: pedigree ? pedigree.marriedIn.has(person.id) : false,
       });
     });
   }
 
   const nodes = [...placed.values()];
   if (options.showEveryone) {
-    return { nodes, clusters: [], canvasW, canvasH, visibleIds: visible };
+    return { nodes, clusters: [], canvasW, canvasH, visibleIds: visible, links: pedigree?.links };
   }
-  const sideSet = options.side ? sidePeople(data, options.side) : null;
   const membersByBranch = new Map<string, Person[]>();
   for (const person of data.people) {
     if (!inLayoutScope(person, options, byId, sideSet) || anchors.has(person.id)) continue;

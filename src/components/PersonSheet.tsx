@@ -282,7 +282,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
         <div className="sheet-hero">
           <Avatar person={person} large />
           <div>
-            <h2 id="person-name" className={person.nameUnknown ? "unknown" : undefined}>{person.displayName}</h2>
+            <h2 id="person-name" className={person.nameUnknown ? "unknown" : undefined}>{person.profileName}</h2>
             {!minor && <div className={`badge ${person.confidence}`}>{person.confidence}</div>}
           </div>
         </div>

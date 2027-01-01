@@ -34,7 +34,7 @@ function assertFullTree(label: string, showEveryone: boolean, filter: "all" | "d
 const everyone = assertFullTree("Expand all", true, "direct");
 assertFullTree("Everyone", true, "all");
 
-const pamelaBranch = ["I297", "I30", "I403", "I402", "I370", "I371", "I298", "I60", "I78", "I415"];
+const pamelaBranch = ["I297", "I515", "I403", "I33", "I55", "I56", "I402", "I370", "I371", "I298", "I60", "I78", "I415"];
 for (const id of pamelaBranch) {
   if (!everyone.visibleIds.has(id)) fail(`Expand all is missing ${id}`);
 }
@@ -44,14 +44,14 @@ const opened = layoutTree(data, {
   openBranches: new Set(["Laviage / Nathan"]),
   openFamilies: new Set(),
 });
-for (const id of ["I297", "I30", "I403", "I402", "I370", "I371", "I298"]) {
+for (const id of ["I297", "I515", "I403", "I33", "I55", "I56", "I402", "I370", "I371", "I298"]) {
   if (!opened.visibleIds.has(id)) fail(`Opening Laviage / Nathan still hides ${id}`);
 }
 
 const walk = [
-  ["I297", "I30"],
-  ["I30", "I60"],
-  ["I60", "I78"],
+  ["I297", "I515"],
+  ["I515", "I56"],
+  ["I56", "I78"],
   ["I78", "I58"],
   ["I58", "I27"],
   ["I27", "I14"],
@@ -143,10 +143,80 @@ for (const id of ["I3", "I6", "I1", "I2"]) {
 for (const id of ["I7", "I10"]) {
   if (frasierSide.has(id)) fail(`Frasier's side crossed into Sammy's ancestry at ${id}`);
 }
-if (!frasierSide.has("I513")) fail("Frasier's side is missing Meghan, Zachary's wife");
+if (!frasierSide.has("I513")) fail("Frasier's side is missing Megan, Zachary's wife");
+const megan = people.find((person) => person.id === "I513");
+if (megan?.shortName !== "Megan" || megan.profileName !== "Megan Weisz") {
+  fail(`I513 should be Megan Weisz, found ${megan?.profileName ?? "missing"}`);
+}
+const marla = people.find((person) => person.id === "I86");
+if (marla?.displayName !== "Marla Cooper" || marla.profileName !== "Marla Cooper") {
+  fail(`I86 should be Marla Cooper, found ${marla?.displayName ?? "missing"} / ${marla?.profileName ?? "missing"}`);
+}
+if (people.length !== 521) fail(`Expected 521 people, found ${people.length}`);
+const justin = people.find((person) => person.id === "I520");
+const jackson = people.find((person) => person.id === "I521");
+const macie = people.find((person) => person.id === "I522");
+if (justin?.profileName !== "Justin Cooper" || !justin.parentIds.includes("I86")) {
+  fail("Justin Cooper I520 should be Marla Cooper's son");
+}
+if (jackson?.profileName !== "Jackson Cooper" || !jackson.parentIds.includes("I520")) {
+  fail("Jackson Cooper I521 should be Justin Cooper's son");
+}
+if (macie?.profileName !== "Macie Cooper" || !macie.parentIds.includes("I520")) {
+  fail("Macie Cooper I522 should be Justin Cooper's daughter");
+}
+for (const id of ["I86", "I520", "I521", "I522"]) {
+  if (!everyone.visibleIds.has(id)) fail(`Expand all is missing ${id}`);
+}
 
+const pamela = people.find((person) => person.id === "I297");
+if (!pamela?.parentIds.includes("I515") || !pamela.parentIds.includes("I403")) {
+  fail("Pamela's parents should be Marilyn I515 and Bill I403");
+}
+if (pamela.parentIds.includes("I30")) fail("Pamela should not be listed as Patricia's child");
 const pamelaFocus = layoutFocus(data, "I297", true);
-if (!pamelaFocus.visibleIds.has("I30")) fail("Focus on Pamela does not show Patricia");
+if (!pamelaFocus.visibleIds.has("I515") || !pamelaFocus.visibleIds.has("I403")) {
+  fail("Focus on Pamela does not show Marilyn and Bill");
+}
+if (pamelaFocus.visibleIds.has("I30")) fail("Focus on Pamela should not show Patricia as a parent");
+
+const eliFocus = layoutFocus(data, "I55", true);
+if (!eliFocus.visibleIds.has("I33") || !eliFocus.visibleIds.has("I515")) {
+  fail("Focus on Eli does not show Elaine and Marilyn");
+}
+const libbyFocus = layoutFocus(data, "I56", true);
+if (!libbyFocus.visibleIds.has("I33") || !libbyFocus.visibleIds.has("I515")) {
+  fail("Focus on Libby does not show Elaine and Marilyn");
+}
+if (!frasierLayout.visibleIds.has("I33") || !frasierLayout.visibleIds.has("I515")) {
+  fail("Frasier's expanded side is missing Elaine or Marilyn");
+}
+
+const brooks = people.find((person) => person.id === "I1");
+const lottie = people.find((person) => person.id === "I2");
+const irv = people.find((person) => person.id === "I466");
+const wendy = people.find((person) => person.id === "I471");
+if (brooks?.shortName !== "Brooks" || brooks.displayName !== "Brooks" || brooks.profileName !== "Brooks David Lampe") {
+  fail(`Brooks names are ${brooks?.shortName} / ${brooks?.displayName} / ${brooks?.profileName}`);
+}
+if (lottie?.shortName !== "Lottie" || lottie.displayName !== "Lottie" || lottie.profileName !== "Lottie Isabella Lampe") {
+  fail(`Lottie names are ${lottie?.shortName} / ${lottie?.displayName} / ${lottie?.profileName}`);
+}
+if (!irv || irv.displayName.includes("Leonard") || !irv.profileName.includes("Leonard")) {
+  fail(`Irv names are ${irv?.displayName} / ${irv?.profileName}`);
+}
+if (!wendy || wendy.displayName.includes("Jane") || !wendy.profileName.includes("Jane")) {
+  fail(`Wendy names are ${wendy?.displayName} / ${wendy?.profileName}`);
+}
+for (const person of people) {
+  if (!person.middleName) continue;
+  if (person.displayName.includes(person.middleName) || person.shortName.includes(person.middleName)) {
+    fail(`${person.id} still shows middle name ${person.middleName} outside the profile`);
+  }
+  if (!person.profileName.includes(person.middleName)) {
+    fail(`${person.id} profile is missing middle name ${person.middleName}`);
+  }
+}
 
 console.log(`rendered nodes ${everyone.nodes.length} == ${expected} people`);
 console.log(`Sammy's side ${sammySide.size}`);

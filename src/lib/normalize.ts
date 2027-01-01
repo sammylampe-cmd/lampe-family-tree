@@ -154,6 +154,22 @@ function resolvePlace(raw: string): PlaceRef {
   };
 }
 
+function escapeName(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function withoutMiddleName(name: string, middleName: string | null) {
+  if (!middleName) return name;
+  return name.replace(new RegExp(`\\b${escapeName(middleName)}\\b`), "").replace(/\s+/g, " ").trim() || name;
+}
+
+function profileNameFor(name: string, middleName: string | null, child: boolean) {
+  const hasMiddle = Boolean(middleName && new RegExp(`\\b${escapeName(middleName)}\\b`).test(name));
+  const withMiddle = !middleName || hasMiddle ? name : `${name} ${middleName}`;
+  if (!child) return withMiddle;
+  return /\bLampe\b/.test(withMiddle) ? withMiddle : `${withMiddle} Lampe`;
+}
+
 function splitName(name: string) {
   const cleaned = name.replace(/"[^"]+"/g, " ").replace(/\s+/g, " ").trim();
   const parts = cleaned.split(" ").filter(Boolean);
@@ -254,13 +270,9 @@ export function normalizeTree(raw: RawTree): FamilyData {
     const middleName = person.middleName ?? null;
     const childNamesOnly = person.id === "I1" || person.id === "I2";
     const nameUnknown = /\(name unknown\)/i.test(person.name);
-    const displayName = nameUnknown
-      ? "Name unknown"
-      : person.id === "I1" && middleName
-        ? `${person.name} ${middleName}`
-        : person.id === "I2"
-          ? person.name
-          : person.name;
+    const regularName = nameUnknown ? "Name unknown" : withoutMiddleName(person.name, middleName);
+    const displayName = regularName;
+    const profileName = nameUnknown ? "Name unknown" : profileNameFor(person.name, middleName, childNamesOnly);
     const places = uniquePlaces([
       person.places.birth,
       person.places.death,
@@ -275,13 +287,12 @@ export function normalizeTree(raw: RawTree): FamilyData {
       given: names.given,
       surname: childNamesOnly ? "" : names.surname,
       displayName,
+      profileName,
       shortName: nameUnknown
         ? "Name unknown"
-        : person.id === "I1" && middleName
-          ? `${person.name} ${middleName}`
-          : childNamesOnly
-            ? person.name
-            : names.shortName,
+        : childNamesOnly
+          ? person.name
+          : splitName(regularName).shortName,
       nameUnknown,
       middleName,
       sex: person.sex,
