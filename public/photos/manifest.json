@@ -3212,7 +3212,7 @@
       "year": null,
       "sourceUrl": "https://www.jewishtimes.com/sinai-hospital-breaks-ground-on-cancer-building-named-for-jewish-baltimore-couple/",
       "confidence": "confirmed",
-      "primary": true
+      "primary": false
     },
     {
       "personIds": [
@@ -3777,6 +3777,163 @@
       "sourceUrl": "family photo",
       "confidence": "confirmed",
       "primary": true
+    },
+    {
+      "personIds": [
+        "I7"
+      ],
+      "file": "gallery/I7-david-ira-lampe-gphotos-1.webp",
+      "thumb": "avatar/I7-david-ira-lampe-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "David Ira Lampe",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I7"
+      ],
+      "file": "gallery/I7-david-ira-lampe-gphotos-3.webp",
+      "thumb": "avatar/I7-david-ira-lampe-gphotos-3.webp",
+      "kind": "portrait",
+      "caption": "David Ira Lampe, 2005",
+      "year": 2005,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I3"
+      ],
+      "file": "gallery/I3-samuel-jay-sammy-lampe-gphotos-1.webp",
+      "thumb": "avatar/I3-samuel-jay-sammy-lampe-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Sammy Lampe, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I6"
+      ],
+      "file": "gallery/I6-frasier-sterling-lipton-lampe-gphotos-1.webp",
+      "thumb": "avatar/I6-frasier-sterling-lipton-lampe-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Frasier Lampe, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I10"
+      ],
+      "file": "gallery/I10-karen-beth-sibel-lampe-gphotos-1.webp",
+      "thumb": "avatar/I10-karen-beth-sibel-lampe-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Karen Beth Lampe, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I10"
+      ],
+      "file": "gallery/I10-karen-beth-sibel-lampe-gphotos-2.webp",
+      "thumb": "avatar/I10-karen-beth-sibel-lampe-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Karen Beth Lampe, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I10"
+      ],
+      "file": "gallery/I10-karen-beth-sibel-lampe-gphotos-3.webp",
+      "thumb": "avatar/I10-karen-beth-sibel-lampe-gphotos-3.webp",
+      "kind": "portrait",
+      "caption": "Karen Beth Lampe, 2026",
+      "year": 2026,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I11"
+      ],
+      "file": "gallery/I11-mark-sibel-gphotos-1.webp",
+      "thumb": "avatar/I11-mark-sibel-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Mark Sibel, 2018",
+      "year": 2018,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I11"
+      ],
+      "file": "gallery/I11-mark-sibel-gphotos-2.webp",
+      "thumb": "avatar/I11-mark-sibel-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Mark Sibel, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I304"
+      ],
+      "file": "gallery/I304-dennis-weinman-gphotos-1.webp",
+      "thumb": "avatar/I304-dennis-weinman-gphotos-1.webp",
+      "kind": "portrait",
+      "caption": "Dennis Weinman, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I304"
+      ],
+      "file": "gallery/I304-dennis-weinman-gphotos-2.webp",
+      "thumb": "avatar/I304-dennis-weinman-gphotos-2.webp",
+      "kind": "portrait",
+      "caption": "Dennis Weinman, 2020",
+      "year": 2020,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I7",
+        "I10"
+      ],
+      "file": "gallery/I7-david-ira-lampe-gphotos-4.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "David Ira Lampe and Karen Beth Lampe by a stone wall",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": false
     }
   ]
 }
