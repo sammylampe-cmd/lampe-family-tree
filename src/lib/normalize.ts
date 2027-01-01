@@ -165,7 +165,13 @@ function withoutMiddleName(name: string, middleName: string | null) {
 
 function profileNameFor(name: string, middleName: string | null, child: boolean) {
   const hasMiddle = Boolean(middleName && new RegExp(`\\b${escapeName(middleName)}\\b`).test(name));
-  const withMiddle = !middleName || hasMiddle ? name : `${name} ${middleName}`;
+  let withMiddle = name;
+  if (middleName && !hasMiddle) {
+    const parts = name.trim().split(/\s+/);
+    withMiddle = parts.length > 1
+      ? `${parts.slice(0, -1).join(" ")} ${middleName} ${parts[parts.length - 1]}`
+      : `${name} ${middleName}`;
+  }
   if (!child) return withMiddle;
   return /\bLampe\b/.test(withMiddle) ? withMiddle : `${withMiddle} Lampe`;
 }

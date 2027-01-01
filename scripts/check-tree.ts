@@ -152,22 +152,39 @@ const marla = people.find((person) => person.id === "I86");
 if (marla?.displayName !== "Marla Cooper" || marla.profileName !== "Marla Cooper") {
   fail(`I86 should be Marla Cooper, found ${marla?.displayName ?? "missing"} / ${marla?.profileName ?? "missing"}`);
 }
-if (people.length !== 521) fail(`Expected 521 people, found ${people.length}`);
+if (people.length !== 524) fail(`Expected 524 people, found ${people.length}`);
 const justin = people.find((person) => person.id === "I520");
 const jackson = people.find((person) => person.id === "I521");
 const macie = people.find((person) => person.id === "I522");
-if (justin?.profileName !== "Justin Cooper" || !justin.parentIds.includes("I86")) {
-  fail("Justin Cooper I520 should be Marla Cooper's son");
+const steve = people.find((person) => person.id === "I523");
+const jamie = people.find((person) => person.id === "I524");
+const debbie = people.find((person) => person.id === "I525");
+if (justin?.profileName !== "Justin Cooper" || !justin.parentIds.includes("I86") || !justin.parentIds.includes("I523")) {
+  fail("Justin Cooper I520 should be the son of Marla Cooper and Steve Cooper");
 }
-if (jackson?.profileName !== "Jackson Cooper" || !jackson.parentIds.includes("I520")) {
-  fail("Jackson Cooper I521 should be Justin Cooper's son");
+if (!justin?.spouseIds.includes("I524")) fail("Justin Cooper I520 should be married to Jamie Lee Cooper");
+if (jackson?.profileName !== "Jackson Cooper" || !jackson.parentIds.includes("I520") || !jackson.parentIds.includes("I524")) {
+  fail("Jackson Cooper I521 should be the son of Justin Cooper and Jamie Lee Cooper");
 }
-if (macie?.profileName !== "Macie Cooper" || !macie.parentIds.includes("I520")) {
-  fail("Macie Cooper I522 should be Justin Cooper's daughter");
+if (macie?.shortName !== "Macie" || macie.displayName !== "Macie Cooper" || macie.profileName !== "Macie Evalee Cooper") {
+  fail(`Macie names are ${macie?.shortName} / ${macie?.displayName} / ${macie?.profileName}`);
 }
-for (const id of ["I86", "I520", "I521", "I522"]) {
+if (!macie?.parentIds.includes("I520") || !macie.parentIds.includes("I524")) {
+  fail("Macie Cooper I522 should be the daughter of Justin Cooper and Jamie Lee Cooper");
+}
+if (steve?.profileName !== "Steve Cooper" || !steve.childIds.includes("I520")) {
+  fail("Steve Cooper I523 should be Justin Cooper's father");
+}
+if (jamie?.profileName !== "Jamie Lee Cooper" || !jamie.childIds.includes("I521") || !jamie.childIds.includes("I522")) {
+  fail("Jamie Lee Cooper I524 should be the mother of Jackson Cooper and Macie Cooper");
+}
+if (debbie?.profileName !== "Debbie Susman" || !debbie.parentIds.includes("I97")) {
+  fail("Debbie Susman I525 should be Carol Susman's daughter");
+}
+for (const id of ["I86", "I520", "I521", "I522", "I523", "I524", "I525"]) {
   if (!everyone.visibleIds.has(id)) fail(`Expand all is missing ${id}`);
 }
+if (!frasierSide.has("I525")) fail("Frasier's side is missing Debbie Susman");
 
 const pamela = people.find((person) => person.id === "I297");
 if (!pamela?.parentIds.includes("I515") || !pamela.parentIds.includes("I403")) {

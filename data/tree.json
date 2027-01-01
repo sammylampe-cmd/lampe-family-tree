@@ -2,9 +2,9 @@
   "title": "Lampe and Lipton-Weisz Family Tree",
   "updated": "Jan 1, 2027",
   "counts": {
-    "people": 521,
+    "people": 524,
     "generations": 8,
-    "confirmed": 444,
+    "confirmed": 447,
     "probable": 72,
     "possible": 5
   },
@@ -2638,7 +2638,7 @@
     {
       "id": "I86",
       "name": "Marla Cooper",
-      "relationship": "First cousin of Harriet Weisz; mother of Justin Cooper",
+      "relationship": "First cousin of Harriet Weisz; partner of Steve Cooper; mother of Justin Cooper",
       "generation": 4,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -2670,13 +2670,22 @@
           {
             "id": "I27",
             "type": "first cousin"
+          },
+          {
+            "id": "I523",
+            "type": "partner"
           }
         ],
         "namedAfter": [],
         "namesakes": []
       },
       "confidence": "confirmed",
-      "sources": [],
+      "sources": [
+        {
+          "label": "Facebook family listings (private, viewed Jan 1, 2027)",
+          "url": null
+        }
+      ],
       "story": null
     },
     {
@@ -7256,7 +7265,7 @@
     {
       "id": "I97",
       "name": "Carol Sonia (Laviage) Susman",
-      "relationship": "Daughter of Eli Laviage; first cousin twice removed of Frasier",
+      "relationship": "Daughter of Eli Laviage; first cousin twice removed of Frasier; mother of Debbie Susman",
       "generation": 4,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -7281,7 +7290,12 @@
             "type": "parent"
           }
         ],
-        "children": [],
+        "children": [
+          {
+            "id": "I525",
+            "type": "parent"
+          }
+        ],
         "spouses": [],
         "siblings": [
           "I98"
@@ -7295,6 +7309,10 @@
         {
           "label": "Find a Grave #163261840 (Eli Laviage)",
           "url": "https://www.findagrave.com/memorial/163261840/eli-laviage"
+        },
+        {
+          "label": "Facebook family listings (private, viewed Jan 1, 2027)",
+          "url": null
         }
       ],
       "story": null,
@@ -31028,7 +31046,7 @@
     {
       "id": "I520",
       "name": "Justin Cooper",
-      "relationship": "Son of Marla Cooper; father of Jackson Cooper and Macie Cooper",
+      "relationship": "Son of Marla Cooper and Steve Cooper; husband of Jamie Lee Cooper; father of Jackson Cooper and Macie Cooper",
       "generation": 3,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -31051,6 +31069,10 @@
           {
             "id": "I86",
             "type": "parent"
+          },
+          {
+            "id": "I523",
+            "type": "parent"
           }
         ],
         "children": [
@@ -31063,20 +31085,33 @@
             "type": "parent"
           }
         ],
-        "spouses": [],
+        "spouses": [
+          {
+            "id": "I524",
+            "family": "F207",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
         "siblings": [],
         "other": [],
         "namedAfter": [],
         "namesakes": []
       },
       "confidence": "confirmed",
-      "sources": [],
+      "sources": [
+        {
+          "label": "Facebook family listings (private, viewed Jan 1, 2027)",
+          "url": null
+        }
+      ],
       "story": null
     },
     {
       "id": "I521",
       "name": "Jackson Cooper",
-      "relationship": "Son of Justin Cooper; grandson of Marla Cooper",
+      "relationship": "Son of Justin Cooper and Jamie Lee Cooper; grandson of Marla Cooper and Steve Cooper",
       "generation": 2,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -31099,6 +31134,10 @@
           {
             "id": "I520",
             "type": "parent"
+          },
+          {
+            "id": "I524",
+            "type": "parent"
           }
         ],
         "children": [],
@@ -31111,13 +31150,18 @@
         "namesakes": []
       },
       "confidence": "confirmed",
-      "sources": [],
+      "sources": [
+        {
+          "label": "Facebook family listings (private, viewed Jan 1, 2027)",
+          "url": null
+        }
+      ],
       "story": null
     },
     {
       "id": "I522",
       "name": "Macie Cooper",
-      "relationship": "Daughter of Justin Cooper; granddaughter of Marla Cooper",
+      "relationship": "Daughter of Justin Cooper and Jamie Lee Cooper; granddaughter of Marla Cooper and Steve Cooper",
       "generation": 2,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -31140,6 +31184,10 @@
           {
             "id": "I520",
             "type": "parent"
+          },
+          {
+            "id": "I524",
+            "type": "parent"
           }
         ],
         "children": [],
@@ -31152,7 +31200,162 @@
         "namesakes": []
       },
       "confidence": "confirmed",
-      "sources": [],
+      "sources": [
+        {
+          "label": "Facebook family listings (private, viewed Jan 1, 2027)",
+          "url": null
+        }
+      ],
+      "story": null,
+      "middleName": "Evalee"
+    },
+    {
+      "id": "I523",
+      "name": "Steve Cooper",
+      "relationship": "Father of Justin Cooper; partner of Marla Cooper; grandfather of Jackson Cooper and Macie Cooper",
+      "generation": 4,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I520",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [],
+        "other": [
+          {
+            "id": "I86",
+            "type": "partner"
+          }
+        ],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Facebook family listings (private, viewed Jan 1, 2027)",
+          "url": null
+        }
+      ],
+      "story": "Associated with Memphis, Tennessee."
+    },
+    {
+      "id": "I524",
+      "name": "Jamie Lee Cooper",
+      "relationship": "Wife of Justin Cooper; mother of Jackson Cooper and Macie Cooper",
+      "generation": 3,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I521",
+            "type": "parent"
+          },
+          {
+            "id": "I522",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I520",
+            "family": "F207",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Facebook family listings (private, viewed Jan 1, 2027)",
+          "url": null
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I525",
+      "name": "Debbie Susman",
+      "relationship": "Daughter of Carol Sonia (Laviage) Susman; niece of Elaine Laviage",
+      "generation": 3,
+      "side": "frasier",
+      "branch": "Laviage / Nathan",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I97",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Facebook family listings (private, viewed Jan 1, 2027)",
+          "url": null
+        }
+      ],
       "story": null
     }
   ],
@@ -34289,6 +34492,7 @@
     {
       "id": "F206",
       "partners": [
+        "I523",
         "I86"
       ],
       "children": [
@@ -34302,7 +34506,8 @@
     {
       "id": "F207",
       "partners": [
-        "I520"
+        "I520",
+        "I524"
       ],
       "children": [
         {
@@ -34311,6 +34516,19 @@
         },
         {
           "id": "I522",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F208",
+      "partners": [
+        "I97"
+      ],
+      "children": [
+        {
+          "id": "I525",
           "type": "parent"
         }
       ],
