@@ -4,13 +4,14 @@ export const NODE_W = 112;
 export const NODE_H = 124;
 
 const GEN_Y: Record<number, number> = {
-  7: 110,
-  6: 310,
-  5: 510,
-  4: 710,
-  3: 910,
-  2: 1110,
-  1: 1310,
+  8: 110,
+  7: 310,
+  6: 510,
+  5: 710,
+  4: 910,
+  3: 1110,
+  2: 1310,
+  1: 1510,
 };
 
 const SLOT = NODE_W + 22;
@@ -229,7 +230,7 @@ function orderRow(row: Person[]) {
 
 export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout {
   const { visible, anchors, byId } = visiblePeople(data, options);
-  const generations = [7, 6, 5, 4, 3, 2, 1];
+  const generations = [8, 7, 6, 5, 4, 3, 2, 1];
   const rows = new Map<number, Person[]>();
   let widest = 1;
 
@@ -250,7 +251,7 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
   }
 
   const canvasW = Math.max(720, MARGIN_X * 2 + Math.max(widest - 1, 0) * SLOT + NODE_W);
-  const canvasH = (GEN_Y[1] ?? 1310) + 180;
+  const canvasH = (GEN_Y[1] ?? 1510) + 180;
   const placed = new Map<string, Placed>();
 
   for (const generation of generations) {
@@ -265,7 +266,7 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
       placed.set(person.id, {
         ...person,
         x: row.length === 1 ? canvasW / 2 : start + index * SLOT,
-        y: GEN_Y[generation] ?? 1310,
+        y: GEN_Y[generation] ?? 1510,
         hiddenFamily,
       });
     });

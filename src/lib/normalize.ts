@@ -106,6 +106,7 @@ const PLACE_TABLE = [
   { match: /Massachusetts/i, id: "massachusetts", label: "Massachusetts", region: "Massachusetts", lat: 42.407, lng: -71.382 },
   { match: /Philadelphia/i, id: "philadelphia", label: "Philadelphia", region: "Pennsylvania", lat: 39.953, lng: -75.165 },
   { match: /Potomac/i, id: "potomac", label: "Potomac", region: "Maryland", lat: 39.018, lng: -77.209 },
+  { match: /Briceni|Britchany|Bessarabia/i, id: "briceni", label: "Briceni", region: "Bessarabia", lat: 48.362, lng: 27.078 },
   { match: /Galicia/i, id: "galicia", label: "Galicia", region: "Austria", lat: 49.84, lng: 24.03 },
   { match: /Austria/i, id: "austria", label: "Austria", region: "Austria", lat: 48.208, lng: 16.373 },
   { match: /Lithuania/i, id: "lithuania", label: "Lithuania", region: "Lithuania", lat: 54.687, lng: 25.28 },

@@ -59,7 +59,7 @@ export function buildJourneys(data: FamilyData): Journey[] {
       id: "sibel",
       line: "Sibel",
       title: "Sibel line to Baltimore",
-      peopleIds: ["I48", "I72", "I73"].filter((id) => people.has(id)),
+      peopleIds: ["I48", "I72", "I73", "I324", "I420"].filter((id) => people.has(id)),
       years: "Baltimore by 1914",
       summary: sibel.immigration,
       stops: [stop("briceni", "origin"), stop("baltimore", "settled")],
