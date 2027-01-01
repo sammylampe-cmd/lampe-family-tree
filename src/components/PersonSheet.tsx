@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Avatar } from "./Avatar";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Avatar, canShowPhotos } from "./Avatar";
+import { BASE_PATH } from "@/lib/base-path";
+import { PhotoGallery } from "./PhotoGallery";
 import { prefersReducedMotion, tapFeedback } from "@/lib/haptics";
+import { FRASIER_ID, SAMMY_ID, relationToAnchor } from "@/lib/kinship";
+import { usePhotoManifest } from "@/lib/photo-store";
 import { relationTrail } from "@/lib/relations";
+import { rubberBand, springTo } from "@/lib/sheet-motion";
 import type { FamilyData, Person } from "@/lib/types";
 
 type Props = {
@@ -12,6 +17,7 @@ type Props = {
   origin: DOMRect | null;
   onClose: () => void;
   onJump: (person: Person) => void;
+  onRelated?: (person: Person) => void;
 };
 
 type Detent = "medium" | "large";
@@ -30,24 +36,94 @@ function storyParagraphs(bio: string) {
   return paragraphs;
 }
 
-export function PersonSheet({ person, data, origin, onClose, onJump }: Props) {
+export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }: Props) {
+  const photoBase = BASE_PATH;
   const people = new Map(data.people.map((item) => [item.id, item]));
   const [detent, setDetent] = useState<Detent>("large");
-  const [drag, setDrag] = useState(0);
-  const [zoom, setZoom] = useState(() => Boolean(origin) && !prefersReducedMotion());
-  const dragStart = useRef<{ y: number; t: number } | null>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const backdropRef = useRef<HTMLButtonElement>(null);
+  const offset = useRef(0);
+  const detentRef = useRef<Detent>("large");
+  const stopSpring = useRef<(() => void) | null>(null);
+  const dragStart = useRef<{ y: number; t: number; base: number } | null>(null);
+  const samples = useRef<{ y: number; t: number }[]>([]);
+  detentRef.current = detent;
   const trail = relationTrail(data, person.id);
+  const [anchorId, setAnchorId] = useState(SAMMY_ID);
+  const related = relationToAnchor(data, person.id, anchorId);
+  const photos = usePhotoManifest(`${photoBase}/photos/manifest.json`);
 
   useEffect(() => {
     setDetent("large");
-    setDrag(0);
+    detentRef.current = "large";
+  }, [person.id, person.photoCredit]);
+
+  function mediumOffset() {
+    const sheet = sheetRef.current;
+    if (!sheet) return 0;
+    const medium = Math.min(window.innerHeight * 0.52, 520);
+    return Math.max(0, sheet.offsetHeight - medium);
+  }
+
+  function applyOffset(next: number) {
+    offset.current = next;
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    const shift = window.innerWidth >= 900 ? "translateX(-50%) " : "";
+    sheet.style.transform = `${shift}translate3d(0, ${next}px, 0)`;
+    const backdrop = backdropRef.current;
+    if (backdrop) {
+      const travel = Math.max(sheet.offsetHeight, 1);
+      backdrop.style.opacity = String(Math.max(0, 1 - Math.max(0, next) / travel));
+    }
+  }
+
+  function settle(to: number, velocity: number, done?: () => void) {
+    stopSpring.current?.();
+    stopSpring.current = springTo(offset.current, to, velocity, applyOffset, done);
+  }
+
+  useLayoutEffect(() => {
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    const hero = sheet.querySelector<HTMLElement>(".sheet-hero .avatar");
+    const dest = hero?.getBoundingClientRect() ?? null;
+    const start = prefersReducedMotion() ? 0 : sheet.offsetHeight;
+    applyOffset(start);
+    settle(0, 0);
+    if (!origin || !hero || !dest || prefersReducedMotion()) return;
+    const ghost = document.createElement("div");
+    ghost.className = "shared-ghost";
+    ghost.textContent = hero.querySelector(".avatar-fallback")?.textContent ?? "";
+    ghost.style.width = `${Math.max(origin.width * 0.42, 44)}px`;
+    ghost.style.height = `${Math.max(origin.width * 0.42, 44)}px`;
+    const startX = origin.left + origin.width / 2 - parseFloat(ghost.style.width) / 2;
+    const startY = origin.top + 8;
+    ghost.style.transform = `translate3d(${startX}px, ${startY}px, 0)`;
+    document.body.appendChild(ghost);
+    hero.style.opacity = "0";
+    const scale = dest.width / Math.max(parseFloat(ghost.style.width), 1);
+    const animation = ghost.animate(
+      [
+        { transform: `translate3d(${startX}px, ${startY}px, 0) scale(1)` },
+        { transform: `translate3d(${dest.left}px, ${dest.top}px, 0) scale(${scale})` },
+      ],
+      { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+    );
+    animation.onfinish = () => {
+      hero.style.opacity = "1";
+      ghost.remove();
+    };
+    return () => {
+      animation.cancel();
+      ghost.remove();
+      hero.style.opacity = "1";
+    };
+    // Open motion runs once for this person.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [person.id]);
 
-  useEffect(() => {
-    if (!zoom) return;
-    const id = window.setTimeout(() => setZoom(false), 280);
-    return () => window.clearTimeout(id);
-  }, [zoom, person.id]);
+  useEffect(() => () => stopSpring.current?.(), []);
 
   const relations: { label: string; person: Person }[] = [];
   for (const link of person.parentLinks) {
@@ -92,43 +168,72 @@ export function PersonSheet({ person, data, origin, onClose, onJump }: Props) {
     if (rel) relations.push({ label: extra.label, person: rel });
   }
 
+
   function onGrabPointerDown(event: React.PointerEvent) {
-    dragStart.current = { y: event.clientY, t: performance.now() };
+    stopSpring.current?.();
+    const now = performance.now();
+    dragStart.current = { y: event.clientY, t: now, base: offset.current };
+    samples.current = [{ y: event.clientY, t: now }];
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
   }
 
   function onGrabPointerMove(event: React.PointerEvent) {
     if (!dragStart.current) return;
-    setDrag(event.clientY - dragStart.current.y);
+    const raw = dragStart.current.base + (event.clientY - dragStart.current.y);
+    const medium = mediumOffset();
+    let next = raw;
+    if (raw < 0) next = rubberBand(raw);
+    else if (detentRef.current === "medium" && raw > medium + 40) next = medium + rubberBand(raw - medium, 180);
+    applyOffset(next);
+    const now = performance.now();
+    samples.current.push({ y: event.clientY, t: now });
+    if (samples.current.length > 5) samples.current.shift();
   }
 
   function onGrabPointerUp(event: React.PointerEvent) {
     if (!dragStart.current) return;
     const dy = event.clientY - dragStart.current.y;
-    const dt = Math.max(16, performance.now() - dragStart.current.t);
-    const velocity = dy / dt;
     dragStart.current = null;
-    setDrag(0);
-    if (velocity > 0.7 || dy > 140) {
-      if (detent === "large" && dy < 220 && velocity < 1.1) setDetent("medium");
-      else onClose();
+    const recent = samples.current;
+    const first = recent[0];
+    const last = recent[recent.length - 1] ?? { y: event.clientY, t: performance.now() };
+    const velocity = first ? ((last.y - first.y) / Math.max(16, last.t - first.t)) * 1000 : 0;
+    const medium = mediumOffset();
+    const sheet = sheetRef.current;
+    const dismissAt = (sheet?.offsetHeight ?? 640) * 0.92;
+    const projected = offset.current + velocity * 0.18;
+
+    if (velocity > 1100 || projected > dismissAt || (detentRef.current === "medium" && (dy > 120 || velocity > 700))) {
+      settle(sheet?.offsetHeight ?? window.innerHeight, velocity, onClose);
       return;
     }
-    if (velocity < -0.45 || dy < -80) setDetent("large");
+    if (detentRef.current === "large" && (velocity > 420 || dy > 72 || projected > medium * 0.45)) {
+      setDetent("medium");
+      detentRef.current = "medium";
+      settle(medium, velocity);
+      return;
+    }
+    if (velocity < -380 || dy < -64 || projected < medium * 0.55) {
+      setDetent("large");
+      detentRef.current = "large";
+      settle(0, velocity);
+      return;
+    }
+    settle(detentRef.current === "medium" ? medium : 0, velocity);
   }
-
-  const sheetStyle = {
-    transform: `translate3d(0, ${Math.max(0, drag)}px, 0)`,
-    ["--sheet-origin-x" as string]: origin ? `${origin.left + origin.width / 2}px` : "50%",
-    ["--sheet-origin-y" as string]: origin ? `${origin.top + origin.height / 2}px` : "80%",
-  };
 
   return (
     <>
-      <button className="sheet-backdrop" aria-label="Close" onClick={onClose} type="button" />
+      <button
+        ref={backdropRef}
+        className="sheet-backdrop"
+        aria-label="Close"
+        onClick={() => settle(sheetRef.current?.offsetHeight ?? window.innerHeight, 0, onClose)}
+        type="button"
+      />
       <section
-        className={`sheet detent-${detent} ${zoom ? "zooming" : ""}`}
-        style={sheetStyle}
+        ref={sheetRef}
+        className={`sheet sheet-physics detent-${detent}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="person-name"
@@ -148,6 +253,24 @@ export function PersonSheet({ person, data, origin, onClose, onJump }: Props) {
             <h2 id="person-name" className={person.nameUnknown ? "unknown" : undefined}>{person.displayName}</h2>
             <div className={`badge ${person.confidence}`}>{person.confidence}</div>
           </div>
+        </div>
+
+        <div className="inset-group related-line">
+          <h3>How is this person related to me?</h3>
+          <div className="segmented related-toggle" role="tablist" aria-label="Related to">
+            <button type="button" className={anchorId === SAMMY_ID ? "active" : ""} onClick={() => setAnchorId(SAMMY_ID)}>
+              Sammy
+            </button>
+            <button type="button" className={anchorId === FRASIER_ID ? "active" : ""} onClick={() => setAnchorId(FRASIER_ID)}>
+              Frasier
+            </button>
+          </div>
+          <p className="story inset-copy">{related.sentence}</p>
+          {onRelated && (
+            <button className="text-btn inset-copy" type="button" onClick={() => onRelated(person)}>
+              How are we related
+            </button>
+          )}
         </div>
 
         {trail.length > 1 && (
@@ -274,12 +397,8 @@ export function PersonSheet({ person, data, origin, onClose, onJump }: Props) {
           </div>
         )}
 
-        {person.photoCredit && (
-          <div className="inset-group">
-            <h3>Photo</h3>
-            <p className="hint inset-copy">Credit: {person.photoCredit}</p>
-          </div>
-        )}
+        {canShowPhotos(person) && <PhotoGallery personId={person.id} records={photos} base={photoBase} />}
+
       </section>
     </>
   );

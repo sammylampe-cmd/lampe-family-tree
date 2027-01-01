@@ -53,6 +53,7 @@ export function TreeCanvas({
   const pinch = useRef<{ dist: number; scale: number; cx: number; cy: number } | null>(null);
   const moved = useRef(false);
   const inertia = useRef<number | null>(null);
+  const zoomAnim = useRef<number | null>(null);
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -60,6 +61,10 @@ export function TreeCanvas({
     if (inertia.current != null) {
       cancelAnimationFrame(inertia.current);
       inertia.current = null;
+    }
+    if (zoomAnim.current != null) {
+      cancelAnimationFrame(zoomAnim.current);
+      zoomAnim.current = null;
     }
   };
 
@@ -82,11 +87,29 @@ export function TreeCanvas({
     const focusBottom = y + (point.y + NODE_H / 2 + 28) * scale;
     if (focusBottom > wrap.clientHeight - pad) y -= focusBottom - (wrap.clientHeight - pad);
     if (y + top * scale < pad) y = pad - top * scale;
-    setView({
+    const next = {
       scale,
       x: wrap.clientWidth / 2 - point.x * scale,
       y,
-    });
+    };
+    if (prefersReducedMotion()) {
+      setView(next);
+      return;
+    }
+    const start = viewRef.current;
+    const started = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / 420);
+      const eased = 1 - (1 - t) ** 3;
+      setView({
+        scale: start.scale + (next.scale - start.scale) * eased,
+        x: start.x + (next.x - start.x) * eased,
+        y: start.y + (next.y - start.y) * eased,
+      });
+      if (t < 1) zoomAnim.current = requestAnimationFrame(tick);
+      else zoomAnim.current = null;
+    };
+    zoomAnim.current = requestAnimationFrame(tick);
   };
 
   const seenBranches = useRef(openBranches);

@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { buildJourneys } from "@/lib/journeys";
+import { usePhotoManifest } from "@/lib/photo-store";
+import { photoSrc } from "@/lib/photos";
 import type { FamilyData, Person } from "@/lib/types";
 
 const TILE = 256;
@@ -95,9 +98,11 @@ function clusterPins(pins: ScreenPin[], threshold: number) {
 export function MapView({
   data,
   onOpen,
+  photoBase = "",
 }: {
   data: FamilyData;
   onOpen: (person: Person) => void;
+  photoBase?: string;
 }) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<View>({ lat: 32, lng: -40, zoom: 2.4 });
@@ -113,6 +118,11 @@ export function MapView({
   const [dark, setDark] = useState(false);
   const [tileErrors, setTileErrors] = useState(0);
   const [tilesLoaded, setTilesLoaded] = useState(0);
+  const [journeyId, setJourneyId] = useState<string | null>(null);
+  const [routeProgress, setRouteProgress] = useState(1);
+  const journeys = useMemo(() => buildJourneys(data), [data]);
+  const photos = usePhotoManifest(`${photoBase}/photos/manifest.json`);
+  const journey = journeys.find((item) => item.id === journeyId) ?? null;
 
   const peopleByPlace = useMemo(() => {
     const map = new Map<string, Person[]>();
@@ -204,6 +214,34 @@ export function MapView({
   const groups = useMemo(() => clusterPins(pins, view.zoom < 6 ? 36 : 22), [pins, view.zoom]);
   const selected = data.places.find((place) => place.id === active) ?? null;
   const people = selected ? peopleByPlace.get(selected.id) ?? [] : [];
+  const peopleById = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
+
+  useEffect(() => {
+    if (!journey) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setRouteProgress(1);
+      return;
+    }
+    setRouteProgress(0);
+    const started = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const next = Math.min(1, (now - started) / 1400);
+      setRouteProgress(next);
+      if (next < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [journey]);
+
+  const routePoints = useMemo(() => {
+    if (!journey || size.width < 8) return [];
+    return journey.stops.map((stop) => ({
+      ...stop,
+      x: lngToWorld(stop.lng, view.zoom) - lngToWorld(view.lng, view.zoom) + size.width / 2,
+      y: latToWorld(stop.lat, view.zoom) - latToWorld(view.lat, view.zoom) + size.height / 2,
+    }));
+  }, [journey, size.height, size.width, view.lat, view.lng, view.zoom]);
 
   function applyView(next: View) {
     viewRef.current = next;
@@ -353,6 +391,35 @@ export function MapView({
             </button>
           );
         })}
+        {routePoints.length > 1 && (
+          <svg className="journey-route" width={size.width} height={size.height}>
+            {journey?.legs.map((leg, index) => {
+              const from = routePoints.find((point) => point.id === leg.from);
+              const to = routePoints.find((point) => point.id === leg.to);
+              if (!from || !to) return null;
+              const shown = routeProgress >= (index + 1) / (journey.legs.length || 1) || routeProgress > index / journey.legs.length;
+              if (!shown && routeProgress < 1) return null;
+              return (
+                <line
+                  key={`${leg.from}-${leg.to}`}
+                  x1={from.x}
+                  y1={from.y}
+                  x2={to.x}
+                  y2={to.y}
+                  stroke={leg.uncertain ? "rgba(180, 90, 20, 0.9)" : "rgba(0, 122, 255, 0.9)"}
+                  strokeWidth="3"
+                  strokeDasharray={leg.uncertain ? "7 6" : undefined}
+                  strokeLinecap="round"
+                />
+              );
+            })}
+            {routePoints.map((point) => (
+              <g key={point.id}>
+                <circle cx={point.x} cy={point.y} r="6" fill="#fff" stroke="#007aff" strokeWidth="2" />
+              </g>
+            ))}
+          </svg>
+        )}
         <div className="map-tools">
           <button className="icon-btn" type="button" aria-label="Zoom in" onClick={() => applyView({ ...viewRef.current, zoom: clamp(viewRef.current.zoom + 1, MIN_ZOOM, MAX_ZOOM) })}>
             +
@@ -365,6 +432,31 @@ export function MapView({
         {tileErrors > 0 && tilesLoaded === 0 && (
           <p className="map-status">Map tiles could not load. Place pins are still shown.</p>
         )}
+      </div>
+
+      <div className="map-places journey-chips">
+        {journeys.map((item) => (
+          <button
+            key={item.id}
+            className={`chip ${journeyId === item.id ? "active" : ""}`}
+            type="button"
+            onClick={() => {
+              setJourneyId(item.id);
+              setActive(null);
+              const width = canvasRef.current?.clientWidth ?? size.width;
+              const height = canvasRef.current?.clientHeight ?? size.height;
+              applyView(
+                fitPlaces(
+                  item.stops.map((stop) => ({ id: stop.id, label: stop.label, region: "", lat: stop.lat, lng: stop.lng })),
+                  width,
+                  Math.max(180, height * 0.48),
+                ),
+              );
+            }}
+          >
+            {item.line}
+          </button>
+        ))}
       </div>
 
       <div className="map-places">
@@ -380,7 +472,38 @@ export function MapView({
         ))}
       </div>
 
-      {selected && (
+      {journey && (
+        <div className="map-card inset-group journey-card">
+          <h3>{journey.title}</h3>
+          <p className="hint inset-copy">{journey.years}</p>
+          <p className="story inset-copy">{journey.stops.map((stop) => stop.label).join(" → ")}</p>
+          <p className="hint inset-copy">Dashed legs are uncertain in the family records. No arrival port is drawn unless the data names one.</p>
+          {journey.peopleIds.map((id) => {
+            const person = peopleById.get(id);
+            if (!person) return null;
+            return (
+              <button key={id} className="inset-row" type="button" onClick={() => onOpen(person)}>
+                <span>{person.displayName}</span>
+                <small>{person.living ? "Living" : person.birthYear ?? ""}</small>
+              </button>
+            );
+          })}
+          <div className="journey-photos">
+            {photos.filter((photo) => photo.personIds.some((id) => journey.peopleIds.includes(id)) && /place|ship|ancestor|portrait/.test(photo.kind)).length === 0 ? (
+              <p className="hint inset-copy">Place, ship, and ancestor photos will appear here when they are added.</p>
+            ) : (
+              photos
+                .filter((photo) => photo.personIds.some((id) => journey.peopleIds.includes(id)))
+                .map((photo) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={photo.file} src={photoSrc(photo.file, photoBase)} alt={photo.caption} loading="lazy" decoding="async" />
+                ))
+            )}
+          </div>
+        </div>
+      )}
+
+      {selected && !journey && (
         <div className="map-card inset-group place-people">
           <h3>{selected.label}</h3>
           {people.length === 0 ? (

@@ -39,7 +39,17 @@ function haystack(person: Person) {
     .toLowerCase();
 }
 
-export function SearchView({ data, onOpen }: { data: FamilyData; onOpen: (person: Person) => void }) {
+export function SearchView({
+  data,
+  onOpen,
+  onRelated,
+  onScroll,
+}: {
+  data: FamilyData;
+  onOpen: (person: Person) => void;
+  onRelated?: () => void;
+  onScroll?: (top: number) => void;
+}) {
   const [query, setQuery] = useState("");
   const [recents, setRecents] = useState<string[]>([]);
   const deferred = useDeferredValue(query);
@@ -81,7 +91,12 @@ export function SearchView({ data, onOpen }: { data: FamilyData; onOpen: (person
   const list = searching ? results : recentPeople;
 
   return (
-    <div className="panel search-panel">
+    <div className="panel search-panel" onScroll={(event) => onScroll?.(event.currentTarget.scrollTop)}>
+      {onRelated && (
+        <button className="related-launch" type="button" onClick={onRelated}>
+          How are we related
+        </button>
+      )}
       <label className="search-field">
         <span className="sr-only">Search</span>
         <input
@@ -108,6 +123,7 @@ export function SearchView({ data, onOpen }: { data: FamilyData; onOpen: (person
             <p>{searching ? "Try a surname or a town." : "People you open from search will show up here."}</p>
           </div>
         }
+        onScroll={onScroll}
         render={(person) => (
           <button className="result" type="button" onClick={() => open(person)}>
             <strong className={person.nameUnknown ? "unknown" : undefined}>{person.displayName}</strong>

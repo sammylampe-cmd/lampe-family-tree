@@ -10,21 +10,33 @@ import { tapFeedback } from "@/lib/haptics";
 import { planReveal } from "@/lib/layout";
 import type { FamilyData, FilterId, Person } from "@/lib/types";
 
+const skeleton = (
+  <div className="panel skeleton-panel" aria-hidden="true">
+    <div className="skeleton" />
+    <div className="skeleton" />
+    <div className="skeleton" />
+  </div>
+);
 const MapView = dynamic(() => import("./MapView").then((mod) => mod.MapView), {
   ssr: false,
-  loading: () => <div className="panel"><p className="hint">Loading map…</p></div>,
+  loading: () => skeleton,
 });
 const TimelineView = dynamic(() => import("./TimelineView").then((mod) => mod.TimelineView), {
   ssr: false,
-  loading: () => <div className="panel"><p className="hint">Loading timeline…</p></div>,
+  loading: () => skeleton,
 });
 const SearchView = dynamic(() => import("./SearchView").then((mod) => mod.SearchView), {
   ssr: false,
-  loading: () => <div className="panel"><p className="hint">Loading search…</p></div>,
+  loading: () => <div className="panel skeleton-panel" aria-hidden="true"><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /></div>,
 });
+const RelatedView = dynamic(() => import("./RelatedView").then((mod) => mod.RelatedView), {
+  ssr: false,
+  loading: () => <div className="panel skeleton-panel" aria-hidden="true"><div className="skeleton" /><div className="skeleton" /></div>,
+});
+const PosterSheet = dynamic(() => import("./PosterSheet").then((mod) => mod.PosterSheet), { ssr: false });
 const StoriesView = dynamic(() => import("./StoriesView").then((mod) => mod.StoriesView), {
   ssr: false,
-  loading: () => <div className="panel"><p className="hint">Loading stories…</p></div>,
+  loading: () => skeleton,
 });
 
 type Tab = "tree" | "search" | "stories" | "map";
@@ -55,11 +67,17 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   const [origin, setOrigin] = useState<DOMRect | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
   const [calloutOpen, setCalloutOpen] = useState(false);
+  const [relatedOpen, setRelatedOpen] = useState(false);
+  const [relatedPerson, setRelatedPerson] = useState<Person | null>(null);
+  const [posterOpen, setPosterOpen] = useState(false);
   const [dark, setDark] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
   const pullStart = useRef<number | null>(null);
+  const viewKey = relatedOpen ? "related" : timelineOpen ? "timeline" : tab;
+  const [shownKey, setShownKey] = useState(viewKey);
+  const [leavingKey, setLeavingKey] = useState<string | null>(null);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -112,6 +130,15 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   }, []);
 
   const people = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
+
+  useEffect(() => {
+    if (viewKey === shownKey) return;
+    setLeavingKey(shownKey);
+    setShownKey(viewKey);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const id = window.setTimeout(() => setLeavingKey(null), reduced ? 0 : 200);
+    return () => window.clearTimeout(id);
+  }, [viewKey, shownKey]);
 
   async function loadFamily() {
     const response = await fetch(withBase("/family.json"));
@@ -180,6 +207,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     if (!sammy) return;
     setTab("tree");
     setTimelineOpen(false);
+    setRelatedOpen(false);
     setFilter("direct");
     openPerson(sammy);
   }
@@ -187,11 +215,14 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   function selectTab(next: Tab) {
     setTab(next);
     setTimelineOpen(false);
+    setRelatedOpen(false);
     setCollapsed(false);
     tapFeedback();
   }
 
-  const title = timelineOpen
+  const title = relatedOpen
+    ? "Related"
+    : timelineOpen
     ? "Timeline"
     : tab === "tree"
       ? "Family Tree"
@@ -228,7 +259,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
           </div>
         </div>
         <h1 className="large-title">{title}</h1>
-        {tab === "tree" && !timelineOpen && (
+        {tab === "tree" && !timelineOpen && !relatedOpen && (
           <>
             <div className="segmented filters" role="tablist" aria-label="Tree filters">
               {FILTERS.map((item) => (
@@ -242,29 +273,43 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
                 </button>
               ))}
             </div>
-            <button
-              className="text-btn timeline-link"
-              type="button"
-              onClick={() => {
-                setTimelineOpen(true);
-                setCollapsed(false);
-                tapFeedback();
-              }}
-            >
-              Timeline
-            </button>
+            <div className="tree-links">
+              <button
+                className="text-btn timeline-link"
+                type="button"
+                onClick={() => {
+                  setTimelineOpen(true);
+                  setRelatedOpen(false);
+                  setCollapsed(false);
+                  tapFeedback();
+                }}
+              >
+                Timeline
+              </button>
+              <button
+                className="text-btn timeline-link"
+                type="button"
+                onClick={() => {
+                  setPosterOpen(true);
+                  tapFeedback();
+                }}
+              >
+                Export poster
+              </button>
+            </div>
           </>
         )}
-        {timelineOpen && (
+        {(timelineOpen || relatedOpen) && (
           <button
             className="text-btn timeline-link"
             type="button"
             onClick={() => {
               setTimelineOpen(false);
+              setRelatedOpen(false);
               tapFeedback();
             }}
           >
-            Back to tree
+            Back
           </button>
         )}
         {refreshing && <p className="hint refresh-hint">Updating…</p>}
@@ -279,8 +324,11 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
         </div>
       )}
 
-      <main className="stage">
-        <div className={`tree-pane ${tab === "tree" && !timelineOpen ? "" : "away"}`} aria-hidden={tab !== "tree" || timelineOpen}>
+      <main className="stage stage-fade">
+        <div
+          className={`tree-pane ${viewKey === "tree" || leavingKey === "tree" ? "" : "away"} ${leavingKey === "tree" && viewKey !== "tree" ? "leaving" : ""}`}
+          aria-hidden={viewKey !== "tree"}
+        >
           <TreeCanvas
             data={data}
             filter={filter}
@@ -293,17 +341,50 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             focusId={focusId}
           />
         </div>
-        {timelineOpen && <TimelineView data={data} onOpen={openPerson} onScroll={(top) => setCollapsed(top > 12)} />}
-        {tab === "map" && !timelineOpen && <MapView data={data} onOpen={openPerson} />}
-        {tab === "stories" && !timelineOpen && (
-          <StoriesView
-            data={data}
-            onOpen={openPerson}
-            onOpenMarriages={() => setCalloutOpen(true)}
-            onScroll={(top) => setCollapsed(top > 12)}
-          />
+        {(viewKey === "related" || leavingKey === "related") && (
+          <div className={`view-layer ${leavingKey === "related" && viewKey !== "related" ? "leaving" : ""}`}>
+            <RelatedView
+              data={data}
+              initialB={relatedPerson}
+              onOpen={openPerson}
+              onScroll={(top) => setCollapsed(top > 12)}
+            />
+          </div>
         )}
-        {tab === "search" && !timelineOpen && <SearchView data={data} onOpen={openPerson} />}
+        {(viewKey === "timeline" || leavingKey === "timeline") && (
+          <div className={`view-layer ${leavingKey === "timeline" && viewKey !== "timeline" ? "leaving" : ""}`}>
+            <TimelineView data={data} onOpen={openPerson} onScroll={(top) => setCollapsed(top > 12)} />
+          </div>
+        )}
+        {(viewKey === "map" || leavingKey === "map") && (
+          <div className={`view-layer ${leavingKey === "map" && viewKey !== "map" ? "leaving" : ""}`}>
+            <MapView data={data} onOpen={openPerson} photoBase="/lampe-family-tree" />
+          </div>
+        )}
+        {(viewKey === "stories" || leavingKey === "stories") && (
+          <div className={`view-layer ${leavingKey === "stories" && viewKey !== "stories" ? "leaving" : ""}`}>
+            <StoriesView
+              data={data}
+              onOpen={openPerson}
+              onOpenMarriages={() => setCalloutOpen(true)}
+              onScroll={(top) => setCollapsed(top > 12)}
+            />
+          </div>
+        )}
+        {(viewKey === "search" || leavingKey === "search") && (
+          <div className={`view-layer ${leavingKey === "search" && viewKey !== "search" ? "leaving" : ""}`}>
+            <SearchView
+              data={data}
+              onOpen={openPerson}
+              onRelated={() => {
+                setRelatedPerson(null);
+                setRelatedOpen(true);
+                setCollapsed(false);
+              }}
+              onScroll={(top) => setCollapsed(top > 12)}
+            />
+          </div>
+        )}
       </main>
 
       <nav className="tabbar" aria-label="Views">
@@ -313,7 +394,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             <button
               key={item.id}
               type="button"
-              className={`tab ${tab === item.id && !timelineOpen ? "active" : ""}`}
+              className={`tab ${tab === item.id && !timelineOpen && !relatedOpen ? "active" : ""}`}
               onClick={() => selectTab(item.id)}
             >
               <Icon />
@@ -330,8 +411,16 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
           origin={origin}
           onClose={() => setSelected(null)}
           onJump={(person) => openPerson(person)}
+          onRelated={(person) => {
+            setSelected(null);
+            setRelatedPerson(person);
+            setRelatedOpen(true);
+            setTimelineOpen(false);
+          }}
         />
       )}
+
+      {posterOpen && <PosterSheet data={data} onClose={() => setPosterOpen(false)} />}
 
       {calloutOpen && (
         <>

@@ -8,9 +8,10 @@ type Props<T> = {
   height: number;
   render: (item: T, index: number) => React.ReactNode;
   empty?: React.ReactNode;
+  onScroll?: (top: number) => void;
 };
 
-export function VirtualList<T>({ items, rowHeight, height, render, empty }: Props<T>) {
+export function VirtualList<T>({ items, rowHeight, height, render, empty, onScroll }: Props<T>) {
   const ref = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const overscan = 6;
@@ -26,7 +27,11 @@ export function VirtualList<T>({ items, rowHeight, height, render, empty }: Prop
       ref={ref}
       className="virtual-list"
       style={{ height }}
-      onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
+      onScroll={(event) => {
+        const top = event.currentTarget.scrollTop;
+        setScrollTop(top);
+        onScroll?.(top);
+      }}
     >
       <div style={{ height: items.length * rowHeight, position: "relative" }}>
         {slice.map((item, offset) => {

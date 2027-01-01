@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { withBase } from "@/lib/base-path";
+import { BASE_PATH } from "@/lib/base-path";
+import { usePhotoManifest } from "@/lib/photo-store";
+import { photoSrc, primaryPortrait } from "@/lib/photos";
 import type { Person } from "@/lib/types";
 
 export function initials(person: Person) {
@@ -12,15 +14,23 @@ export function initials(person: Person) {
   return `${parts[0][0] ?? ""}${parts[parts.length - 1][0] ?? ""}`.toUpperCase();
 }
 
+export function canShowPhotos(person: Person) {
+  return !person.living || Boolean(person.bio);
+}
+
 export function Avatar({ person, large = false }: { person: Person; large?: boolean }) {
   const [loaded, setLoaded] = useState(false);
+  const base = BASE_PATH;
+  const records = usePhotoManifest(`${BASE_PATH}/photos/manifest.json`);
+  const portrait = canShowPhotos(person) ? primaryPortrait(records, person.id) : null;
+  const src = portrait ? photoSrc(portrait.file, base) : null;
   return (
-    <div className={`avatar ${person.side} ${person.hasPhoto ? "has-photo" : ""} ${person.nameUnknown ? "unknown" : ""}`} style={large ? { width: 76, height: 76, fontSize: 24 } : undefined}>
+    <div className={`avatar ${person.side} ${src ? "has-photo" : ""} ${person.nameUnknown ? "unknown" : ""}`} style={large ? { width: 76, height: 76, fontSize: 24 } : undefined}>
       <span className="avatar-fallback">{initials(person)}</span>
-      {person.hasPhoto ? (
+      {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={withBase(`/photos/${person.id}`)}
+          src={src}
           alt=""
           loading="lazy"
           decoding="async"

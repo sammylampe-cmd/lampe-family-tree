@@ -45,6 +45,7 @@ export function StoriesView({
             <p>Stories appear here for people who have one.</p>
           </div>
         }
+        onScroll={onScroll}
         render={(item) =>
           item.kind === "marriages" ? (
             <button

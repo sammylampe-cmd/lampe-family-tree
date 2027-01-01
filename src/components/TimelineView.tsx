@@ -2,19 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { VirtualList } from "./VirtualList";
-import type { FamilyData, Person } from "@/lib/types";
+import { buildTimeline } from "@/lib/timeline-events";
+import type { FamilyData, FilterId, Person } from "@/lib/types";
 
-const GENERATIONS = [7, 6, 5, 4, 3, 2, 1];
-
-const LABELS: Record<number, string> = {
-  1: "Brooks and Lottie",
-  2: "Parents’ generation",
-  3: "Grandparents’ generation",
-  4: "Great-grandparents’ generation",
-  5: "2× great-grandparents’ generation",
-  6: "3× great-grandparents’ generation",
-  7: "4× great-grandparents’ generation",
-};
+const FILTERS: { id: FilterId; label: string }[] = [
+  { id: "all", label: "Everyone" },
+  { id: "sammy", label: "Sammy's side" },
+  { id: "frasier", label: "Frasier's side" },
+  { id: "direct", label: "Direct line" },
+  { id: "laviage", label: "Laviage & Nathan" },
+];
 
 export function TimelineView({
   data,
@@ -25,65 +22,52 @@ export function TimelineView({
   onOpen: (person: Person) => void;
   onScroll?: (top: number) => void;
 }) {
-  const [open, setOpen] = useState<number | null>(1);
-  const grouped = useMemo(() => {
-    const map = new Map<number, Person[]>();
-    for (const generation of GENERATIONS) {
-      map.set(
-        generation,
-        data.people
-          .filter((person) => person.generation === generation)
-          .sort((a, b) => (a.birthYear ?? 9999) - (b.birthYear ?? 9999) || a.displayName.localeCompare(b.displayName)),
-      );
-    }
-    return map;
-  }, [data]);
+  const [filter, setFilter] = useState<FilterId>("all");
+  const [world, setWorld] = useState(true);
+  const people = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
+  const events = useMemo(() => buildTimeline(data, filter, world), [data, filter, world]);
 
   return (
     <div className="panel" onScroll={(event) => onScroll?.(event.currentTarget.scrollTop)}>
-      <p className="hint">Living people appear without dates. Open one generation at a time.</p>
-      {GENERATIONS.map((generation) => {
-        const people = grouped.get(generation) ?? [];
-        const expanded = open === generation;
-        return (
-          <section key={generation} className="timeline-gen">
-            <button className="gen-toggle" type="button" onClick={() => setOpen(expanded ? null : generation)}>
-              <h3>{LABELS[generation]}</h3>
-              <span>{people.length}</span>
-            </button>
-            {expanded &&
-              (people.length === 0 ? (
-                <div className="empty-state">
-                  <strong>No one in this generation</strong>
-                  <p>People appear here when their generation is recorded.</p>
-                </div>
-              ) : (
-                <VirtualList
-                  items={people}
-                  rowHeight={96}
-                  height={Math.min(480, Math.max(96, people.length * 96))}
-                  render={(person) => (
-                    <button className="time-row" type="button" onClick={() => onOpen(person)}>
-                      <div className="time-year">
-                        {person.living ? "Living" : person.birthYear ?? person.deathYear ?? "—"}
-                      </div>
-                      <div>
-                        <strong className={person.nameUnknown ? "unknown" : undefined}>{person.displayName}</strong>
-                        <div className="hint">
-                          {person.living
-                            ? person.relationship
-                            : [person.birthYear && person.deathYear ? `${person.birthYear}–${person.deathYear}` : null, person.birth?.place ?? person.death?.place]
-                                .filter(Boolean)
-                                .join(" · ")}
-                        </div>
-                      </div>
-                    </button>
-                  )}
-                />
-              ))}
-          </section>
-        );
-      })}
+      <div className="segmented filters" role="tablist" aria-label="Timeline filters">
+        {FILTERS.map((item) => (
+          <button key={item.id} type="button" className={filter === item.id ? "active" : ""} onClick={() => setFilter(item.id)}>
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <button className={`chip ${world ? "active" : ""}`} type="button" onClick={() => setWorld((value) => !value)} style={{ margin: "10px 0" }}>
+        {world ? "World events on" : "World events off"}
+      </button>
+      <p className="hint">Living people are left off dated events. Only years recorded in the family data are shown.</p>
+      <VirtualList
+        items={events}
+        rowHeight={108}
+        height={Math.max(320, (typeof window === "undefined" ? 640 : window.innerHeight) - 280)}
+        empty={
+          <div className="empty-state">
+            <strong>No dated events</strong>
+            <p>Events appear here when a year is recorded.</p>
+          </div>
+        }
+        onScroll={onScroll}
+        render={(event) => (
+          <button
+            className={`time-row ${event.kind === "world" ? "world-row" : ""}`}
+            type="button"
+            onClick={() => {
+              const person = event.personIds.map((id) => people.get(id)).find(Boolean);
+              if (person) onOpen(person);
+            }}
+          >
+            <div className="time-year">{event.endYear ? `${event.year}–${event.endYear}` : event.year}</div>
+            <div>
+              <strong>{event.title}</strong>
+              <div className="hint">{event.kind === "world" ? event.detail : event.detail || "Family event"}</div>
+            </div>
+          </button>
+        )}
+      />
     </div>
   );
 }
