@@ -3764,6 +3764,19 @@
       "sourceUrl": "https://thebuzzmagazines.com/articles/2020/07/rumor-has-it-july-2020",
       "confidence": "confirmed",
       "primary": true
+    },
+    {
+      "personIds": [
+        "I7"
+      ],
+      "file": "gallery/I7-david-ira-lampe-portrait-family.webp",
+      "thumb": "avatar/I7-david-ira-lampe-portrait-family.webp",
+      "kind": "portrait",
+      "caption": "David Ira Lampe",
+      "year": null,
+      "sourceUrl": "family photo",
+      "confidence": "confirmed",
+      "primary": true
     }
   ]
 }

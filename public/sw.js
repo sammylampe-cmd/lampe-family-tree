@@ -1,4 +1,4 @@
-const VERSION = "lampe-family-tree-v10";
+const VERSION = "lampe-family-tree-v11";
 const BASE = "/lampe-family-tree";
 const SHELL = [
   `${BASE}/manifest.webmanifest`,
