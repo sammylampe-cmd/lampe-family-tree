@@ -302,6 +302,35 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 112px;
   transform: translate(-50%, -62px);
 }
+.person-slot.detail-dot,
+.person-slot.detail-initials {
+  width: 36px;
+  transform: translate(-50%, -18px);
+}
+.person-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+.detail-dot .person-mark {
+  background: var(--accent);
+  border-color: transparent;
+}
+.person-mark.direct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.detail-dot .person-mark.direct {
+  background: var(--accent);
+}
 .person-node {
   position: relative;
   width: 112px;

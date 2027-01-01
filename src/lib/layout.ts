@@ -30,6 +30,7 @@ export type LayoutOptions = {
   filter: FilterId;
   openBranches: ReadonlySet<string>;
   openFamilies: ReadonlySet<string>;
+  showEveryone?: boolean;
 };
 
 export type TreeLayout = {
@@ -107,6 +108,13 @@ export function visiblePeople(data: FamilyData, options: LayoutOptions) {
   const anchors = anchorIds(data);
   const hops = hopMap(data, anchors);
   const visible = new Set<string>();
+
+  if (options.showEveryone) {
+    for (const person of data.people) {
+      if (inScope(person, options.filter, byId)) visible.add(person.id);
+    }
+    return { visible, anchors, hops, byId };
+  }
 
   for (const person of data.people) {
     if (!anchors.has(person.id) || !inScope(person, options.filter, byId)) continue;

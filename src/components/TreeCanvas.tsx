@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "./Avatar";
 import { LocateIcon } from "./Icons";
 import { prefersReducedMotion } from "@/lib/haptics";
-import { focusPoint, layoutTree, NODE_H } from "@/lib/layout";
+import { focusPoint, layoutTree, NODE_H, NODE_W } from "@/lib/layout";
 import type { FamilyData, FilterId, Person } from "@/lib/types";
 
 type Props = {
@@ -12,12 +12,18 @@ type Props = {
   filter: FilterId;
   openBranches: ReadonlySet<string>;
   openFamilies: ReadonlySet<string>;
+  expandAll: boolean;
   onToggleBranch: (branch: string) => void;
   onToggleFamily: (personId: string) => void;
+  onExpandAll: () => void;
+  onCollapse: () => void;
   onOpen: (person: Person, rect?: DOMRect | null) => void;
   onPan?: () => void;
   focusId: string | null;
 };
+
+type View = { x: number; y: number; scale: number };
+type Detail = "dot" | "initials" | "card";
 
 function years(person: Person) {
   if (person.living) return "Living";
@@ -26,7 +32,19 @@ function years(person: Person) {
 }
 
 function clampScale(scale: number) {
-  return Math.min(1.8, Math.max(0.22, scale));
+  return Math.min(1.8, Math.max(0.03, scale));
+}
+
+function detailFor(scale: number): Detail {
+  if (scale < 0.22) return "dot";
+  if (scale < 0.46) return "initials";
+  return "card";
+}
+
+function initials(person: Person) {
+  const parts = person.shortName.split(/\s+/).filter(Boolean);
+  const letters = `${parts[0]?.[0] ?? ""}${parts.length > 1 ? parts[parts.length - 1][0] : ""}`;
+  return letters.toUpperCase() || "?";
 }
 
 export function TreeCanvas({
@@ -34,19 +52,23 @@ export function TreeCanvas({
   filter,
   openBranches,
   openFamilies,
+  expandAll,
   onToggleBranch,
   onToggleFamily,
+  onExpandAll,
+  onCollapse,
   onOpen,
   onPan,
   focusId,
 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
   const layout = useMemo(
-    () => layoutTree(data, { filter, openBranches, openFamilies }),
-    [data, filter, openBranches, openFamilies],
+    () => layoutTree(data, { filter, openBranches, openFamilies, showEveryone: expandAll }),
+    [data, filter, openBranches, openFamilies, expandAll],
   );
   const byId = useMemo(() => new Map(layout.nodes.map((node) => [node.id, node])), [layout.nodes]);
-  const [view, setView] = useState({ x: 0, y: 0, scale: 0.42 });
+  const [view, setView] = useState<View>({ x: 0, y: 0, scale: 0.42 });
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const lastPan = useRef<{ x: number; y: number; t: number } | null>(null);
   const velocity = useRef({ x: 0, y: 0 });
@@ -54,8 +76,36 @@ export function TreeCanvas({
   const moved = useRef(false);
   const inertia = useRef<number | null>(null);
   const zoomAnim = useRef<number | null>(null);
+  const frame = useRef<number | null>(null);
   const viewRef = useRef(view);
-  viewRef.current = view;
+  const committed = useRef(view);
+
+  const applyTransform = (next: View) => {
+    viewRef.current = next;
+    const canvas = canvasRef.current;
+    if (canvas) canvas.style.transform = `translate3d(${next.x}px, ${next.y}px, 0) scale(${next.scale})`;
+  };
+
+  const commitView = (next: View) => {
+    applyTransform(next);
+    committed.current = next;
+    setView(next);
+  };
+
+  const scheduleCommit = () => {
+    if (frame.current != null) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = null;
+      const next = viewRef.current;
+      const prev = committed.current;
+      const wrap = wrapRef.current;
+      const movedPx = Math.hypot(next.x - prev.x, next.y - prev.y);
+      const scaleChanged = Math.abs(next.scale - prev.scale) > 0.008;
+      const detailChanged = detailFor(next.scale) !== detailFor(prev.scale);
+      const threshold = wrap ? Math.max(72, wrap.clientWidth * 0.18) : 72;
+      if (movedPx > threshold || scaleChanged || detailChanged) commitView(next);
+    });
+  };
 
   const stopInertia = () => {
     if (inertia.current != null) {
@@ -68,10 +118,51 @@ export function TreeCanvas({
     }
   };
 
+  const animateTo = (next: View) => {
+    stopInertia();
+    if (prefersReducedMotion()) {
+      commitView(next);
+      return;
+    }
+    const start = viewRef.current;
+    const started = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / 420);
+      const eased = 1 - (1 - t) ** 3;
+      const current = {
+        scale: start.scale + (next.scale - start.scale) * eased,
+        x: start.x + (next.x - start.x) * eased,
+        y: start.y + (next.y - start.y) * eased,
+      };
+      applyTransform(current);
+      if (t < 1) {
+        scheduleCommit();
+        zoomAnim.current = requestAnimationFrame(tick);
+      } else {
+        zoomAnim.current = null;
+        commitView(next);
+      }
+    };
+    zoomAnim.current = requestAnimationFrame(tick);
+  };
+
+  const fitAll = () => {
+    const wrap = wrapRef.current;
+    if (!wrap || layout.nodes.length === 0) return;
+    const pad = 28;
+    const scale = clampScale(
+      Math.min((wrap.clientWidth - pad * 2) / layout.canvasW, (wrap.clientHeight - pad * 2) / layout.canvasH),
+    );
+    animateTo({
+      scale,
+      x: (wrap.clientWidth - layout.canvasW * scale) / 2,
+      y: (wrap.clientHeight - layout.canvasH * scale) / 2,
+    });
+  };
+
   const centerOn = (id?: string | null) => {
     const wrap = wrapRef.current;
     if (!wrap || layout.nodes.length === 0) return;
-    stopInertia();
     const target = id ? byId.get(id) : null;
     const fallback = focusPoint(layout.nodes, layout.canvasW, layout.canvasH);
     const point = target
@@ -87,47 +178,35 @@ export function TreeCanvas({
     const focusBottom = y + (point.y + NODE_H / 2 + 28) * scale;
     if (focusBottom > wrap.clientHeight - pad) y -= focusBottom - (wrap.clientHeight - pad);
     if (y + top * scale < pad) y = pad - top * scale;
-    const next = {
+    animateTo({
       scale,
       x: wrap.clientWidth / 2 - point.x * scale,
       y,
-    };
-    if (prefersReducedMotion()) {
-      setView(next);
-      return;
-    }
-    const start = viewRef.current;
-    const started = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - started) / 420);
-      const eased = 1 - (1 - t) ** 3;
-      setView({
-        scale: start.scale + (next.scale - start.scale) * eased,
-        x: start.x + (next.x - start.x) * eased,
-        y: start.y + (next.y - start.y) * eased,
-      });
-      if (t < 1) zoomAnim.current = requestAnimationFrame(tick);
-      else zoomAnim.current = null;
-    };
-    zoomAnim.current = requestAnimationFrame(tick);
+    });
   };
 
   const seenBranches = useRef(openBranches);
+  const seenExpand = useRef(expandAll);
 
   useEffect(() => {
-    centerOn(null);
-    // Recenter when the filter changes.
+    if (expandAll) fitAll();
+    else centerOn(null);
+    // Recenter when the filter or expanded layout changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter]);
+  }, [filter, expandAll, layout.canvasW]);
 
   useEffect(() => {
-    if (focusId) centerOn(focusId);
+    if (focusId && layout.visibleIds.has(focusId)) centerOn(focusId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusId, layout.visibleIds.has(focusId ?? "")]);
 
   useEffect(() => {
     const opened = [...openBranches].find((branch) => !seenBranches.current.has(branch));
     seenBranches.current = openBranches;
+    if (expandAll || seenExpand.current !== expandAll) {
+      seenExpand.current = expandAll;
+      return;
+    }
     if (!opened) return;
     const chip = document.querySelector<HTMLElement>(`.branch-strip [data-branch="${CSS.escape(opened)}"]`);
     chip?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
@@ -136,9 +215,16 @@ export function TreeCanvas({
       layout.nodes.find((item) => item.branch === opened);
     if (node) centerOn(node.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openBranches, layout.nodes]);
+  }, [openBranches, layout.nodes, expandAll]);
 
-  useEffect(() => () => stopInertia(), []);
+  useLayoutEffect(() => {
+    applyTransform(viewRef.current);
+  });
+
+  useEffect(() => () => {
+    stopInertia();
+    if (frame.current != null) cancelAnimationFrame(frame.current);
+  }, []);
 
   const zoomAt = (nextScale: number, clientX: number, clientY: number) => {
     const wrap = wrapRef.current;
@@ -146,31 +232,40 @@ export function TreeCanvas({
     const rect = wrap.getBoundingClientRect();
     const px = clientX - rect.left;
     const py = clientY - rect.top;
-    setView((current) => {
-      const scale = clampScale(nextScale);
-      const ratio = scale / current.scale;
-      return {
-        scale,
-        x: px - (px - current.x) * ratio,
-        y: py - (py - current.y) * ratio,
-      };
+    const current = viewRef.current;
+    const scale = clampScale(nextScale);
+    const ratio = scale / current.scale;
+    applyTransform({
+      scale,
+      x: px - (px - current.x) * ratio,
+      y: py - (py - current.y) * ratio,
     });
+    scheduleCommit();
   };
 
   const startInertia = () => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) {
+      commitView(viewRef.current);
+      return;
+    }
     stopInertia();
     let vx = velocity.current.x;
     let vy = velocity.current.y;
-    if (Math.hypot(vx, vy) < 0.08) return;
+    if (Math.hypot(vx, vy) < 0.08) {
+      commitView(viewRef.current);
+      return;
+    }
     const step = () => {
       vx *= 0.92;
       vy *= 0.92;
       if (Math.hypot(vx, vy) < 0.02) {
         inertia.current = null;
+        commitView(viewRef.current);
         return;
       }
-      setView((current) => ({ ...current, x: current.x + vx * 16, y: current.y + vy * 16 }));
+      const current = viewRef.current;
+      applyTransform({ ...current, x: current.x + vx * 16, y: current.y + vy * 16 });
+      scheduleCommit();
       inertia.current = requestAnimationFrame(step);
     };
     inertia.current = requestAnimationFrame(step);
@@ -209,13 +304,12 @@ export function TreeCanvas({
       const py = rect ? cy - rect.top : cy;
       const panX = cx - pinch.current.cx;
       const panY = cy - pinch.current.cy;
-      setView((current) => {
-        const ratio = nextScale / current.scale;
-        return {
-          scale: nextScale,
-          x: px - (px - current.x) * ratio + panX,
-          y: py - (py - current.y) * ratio + panY,
-        };
+      const current = viewRef.current;
+      const ratio = nextScale / current.scale;
+      applyTransform({
+        scale: nextScale,
+        x: px - (px - current.x) * ratio + panX,
+        y: py - (py - current.y) * ratio + panY,
       });
       pinch.current = { ...pinch.current, cx, cy };
       moved.current = true;
@@ -235,7 +329,8 @@ export function TreeCanvas({
       if (!moved.current) return;
       velocity.current = { x: dx / dt, y: dy / dt };
       lastPan.current = { x: event.clientX, y: event.clientY, t: now };
-      setView((current) => ({ ...current, x: current.x + dx, y: current.y + dy }));
+      const current = viewRef.current;
+      applyTransform({ ...current, x: current.x + dx, y: current.y + dy });
     }
   };
 
@@ -245,8 +340,31 @@ export function TreeCanvas({
     if (pointers.current.size === 0) {
       lastPan.current = null;
       if (moved.current) startInertia();
+      else commitView(viewRef.current);
     }
   };
+
+  const detail = detailFor(view.scale);
+  const windowBox = useMemo(() => {
+    const wrap = wrapRef.current;
+    const width = wrap?.clientWidth ?? 412;
+    const height = wrap?.clientHeight ?? 700;
+    const pad = 220 / view.scale;
+    return {
+      left: -view.x / view.scale - pad,
+      top: -view.y / view.scale - pad,
+      right: (width - view.x) / view.scale + pad,
+      bottom: (height - view.y) / view.scale + pad,
+    };
+  }, [view]);
+
+  const visibleNodes = useMemo(
+    () =>
+      layout.nodes.filter(
+        (node) => node.x >= windowBox.left && node.x <= windowBox.right && node.y >= windowBox.top && node.y <= windowBox.bottom,
+      ),
+    [layout.nodes, windowBox],
+  );
 
   const lines = useMemo(() => {
     return data.families.flatMap((family) => {
@@ -257,21 +375,37 @@ export function TreeCanvas({
       return family.children.flatMap((childId) => {
         const child = byId.get(childId);
         if (!child) return [];
-        return parents.map((parent) => ({
-          key: `${family.id}-${parent.id}-${child.id}`,
-          x1: parent.x,
-          y1: parent.y + NODE_H / 2 - 8,
-          x2: child.x,
-          y2: child.y - NODE_H / 2 + 8,
-          probable: family.confidence === "Probable",
-        }));
+        return parents.flatMap((parent) => {
+          const left = Math.min(parent.x, child.x);
+          const right = Math.max(parent.x, child.x);
+          const top = Math.min(parent.y, child.y);
+          const bottom = Math.max(parent.y, child.y);
+          if (right < windowBox.left || left > windowBox.right || bottom < windowBox.top || top > windowBox.bottom) return [];
+          return [{
+            key: `${family.id}-${parent.id}-${child.id}`,
+            x1: parent.x,
+            y1: parent.y + NODE_H / 2 - 8,
+            x2: child.x,
+            y2: child.y - NODE_H / 2 + 8,
+            probable: family.confidence === "Probable",
+          }];
+        });
       });
     });
-  }, [data.families, byId]);
+  }, [data.families, byId, windowBox]);
 
   return (
     <div className="tree-stage">
       <div className="branch-strip" aria-label="Family branches">
+        {expandAll ? (
+          <button type="button" className="chip active" onClick={onCollapse}>
+            Collapse
+          </button>
+        ) : (
+          <button type="button" className="chip" onClick={onExpandAll}>
+            Expand all
+          </button>
+        )}
         {layout.clusters.map((cluster) => (
           <button
             key={cluster.id}
@@ -297,6 +431,7 @@ export function TreeCanvas({
         }}
       >
         <div
+          ref={canvasRef}
           className="tree-canvas"
           style={{
             width: layout.canvasW,
@@ -304,8 +439,8 @@ export function TreeCanvas({
             transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
           }}
         >
-          <div className="side-label" style={{ left: 24, top: 24 }}>Sammy’s side</div>
-          <div className="side-label" style={{ right: 24, top: 24 }}>Frasier’s side</div>
+          {detail === "card" && <div className="side-label" style={{ left: 24, top: 24 }}>Sammy’s side</div>}
+          {detail === "card" && <div className="side-label" style={{ right: 24, top: 24 }}>Frasier’s side</div>}
           <svg width={layout.canvasW} height={layout.canvasH} style={{ position: "absolute", inset: 0 }}>
             {lines.map((line) => (
               <path
@@ -313,32 +448,51 @@ export function TreeCanvas({
                 d={`M ${line.x1} ${line.y1} C ${line.x1} ${(line.y1 + line.y2) / 2}, ${line.x2} ${(line.y1 + line.y2) / 2}, ${line.x2} ${line.y2}`}
                 fill="none"
                 stroke={line.probable ? "rgba(154,107,18,0.55)" : "rgba(90,80,68,0.35)"}
-                strokeWidth={line.probable ? 2 : 1.6}
+                strokeWidth={(detail === "card" ? (line.probable ? 2 : 1.6) : 1.35) / Math.min(view.scale, 1)}
                 strokeDasharray={line.probable ? "6 5" : undefined}
               />
             ))}
           </svg>
-          {layout.nodes.map((node) => (
-            <div key={node.id} className="person-slot" style={{ left: node.x, top: node.y }}>
+          {visibleNodes.map((node) => (
+            <div key={node.id} className={`person-slot detail-${detail}`} style={{ left: node.x, top: node.y }}>
               <button
                 type="button"
                 className={`person-node ${node.directLine ? "direct" : ""} ${node.nameUnknown ? "unknown" : ""} ${node.bio ? "has-story" : ""}`}
                 aria-label={node.bio ? `${node.shortName}, has a story` : node.shortName}
                 onClick={(event) => {
                   event.stopPropagation();
-                  if (!moved.current) onOpen(node, event.currentTarget.getBoundingClientRect());
+                  if (moved.current) return;
+                  if (detail !== "card") {
+                    centerOn(node.id);
+                    return;
+                  }
+                  onOpen(node, event.currentTarget.getBoundingClientRect());
                 }}
               >
-                <div className="person-card">
-                  <Avatar person={node} />
-                  <div className={`node-name ${node.nameUnknown ? "unknown" : ""}`}>{node.shortName}</div>
-                  <div className="node-meta">
-                    {years(node)}
-                    {node.bio ? <span className="story-dot" aria-hidden="true" /> : null}
+                {detail === "card" ? (
+                  <div className="person-card">
+                    <Avatar person={node} />
+                    <div className={`node-name ${node.nameUnknown ? "unknown" : ""}`}>{node.shortName}</div>
+                    <div className="node-meta">
+                      {years(node)}
+                      {node.bio ? <span className="story-dot" aria-hidden="true" /> : null}
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <span
+                    className={`person-mark ${node.directLine ? "direct" : ""}`}
+                    aria-hidden="true"
+                    style={{
+                      width: (detail === "dot" ? Math.min(8, Math.max(3, 134 * view.scale * 0.45)) : 22) / view.scale,
+                      height: (detail === "dot" ? Math.min(8, Math.max(3, 134 * view.scale * 0.45)) : 22) / view.scale,
+                      fontSize: 11 / view.scale,
+                    }}
+                  >
+                    {detail === "initials" ? initials(node) : ""}
+                  </span>
+                )}
               </button>
-              {node.hiddenFamily > 0 && (
+              {detail === "card" && node.hiddenFamily > 0 && (
                 <button
                   type="button"
                   className="family-toggle"
@@ -355,7 +509,12 @@ export function TreeCanvas({
           ))}
         </div>
         <div className="float-tools">
-          <button className="icon-btn" type="button" onClick={() => centerOn(null)} aria-label="Center on Brooks and Lottie">
+          <button
+            className="icon-btn"
+            type="button"
+            onClick={() => (expandAll ? fitAll() : centerOn(null))}
+            aria-label={expandAll ? "Fit the whole tree" : "Center on Brooks and Lottie"}
+          >
             <LocateIcon />
           </button>
         </div>

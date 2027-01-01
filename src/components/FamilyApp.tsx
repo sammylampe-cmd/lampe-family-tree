@@ -63,6 +63,8 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   const [filter, setFilter] = useState<FilterId>("direct");
   const [openBranches, setOpenBranches] = useState<Set<string>>(new Set());
   const [openFamilies, setOpenFamilies] = useState<Set<string>>(new Set());
+  const [expandAll, setExpandAll] = useState(false);
+  const compactView = useRef<{ branches: Set<string>; families: Set<string> } | null>(null);
   const [selected, setSelected] = useState<Person | null>(null);
   const [origin, setOrigin] = useState<DOMRect | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -153,11 +155,35 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     setRefreshing(false);
   }
 
+  function showEveryone() {
+    if (!expandAll) {
+      compactView.current = { branches: new Set(openBranches), families: new Set(openFamilies) };
+    }
+    setExpandAll(true);
+  }
+
+  function collapseTree() {
+    const saved = compactView.current;
+    setExpandAll(false);
+    setOpenBranches(saved ? new Set(saved.branches) : new Set());
+    setOpenFamilies(saved ? new Set(saved.families) : new Set());
+    setFocusId(null);
+    compactView.current = null;
+    tapFeedback();
+  }
+
   function openPerson(person: Person, rect?: DOMRect | null) {
-    const plan = planReveal(data, person.id, filter);
-    if (plan.branches.size || plan.families.size) {
-      setOpenBranches((current) => new Set([...current, ...plan.branches]));
-      setOpenFamilies((current) => new Set([...current, ...plan.families]));
+    if (!rect) {
+      setTab("tree");
+      setTimelineOpen(false);
+      setRelatedOpen(false);
+      showEveryone();
+    } else if (!expandAll) {
+      const plan = planReveal(data, person.id, filter);
+      if (plan.branches.size || plan.families.size) {
+        setOpenBranches((current) => new Set([...current, ...plan.branches]));
+        setOpenFamilies((current) => new Set([...current, ...plan.families]));
+      }
     }
     setOrigin(rect ?? null);
     setSelected(person);
@@ -168,8 +194,10 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
 
   function changeFilter(next: FilterId) {
     setFilter(next);
+    setExpandAll(false);
     setOpenBranches(new Set());
     setOpenFamilies(new Set());
+    compactView.current = null;
     tapFeedback();
   }
 
@@ -334,8 +362,14 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             filter={filter}
             openBranches={openBranches}
             openFamilies={openFamilies}
+            expandAll={expandAll}
             onToggleBranch={toggleBranch}
             onToggleFamily={toggleFamily}
+            onExpandAll={() => {
+              showEveryone();
+              tapFeedback();
+            }}
+            onCollapse={collapseTree}
             onOpen={openPerson}
             onPan={() => setCollapsed(true)}
             focusId={focusId}
