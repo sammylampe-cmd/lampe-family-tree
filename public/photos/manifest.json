@@ -5,13 +5,13 @@
         "I17"
       ],
       "file": "gallery/I17-kolman-m-punkie-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Kolman M. \"Punkie\" Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190133",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -20,429 +20,429 @@
         "I45"
       ],
       "file": "gallery/I17-kolman-m-punkie-lampe-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Back of the Lampe family headstone",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190133",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I17"
       ],
       "file": "gallery/I17-kolman-m-punkie-lampe-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Kolman M. Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190133",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I18"
       ],
       "file": "gallery/I18-irving-r-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Irving R. Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/255598336",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I18"
       ],
       "file": "gallery/I18-irving-r-lampe-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Irving R. Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/255598336",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I18"
       ],
       "file": "gallery/I18-irving-r-lampe-headstone-3.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Irving R. Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/255598336",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I28"
       ],
       "file": "gallery/I28-alan-harry-berg-portrait-1.webp",
+      "thumb": "avatar/I28-alan-harry-berg-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Alan Harry Berg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/118083132",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I28-alan-harry-berg-portrait-1.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I28"
       ],
       "file": "gallery/I28-alan-harry-berg-portrait-2.webp",
+      "thumb": "avatar/I28-alan-harry-berg-portrait-2.webp",
       "kind": "portrait",
       "caption": "Portrait of Alan Harry Berg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/118083132",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I28-alan-harry-berg-portrait-2.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I28"
       ],
       "file": "gallery/I28-alan-harry-berg-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Alan Harry Berg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/118083132",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I30"
       ],
       "file": "gallery/I30-patricia-helene-nathan-portrait-1.webp",
+      "thumb": "avatar/I30-patricia-helene-nathan-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Patricia Helene Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/269168018",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I30-patricia-helene-nathan-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I30"
       ],
       "file": "gallery/I30-patricia-helene-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Patricia Helene Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/269168018",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I30"
       ],
       "file": "gallery/I30-patricia-helene-nathan-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker with photo of Patricia Helene Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/269168018",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I32"
       ],
       "file": "gallery/I32-mendel-laviage-portrait-1.webp",
+      "thumb": "avatar/I32-mendel-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Mendel Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/183260549",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I32-mendel-laviage-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I32"
       ],
       "file": "gallery/I32-mendel-laviage-portrait-2.webp",
+      "thumb": "avatar/I32-mendel-laviage-portrait-2.webp",
       "kind": "portrait",
       "caption": "Portrait of Mendel Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/183260549",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I32-mendel-laviage-portrait-2.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I32"
       ],
       "file": "gallery/I32-mendel-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Mendel Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/183260549",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I38"
       ],
       "file": "gallery/I38-michael-lynn-laviage-portrait-1.webp",
+      "thumb": "avatar/I38-michael-lynn-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Michael Lynn Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/232653855",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I38-michael-lynn-laviage-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I38"
       ],
       "file": "gallery/I38-michael-lynn-laviage-portrait-2.webp",
+      "thumb": "avatar/I38-michael-lynn-laviage-portrait-2.webp",
       "kind": "portrait",
       "caption": "Portrait of Michael Lynn Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/232653855",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I38-michael-lynn-laviage-portrait-2.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I38"
       ],
       "file": "gallery/I38-michael-lynn-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Michael Lynn Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/232653855",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I38"
       ],
       "file": "gallery/I38-michael-lynn-laviage-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Michael Lynn Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/232653855",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I44"
       ],
       "file": "gallery/I44-samuel-h-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Samuel H. Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190136",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I44"
       ],
       "file": "gallery/I44-samuel-h-lampe-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Samuel H. Lampe",
       "year": 1970,
       "sourceUrl": "https://www.findagrave.com/memorial/139190136",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I45"
       ],
       "file": "gallery/I45-ethel-mopsikov-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Ethel (Mopsikov) Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190130",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I45"
       ],
       "file": "gallery/I45-ethel-mopsikov-lampe-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper notice of Ethel M. Lampe funeral",
       "year": 1934,
       "sourceUrl": "https://www.findagrave.com/memorial/139190130",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I45"
       ],
       "file": "gallery/I45-ethel-mopsikov-lampe-document-2.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Continuation of Ethel M. Lampe funeral article",
       "year": 1934,
       "sourceUrl": "https://www.findagrave.com/memorial/139190130",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I53"
       ],
       "file": "gallery/I53-jacob-israel-mopsikov-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Jacob Israel Mopsikov",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127252164",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I54"
       ],
       "file": "gallery/I54-lottie-lampe-neuburger-portrait-1.webp",
+      "thumb": "avatar/I54-lottie-lampe-neuburger-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Lottie (Lampe) Neuburger",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139370362",
       "confidence": "probable",
-      "primary": true,
-      "thumb": "avatar/I54-lottie-lampe-neuburger-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I54"
       ],
       "file": "gallery/I54-lottie-lampe-neuburger-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Lottie (Lampe) Neuburger",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139370362",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I54"
       ],
       "file": "gallery/I54-lottie-lampe-neuburger-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Lottie (Lampe) Neuburger",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139370362",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I54"
       ],
       "file": "gallery/I54-lottie-lampe-neuburger-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper obituary of Lottie Lampe Neuburger",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139370362",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I55"
       ],
       "file": "gallery/I55-eli-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Eli Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163261840",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I55"
       ],
       "file": "gallery/I55-eli-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "World War II draft registration card of Eli Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163261840",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I56"
       ],
       "file": "gallery/I56-libby-nathan-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Libby (Nathan) Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163261837",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I57"
       ],
       "file": "gallery/I57-sam-william-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Sam William Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163291861",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I58"
       ],
       "file": "gallery/I58-lottie-nathan-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Lottie (Nathan) Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163291865",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -450,156 +450,156 @@
         "I57"
       ],
       "file": "gallery/I58-lottie-nathan-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Marriage record of Sam William Laviage and Lottie Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163291865",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I59"
       ],
       "file": "gallery/I59-florence-fanny-laviage-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Florence \"Fanny\" (Laviage) Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/15034104",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I60"
       ],
       "file": "gallery/I60-alexander-trader-horn-zepenuk-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Alexander \"Trader Horn\" Zepenuk Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163273927",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I60"
       ],
       "file": "gallery/I60-alexander-trader-horn-zepenuk-nathan-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstones of Alexander Nathan and a neighboring grave",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163273927",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I60"
       ],
       "file": "gallery/I60-alexander-trader-horn-zepenuk-nathan-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Marriage record of Alexander Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163273927",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I61"
       ],
       "file": "gallery/I61-jack-jake-laviage-portrait-1.webp",
+      "thumb": "avatar/I61-jack-jake-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Jack \"Jake\" Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/87388745",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I61-jack-jake-laviage-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I61"
       ],
       "file": "gallery/I61-jack-jake-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Jack \"Jake\" Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/87388745",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I61"
       ],
       "file": "gallery/I61-jack-jake-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Family account of Jack Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/87388745",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I62"
       ],
       "file": "gallery/I62-louis-laviage-portrait-1.webp",
+      "thumb": "avatar/I62-louis-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Louis Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/175725860",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I62-louis-laviage-portrait-1.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I62"
       ],
       "file": "gallery/I62-louis-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Louis Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/175725860",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I62"
       ],
       "file": "gallery/I62-louis-laviage-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Louis Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/175725860",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I63"
       ],
       "file": "gallery/I63-maurice-morris-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Maurice \"Morris\" Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236468",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -609,247 +609,247 @@
         "I96"
       ],
       "file": "gallery/I63-maurice-morris-laviage-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Back of the Laviage family monument",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236468",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I63"
       ],
       "file": "gallery/I63-maurice-morris-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper funeral notice for Maurice Laviage",
       "year": 1930,
       "sourceUrl": "https://www.findagrave.com/memorial/58236468",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I63"
       ],
       "file": "gallery/I63-maurice-morris-laviage-document-2.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Maurice Laviage",
       "year": 1930,
       "sourceUrl": "https://www.findagrave.com/memorial/58236468",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I64"
       ],
       "file": "gallery/I64-charlie-laviage-portrait-1.webp",
+      "thumb": "avatar/I64-charlie-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Charlie Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/204194950",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I64-charlie-laviage-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I64"
       ],
       "file": "gallery/I64-charlie-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Charlie Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/204194950",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I64"
       ],
       "file": "gallery/I64-charlie-laviage-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Charlie Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/204194950",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I65"
       ],
       "file": "gallery/I65-michael-michel-zipeniuk-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Michael \"Michel\" Zipeniuk Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/158735025",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I65"
       ],
       "file": "gallery/I65-michael-michel-zipeniuk-nathan-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Naturalization record of Michael Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/158735025",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I65"
       ],
       "file": "gallery/I65-michael-michel-zipeniuk-nathan-document-2.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Michael Nathan",
       "year": 1973,
       "sourceUrl": "https://www.findagrave.com/memorial/158735025",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I65"
       ],
       "file": "gallery/I65-michael-michel-zipeniuk-nathan-other-1.webp",
+      "thumb": null,
       "kind": "other",
       "caption": "Historical map showing the area associated with Michael Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/158735025",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I66"
       ],
       "file": "gallery/I66-louis-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Louis Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163069422",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I66"
       ],
       "file": "gallery/I66-louis-nathan-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Louis Nathan",
       "year": 1977,
       "sourceUrl": "https://www.findagrave.com/memorial/163069422",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I67"
       ],
       "file": "gallery/I67-michael-abraham-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Michael Abraham Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190135",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I67"
       ],
       "file": "gallery/I67-michael-abraham-lampe-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Michael Abraham Lampe",
       "year": 1920,
       "sourceUrl": "https://www.findagrave.com/memorial/139190135",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I68"
       ],
       "file": "gallery/I68-ethel-etta-seigel-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Ethel Etta (Seigel) Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190129",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I68"
       ],
       "file": "gallery/I68-ethel-etta-seigel-lampe-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Ethel Etta Lampe",
       "year": 1936,
       "sourceUrl": "https://www.findagrave.com/memorial/139190129",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I69"
       ],
       "file": "gallery/I69-kalmen-kalman-mopsikov-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Kalmen (Kalman) Mopsikov",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/195409581",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I69"
       ],
       "file": "gallery/I69-kalmen-kalman-mopsikov-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Kalmen (Kalman) Mopsikov",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/195409581",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I69"
       ],
       "file": "gallery/I69-kalmen-kalman-mopsikov-headstone-3.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Kalmen (Kalman) Mopsikov",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/195409581",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
@@ -857,52 +857,52 @@
         "I76"
       ],
       "file": "gallery/I75-harry-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Laviage family plot",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236406",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I75"
       ],
       "file": "gallery/I75-harry-laviage-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Harry Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236406",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I75"
       ],
       "file": "gallery/I75-harry-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Harry Laviage",
       "year": 1939,
       "sourceUrl": "https://www.findagrave.com/memorial/58236406",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I76"
       ],
       "file": "gallery/I76-mary-harr-haar-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Mary (Harr / Haar) Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236438",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -910,130 +910,130 @@
         "I75"
       ],
       "file": "gallery/I76-mary-harr-haar-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Marriage application record of Harry Laviage and Mary Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236438",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I76"
       ],
       "file": "gallery/I76-mary-harr-haar-laviage-document-2.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Mary Laviage",
       "year": 1963,
       "sourceUrl": "https://www.findagrave.com/memorial/58236438",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I77"
       ],
       "file": "gallery/I77-leon-haar-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Leon Haar",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/59244712",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I77"
       ],
       "file": "gallery/I77-leon-haar-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Leon Haar",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/59244712",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I78"
       ],
       "file": "gallery/I78-mendel-nathan-zipeniuk-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Mendel Nathan (Zipeniuk)",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163261621",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I78"
       ],
       "file": "gallery/I78-mendel-nathan-zipeniuk-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Mendel Nathan (Zipeniuk)",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163261621",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I78"
       ],
       "file": "gallery/I78-mendel-nathan-zipeniuk-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Mendel Nathan",
       "year": 1933,
       "sourceUrl": "https://www.findagrave.com/memorial/163261621",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I79"
       ],
       "file": "gallery/I79-rebecca-rosen-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Rebecca (Rosen) Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/159018364",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I79"
       ],
       "file": "gallery/I79-rebecca-rosen-nathan-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Rebecca Nathan",
       "year": 1961,
       "sourceUrl": "https://www.findagrave.com/memorial/159018364",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I79"
       ],
       "file": "gallery/I79-rebecca-rosen-nathan-other-1.webp",
+      "thumb": null,
       "kind": "other",
       "caption": "Historical map from the records of Rebecca Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/159018364",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
@@ -1041,364 +1041,364 @@
         "I83"
       ],
       "file": "gallery/I82-moses-harr-haar-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstones of Moses Harr and Clara Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58234583",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I82"
       ],
       "file": "gallery/I82-moses-harr-haar-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Moses Harr (Haar)",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58234583",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I82"
       ],
       "file": "gallery/I82-moses-harr-haar-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Moses Harr",
       "year": 1920,
       "sourceUrl": "https://www.findagrave.com/memorial/58234583",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I83"
       ],
       "file": "gallery/I83-clara-kine-harr-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Clara (Kine) Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58234557",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I83"
       ],
       "file": "gallery/I83-clara-kine-harr-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Clara (Kine) Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58234557",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I92"
       ],
       "file": "gallery/I92-cleo-pat-johnson-laviage-portrait-1.webp",
+      "thumb": "avatar/I92-cleo-pat-johnson-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Cleo \"Pat\" (Johnson) Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163291790",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I92-cleo-pat-johnson-laviage-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I92"
       ],
       "file": "gallery/I92-cleo-pat-johnson-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Cleo \"Pat\" (Johnson) Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163291790",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I92"
       ],
       "file": "gallery/I92-cleo-pat-johnson-laviage-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Cleo \"Pat\" Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163291790",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I96"
       ],
       "file": "gallery/I96-pauline-phillips-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Pauline (Phillips) Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236536",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I96"
       ],
       "file": "gallery/I96-pauline-phillips-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Pauline Laviage",
       "year": 1938,
       "sourceUrl": "https://www.findagrave.com/memorial/58236536",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I96"
       ],
       "file": "gallery/I96-pauline-phillips-laviage-document-2.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Pauline Laviage",
       "year": 1938,
       "sourceUrl": "https://www.findagrave.com/memorial/58236536",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I97"
       ],
       "file": "gallery/I97-carol-sonia-laviage-susman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Carol Sonia (Laviage) Susman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/163518482",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I97"
       ],
       "file": "gallery/I97-carol-sonia-laviage-susman-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Carol Sonia Susman",
       "year": 1973,
       "sourceUrl": "https://www.findagrave.com/memorial/163518482",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I98"
       ],
       "file": "gallery/I98-paul-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Paul Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236504",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I98"
       ],
       "file": "gallery/I98-paul-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Paul Laviage",
       "year": 1945,
       "sourceUrl": "https://www.findagrave.com/memorial/58236504",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I144"
       ],
       "file": "gallery/I144-bessie-trifon-haar-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Bessie (Trifon) Haar",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/59244667",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I145"
       ],
       "file": "gallery/I145-soloman-a-sol-haar-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper obituary of Soloman A. Haar",
       "year": 1991,
       "sourceUrl": "https://www.findagrave.com/memorial/205239113",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I146"
       ],
       "file": "gallery/I146-ola-marie-meyers-whitcomb-portrait-1.webp",
+      "thumb": "avatar/I146-ola-marie-meyers-whitcomb-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Ola Marie (Meyers) Whitcomb",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/168121274",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I146-ola-marie-meyers-whitcomb-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I146"
       ],
       "file": "gallery/I146-ola-marie-meyers-whitcomb-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Ola Marie (Meyers) Whitcomb",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/168121274",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I148"
       ],
       "file": "gallery/I148-carl-nathan-haar-portrait-1.webp",
+      "thumb": "avatar/I148-carl-nathan-haar-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Carl Nathan Haar",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139808241",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I148-carl-nathan-haar-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I149"
       ],
       "file": "gallery/I149-michael-david-haar-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Michael David Haar",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/34846061",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I149"
       ],
       "file": "gallery/I149-michael-david-haar-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Michael David Haar",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/34846061",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I150"
       ],
       "file": "gallery/I150-samuel-frank-haar-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Samuel Frank Haar",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/115609733",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I150"
       ],
       "file": "gallery/I150-samuel-frank-haar-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Haar family monument",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/115609733",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I150"
       ],
       "file": "gallery/I150-samuel-frank-haar-other-1.webp",
+      "thumb": null,
       "kind": "other",
       "caption": "Memorial bench at the Haar family plot",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/115609733",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I150"
       ],
       "file": "gallery/I150-samuel-frank-haar-headstone-3.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Samuel Frank Haar",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/115609733",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I163"
       ],
       "file": "gallery/I163-helen-haar-lipnick-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Helen (Haar) Lipnick",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/104969962",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I164"
       ],
       "file": "gallery/I164-milton-lipnick-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Milton Lipnick",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/104969925",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -1406,143 +1406,143 @@
         "I167"
       ],
       "file": "gallery/I166-anna-harr-leaman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Shared headstone of Anna and Morris A. Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236574",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I166"
       ],
       "file": "gallery/I166-anna-harr-leaman-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Anna (Harr) Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236574",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I166"
       ],
       "file": "gallery/I166-anna-harr-leaman-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper obituary of Anna Leaman",
       "year": 1990,
       "sourceUrl": "https://www.findagrave.com/memorial/58236574",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I167"
       ],
       "file": "gallery/I167-morris-a-leaman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Morris A. Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/58236617",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I167"
       ],
       "file": "gallery/I167-morris-a-leaman-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Morris A. Leaman",
       "year": 1949,
       "sourceUrl": "https://www.findagrave.com/memorial/58236617",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I168"
       ],
       "file": "gallery/I168-sade-leaman-sampson-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Sade (Leaman) Sampson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/40143549",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I168"
       ],
       "file": "gallery/I168-sade-leaman-sampson-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Sade Leaman Sampson",
       "year": 1979,
       "sourceUrl": "https://www.findagrave.com/memorial/40143549",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I172"
       ],
       "file": "gallery/I172-eli-leaman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Eli Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/247563010",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I173"
       ],
       "file": "gallery/I173-zanaida-marullo-leaman-portrait-1.webp",
+      "thumb": "avatar/I173-zanaida-marullo-leaman-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Zanaida (Marullo) Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/192222860",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I173-zanaida-marullo-leaman-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I174"
       ],
       "file": "gallery/I174-robert-charles-leaman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Robert Charles Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/145575182",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I175"
       ],
       "file": "gallery/I175-christopher-stephen-chris-leaman-portrait-1.webp",
+      "thumb": "avatar/I175-christopher-stephen-chris-leaman-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Christopher Stephen \"Chris\" Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/192222643",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I175-christopher-stephen-chris-leaman-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
@@ -1550,39 +1550,39 @@
         "I185"
       ],
       "file": "gallery/I184-max-meyer-leaman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Shared headstone of Doris and Max Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/175000161",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I185"
       ],
       "file": "gallery/I185-doris-zellah-mintz-leaman-portrait-1.webp",
+      "thumb": "avatar/I185-doris-zellah-mintz-leaman-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Doris Zellah (Mintz) Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/178420489",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I185-doris-zellah-mintz-leaman-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I187"
       ],
       "file": "gallery/I187-rosa-lee-leaman-mellinger-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Rosa Lee (Leaman) Mellinger",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/202770973",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -1590,221 +1590,221 @@
         "I189"
       ],
       "file": "gallery/I187-rosa-lee-leaman-mellinger-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Mellinger family monument",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/202770973",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I188"
       ],
       "file": "gallery/I188-dr-harold-roosth-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Dr. Harold Roosth",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/19803433",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I188"
       ],
       "file": "gallery/I188-dr-harold-roosth-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Dr. Harold Roosth",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/19803433",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I188"
       ],
       "file": "gallery/I188-dr-harold-roosth-headstone-3.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Dr. Harold Roosth",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/19803433",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I189"
       ],
       "file": "gallery/I189-meyer-mellinger-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Meyer Mellinger",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/51333597",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I189"
       ],
       "file": "gallery/I189-meyer-mellinger-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Meyer Mellinger",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/51333597",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I190"
       ],
       "file": "gallery/I190-fannie-harr-wilson-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Fannie (Harr) Wilson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/122895872",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I190"
       ],
       "file": "gallery/I190-fannie-harr-wilson-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Fannie (Harr) Wilson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/122895872",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I190"
       ],
       "file": "gallery/I190-fannie-harr-wilson-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper obituary of Fannie Wilson",
       "year": 1984,
       "sourceUrl": "https://www.findagrave.com/memorial/122895872",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I192"
       ],
       "file": "gallery/I192-joe-brecher-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Joe Brecher",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/117817983",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I196"
       ],
       "file": "gallery/I196-ronald-coleman-brecher-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Ronald Coleman Brecher",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/126996315",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I206"
       ],
       "file": "gallery/I206-clara-doris-dolly-brecher-goldberg-portrait-1.webp",
+      "thumb": "avatar/I206-clara-doris-dolly-brecher-goldberg-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Clara Doris \"Dolly\" (Brecher) Goldberg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/292672707",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I206-clara-doris-dolly-brecher-goldberg-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I206"
       ],
       "file": "gallery/I206-clara-doris-dolly-brecher-goldberg-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Clara Doris Goldberg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/292672707",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I207"
       ],
       "file": "gallery/I207-morris-samuel-goldberg-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Morris Samuel Goldberg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/174347127",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I209"
       ],
       "file": "gallery/I209-charles-goldberg-portrait-1.webp",
+      "thumb": "avatar/I209-charles-goldberg-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Charles Goldberg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/255602120",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I209-charles-goldberg-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I209"
       ],
       "file": "gallery/I209-charles-goldberg-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Charles Goldberg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/255602120",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I209"
       ],
       "file": "gallery/I209-charles-goldberg-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Charles Goldberg",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/255602120",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
@@ -1812,65 +1812,65 @@
         "I238"
       ],
       "file": "gallery/I237-joseph-joe-harr-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Shared headstone of Joe and Esther Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/40149208",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I237"
       ],
       "file": "gallery/I237-joseph-joe-harr-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Joseph Harr",
       "year": 1975,
       "sourceUrl": "https://www.findagrave.com/memorial/40149208",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I239"
       ],
       "file": "gallery/I239-maurice-arthur-harr-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Maurice Arthur Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/40149243",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I240"
       ],
       "file": "gallery/I240-eileen-carolyn-harr-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Eileen Carolyn Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/40149271",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I241"
       ],
       "file": "gallery/I241-betty-ann-harr-albert-portrait-1.webp",
+      "thumb": "avatar/I241-betty-ann-harr-albert-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Betty Ann (Harr) Albert",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/215063734",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I241-betty-ann-harr-albert-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
@@ -1878,143 +1878,143 @@
         "I242"
       ],
       "file": "gallery/I241-betty-ann-harr-albert-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Shared headstone of Sigmund and Betty Ann Albert",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/215063734",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I241"
       ],
       "file": "gallery/I241-betty-ann-harr-albert-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Detail of the headstone of Betty Ann Albert",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/215063734",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I258"
       ],
       "file": "gallery/I258-etta-haar-tartak-portrait-1.webp",
+      "thumb": "avatar/I258-etta-haar-tartak-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Etta (Haar) Tartak",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/159264498",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I258-etta-haar-tartak-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I258"
       ],
       "file": "gallery/I258-etta-haar-tartak-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Etta (Haar) Tartak",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/159264498",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I259"
       ],
       "file": "gallery/I259-charles-h-brand-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Charles H. Brand",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/159264281",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I259"
       ],
       "file": "gallery/I259-charles-h-brand-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Charles H. Brand",
       "year": 1951,
       "sourceUrl": "https://www.findagrave.com/memorial/159264281",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I260"
       ],
       "file": "gallery/I260-abraham-tartak-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Abraham Tartak",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/110978356",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I260"
       ],
       "file": "gallery/I260-abraham-tartak-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper obituary of Abraham Tartak",
       "year": 1980,
       "sourceUrl": "https://www.findagrave.com/memorial/110978356",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I261"
       ],
       "file": "gallery/I261-tillye-harr-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Tillye (Harr) Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/34887217",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I262"
       ],
       "file": "gallery/I262-david-henry-nathan-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of David Henry Nathan",
       "year": 1965,
       "sourceUrl": "https://www.findagrave.com/memorial/34887083",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I262"
       ],
       "file": "gallery/I262-david-henry-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of David Henry Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/34887083",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -2022,39 +2022,39 @@
         "I261"
       ],
       "file": "gallery/I262-david-henry-nathan-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Nathan family monument",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/34887083",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I263"
       ],
       "file": "gallery/I263-marlene-nathan-meyerson-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Marlene (Nathan) Meyerson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/175820224",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I273"
       ],
       "file": "gallery/I273-isadore-harr-portrait-1.webp",
+      "thumb": "avatar/I273-isadore-harr-portrait-1.webp",
       "kind": "portrait",
       "caption": "Isadore Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/161880124",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I273-isadore-harr-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
@@ -2062,104 +2062,104 @@
         "I275"
       ],
       "file": "gallery/I273-isadore-harr-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Shared headstone of Katherine and Isadore Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/161880124",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I273"
       ],
       "file": "gallery/I273-isadore-harr-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Application for government headstone for Isadore Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/161880124",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I274"
       ],
       "file": "gallery/I274-leah-goldgar-harr-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Leah (Goldgar) Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/114301573",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I275"
       ],
       "file": "gallery/I275-katherine-brateman-harr-portrait-1.webp",
+      "thumb": "avatar/I275-katherine-brateman-harr-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Katherine (Brateman) Harr",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/161880127",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I275-katherine-brateman-harr-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I289"
       ],
       "file": "gallery/I289-birdie-lavenstein-mopsikov-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Birdie (Lavenstein) Mopsikov",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127252163",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I289"
       ],
       "file": "gallery/I289-birdie-lavenstein-mopsikov-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Birdie (Lavenstein) Mopsikov",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127252163",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I290"
       ],
       "file": "gallery/I290-reba-mopsikov-block-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Reba (Mopsikov) Block",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127192641",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I291"
       ],
       "file": "gallery/I291-elsie-lavenstein-mopsikov-schapiro-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Elsie Lavenstein (Mopsikov) Schapiro",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127271201",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -2167,52 +2167,52 @@
         "I289"
       ],
       "file": "gallery/I292-robert-edward-mopsikov-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Robert E. Mopsikov, beside the headstone of Birdie L. Mopsikov",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127252165",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I310"
       ],
       "file": "gallery/I310-benjamin-mourice-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Benjamin Mourice Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190126",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I310"
       ],
       "file": "gallery/I310-benjamin-mourice-lampe-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Benjamin Lampe",
       "year": 1962,
       "sourceUrl": "https://www.findagrave.com/memorial/139190126",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I311"
       ],
       "file": "gallery/I311-bessie-lampe-glickman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Bessie (Lampe) Glickman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139167138",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -2220,351 +2220,351 @@
         "I317"
       ],
       "file": "gallery/I311-bessie-lampe-glickman-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Glickman family monument",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139167138",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I311"
       ],
       "file": "gallery/I311-bessie-lampe-glickman-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Bessie Glickman",
       "year": 1969,
       "sourceUrl": "https://www.findagrave.com/memorial/139167138",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I312"
       ],
       "file": "gallery/I312-anna-e-annie-lampe-margolis-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Anna E. \"Annie\" (Lampe) Margolis",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/99849367",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I313"
       ],
       "file": "gallery/I313-ceil-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Ceil Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139190127",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I313"
       ],
       "file": "gallery/I313-ceil-lampe-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Ceil Lampe",
       "year": 1981,
       "sourceUrl": "https://www.findagrave.com/memorial/139190127",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I314"
       ],
       "file": "gallery/I314-leon-lampe-portrait-1.webp",
+      "thumb": "avatar/I314-leon-lampe-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Leon Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127211352",
       "confidence": "probable",
-      "primary": true,
-      "thumb": "avatar/I314-leon-lampe-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I314"
       ],
       "file": "gallery/I314-leon-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Leon Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127211352",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I314"
       ],
       "file": "gallery/I314-leon-lampe-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Lampe family monument",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127211352",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I316"
       ],
       "file": "gallery/I316-rose-lampe-debois-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Rose (Lampe) Debois",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139154727",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I316"
       ],
       "file": "gallery/I316-rose-lampe-debois-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Rose (Lampe) Debois",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139154727",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I316"
       ],
       "file": "gallery/I316-rose-lampe-debois-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Rose L. DeBois",
       "year": 1983,
       "sourceUrl": "https://www.findagrave.com/memorial/139154727",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I317"
       ],
       "file": "gallery/I317-robert-glickman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Robert Glickman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139167140",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I317"
       ],
       "file": "gallery/I317-robert-glickman-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Robert Glickman",
       "year": 1941,
       "sourceUrl": "https://www.findagrave.com/memorial/139167140",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I318"
       ],
       "file": "gallery/I318-harry-glickman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Harry Glickman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/18687013",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I320"
       ],
       "file": "gallery/I320-alvin-glickman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Alvin Glickman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/139122739",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I321"
       ],
       "file": "gallery/I321-nettie-bloom-lampe-portrait-1.webp",
+      "thumb": "avatar/I321-nettie-bloom-lampe-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Nettie (Bloom) Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127211353",
       "confidence": "probable",
-      "primary": true,
-      "thumb": "avatar/I321-nettie-bloom-lampe-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I321"
       ],
       "file": "gallery/I321-nettie-bloom-lampe-portrait-2.webp",
+      "thumb": "avatar/I321-nettie-bloom-lampe-portrait-2.webp",
       "kind": "portrait",
       "caption": "Portrait of Nettie (Bloom) Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127211353",
       "confidence": "probable",
-      "primary": false,
-      "thumb": "avatar/I321-nettie-bloom-lampe-portrait-2.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I321"
       ],
       "file": "gallery/I321-nettie-bloom-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Nettie (Bloom) Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/127211353",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I322"
       ],
       "file": "gallery/I322-nan-stella-o-malley-lampe-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Nan Stella (O'Malley) Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/170738514",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I322"
       ],
       "file": "gallery/I322-nan-stella-o-malley-lampe-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Nan Stella (O'Malley) Lampe",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/170738514",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I322"
       ],
       "file": "gallery/I322-nan-stella-o-malley-lampe-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper death notice for Nan S. Lampe",
       "year": 1968,
       "sourceUrl": "https://www.findagrave.com/memorial/170738514",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I372"
       ],
       "file": "gallery/I372-dr-jerry-allen-argovitz-portrait-1.webp",
+      "thumb": "avatar/I372-dr-jerry-allen-argovitz-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Dr. Jerry Allen Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/270172707",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I372-dr-jerry-allen-argovitz-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I372"
       ],
       "file": "gallery/I372-dr-jerry-allen-argovitz-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Dr. Jerry Allen Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/270172707",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I372"
       ],
       "file": "gallery/I372-dr-jerry-allen-argovitz-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Dr. Jerry Allen Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/270172707",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I382"
       ],
       "file": "gallery/I382-harry-argovitz-portrait-1.webp",
+      "thumb": "avatar/I382-harry-argovitz-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Harry Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/42636115",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I382-harry-argovitz-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I382"
       ],
       "file": "gallery/I382-harry-argovitz-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Harry Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/42636115",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I382"
       ],
       "file": "gallery/I382-harry-argovitz-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Harry Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/42636115",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
@@ -2572,13 +2572,13 @@
         "I391"
       ],
       "file": "gallery/I390-isadore-izzy-argovitz-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Shared headstone of Isadore and Rose Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/116983920",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -2586,312 +2586,312 @@
         "I391"
       ],
       "file": "gallery/I390-isadore-izzy-argovitz-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Shared headstone of Isadore and Rose Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/116983920",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I393"
       ],
       "file": "gallery/I393-charles-jack-argovitz-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Charles \"Jack\" Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/126158278",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I395"
       ],
       "file": "gallery/I395-donald-ray-argovitz-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Donald Ray Argovitz",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/42636319",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Max Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/116770646",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Max Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/116770646",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Census record of Max Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/116770646",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-document-2.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "World War I draft registration record of Max Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/116770646",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-document-3.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Max Weitzman",
       "year": 1942,
       "sourceUrl": "https://www.findagrave.com/memorial/116770646",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I399"
       ],
       "file": "gallery/I399-devora-rosenstein-weitzman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Devora (Rosenstein) Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/116770918",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I399"
       ],
       "file": "gallery/I399-devora-rosenstein-weitzman-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Devora (Rosenstein) Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/116770918",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I399"
       ],
       "file": "gallery/I399-devora-rosenstein-weitzman-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Devora Weitzman",
       "year": 1953,
       "sourceUrl": "https://www.findagrave.com/memorial/116770918",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I400"
       ],
       "file": "gallery/I400-louie-weitzman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Louie Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/126156816",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I400"
       ],
       "file": "gallery/I400-louie-weitzman-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Marriage record of Louie Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/126156816",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I400"
       ],
       "file": "gallery/I400-louie-weitzman-document-2.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "World War II draft registration card of Louie Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/126156816",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I400"
       ],
       "file": "gallery/I400-louie-weitzman-document-3.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Census record of Louie Weitzman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/126156816",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I401"
       ],
       "file": "gallery/I401-ida-weitzman-friedman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Ida (Weitzman) Friedman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/42646147",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I421"
       ],
       "file": "gallery/I421-celia-lesky-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Celia (Lesky) Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/158735288",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I422"
       ],
       "file": "gallery/I422-martin-robert-marty-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Martin Robert \"Marty\" Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/168960315",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I423"
       ],
       "file": "gallery/I423-roberta-tylene-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Roberta Tylene Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/158841006",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I423"
       ],
       "file": "gallery/I423-roberta-tylene-nathan-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Roberta Tylene Nathan",
       "year": 1973,
       "sourceUrl": "https://www.findagrave.com/memorial/158841006",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I435"
       ],
       "file": "gallery/I435-lola-etta-bailey-nathan-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Lola Etta (Bailey) Nathan",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/125200960",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I454"
       ],
       "file": "gallery/I454-rose-leah-leah-mopsikov-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Rose Leah (Leah) Mopsikov",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/195982788",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I454"
       ],
       "file": "gallery/I454-rose-leah-leah-mopsikov-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Rose Leah Mopsikov",
       "year": 1937,
       "sourceUrl": "https://www.findagrave.com/memorial/195982788",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I120"
       ],
       "file": "gallery/I120-brandon-laviage-portrait-1.webp",
+      "thumb": "avatar/I120-brandon-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Brandon Laviage",
       "year": null,
       "sourceUrl": "https://myemail.constantcontact.com/Gulf-Coast-Region-Q-A--Brandon-Laviage.html?soid=1129499903811&aid=6Qz5VlCcNSA",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I120-brandon-laviage-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
@@ -2907,312 +2907,312 @@
         "I139"
       ],
       "file": "gallery/I3-samuel-jay-sammy-lampe-group-1.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy and Frasier Lampe with their wedding party",
       "year": 2020,
       "sourceUrl": "https://thebuzzmagazines.com/articles/2020/07/rumor-has-it-july-2020",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I281"
       ],
       "file": "gallery/I281-ida-finkelstein-finifter-portrait-1.webp",
+      "thumb": "avatar/I281-ida-finkelstein-finifter-portrait-1.webp",
       "kind": "portrait",
       "caption": "Ida Finkelstein Finifter",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/baltimoresun/name/ida-finifter-obituary?id=53288392",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I281-ida-finkelstein-finifter-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-1.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy Laviage with friends",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sam-laviage-obituary?id=36536739",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I95"
       ],
       "file": "gallery/I95-evelyn-croft-laviage-portrait-1.webp",
+      "thumb": "avatar/I95-evelyn-croft-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Evelyn Laviage",
       "year": null,
       "sourceUrl": "https://jhvonline.com/evelyn-laviage-p33198-124.htm",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I95-evelyn-croft-laviage-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I15"
       ],
       "file": "gallery/I15-jonathan-weisz-portrait-1.webp",
+      "thumb": "avatar/I15-jonathan-weisz-portrait-1.webp",
       "kind": "portrait",
       "caption": "Jonathan Weisz",
       "year": null,
       "sourceUrl": "https://www.wagstafflawfirm.com/professionals/jonathan-weisz",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I15-jonathan-weisz-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I141"
       ],
       "file": "gallery/I141-keaton-weisz-portrait-1.webp",
+      "thumb": "avatar/I141-keaton-weisz-portrait-1.webp",
       "kind": "portrait",
       "caption": "Keaton Weisz in his Coastal Carolina baseball uniform",
       "year": null,
       "sourceUrl": "https://goccusports.com/sports/baseball/roster/keaton-weisz/8374",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I141-keaton-weisz-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I414"
       ],
       "file": "gallery/I414-loni-peterson-portrait-1.webp",
+      "thumb": "avatar/I414-loni-peterson-portrait-1.webp",
       "kind": "portrait",
       "caption": "Loni Peterson",
       "year": null,
       "sourceUrl": "https://shoutoutcolorado.com/meet-loni-peterson-mls-wedding-planner-professor/",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I414-loni-peterson-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I62"
       ],
       "file": "gallery/I62-louis-laviage-portrait-2.webp",
+      "thumb": "avatar/I62-louis-laviage-portrait-2.webp",
       "kind": "portrait",
       "caption": "Louis Laviage in uniform",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/louis-laviage-obituary?id=17287473",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I62-louis-laviage-portrait-2.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I356"
       ],
       "file": "gallery/I356-morris-chip-weinman-portrait-1.webp",
+      "thumb": "avatar/I356-morris-chip-weinman-portrait-1.webp",
       "kind": "portrait",
       "caption": "Morris \"Chip\" Weinman",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/baltimoresun/name/morris-weinman-obituary?id=58588022",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I356-morris-chip-weinman-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I297"
       ],
       "file": "gallery/I297-pamela-proler-rich-portrait-1.webp",
+      "thumb": "avatar/I297-pamela-proler-rich-portrait-1.webp",
       "kind": "portrait",
       "caption": "Pamela Proler Rich",
       "year": null,
       "sourceUrl": "https://www.compass.com/agents/pamela-proler-rich/",
       "confidence": "probable",
-      "primary": true,
-      "thumb": "avatar/I297-pamela-proler-rich-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-portrait-1.webp",
+      "thumb": "avatar/I34-sammy-laviage-portrait-1.webp",
       "kind": "portrait",
       "caption": "Sammy Laviage",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sam-laviage-obituary?id=36536739",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I34-sammy-laviage-portrait-1.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-portrait-2.webp",
+      "thumb": "avatar/I34-sammy-laviage-portrait-2.webp",
       "kind": "portrait",
       "caption": "Sammy Laviage",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sammy-laviage-obituary?id=36543555",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I34-sammy-laviage-portrait-2.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I140"
       ],
       "file": "gallery/I140-zachary-weisz-portrait-1.webp",
+      "thumb": "avatar/I140-zachary-weisz-portrait-1.webp",
       "kind": "portrait",
       "caption": "Zachary Weisz",
       "year": null,
       "sourceUrl": "https://goccusports.com/sports/baseball/roster/staff/zach-weisz/1576",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I140-zachary-weisz-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I140"
       ],
       "file": "gallery/I140-zachary-weisz-portrait-2.webp",
+      "thumb": "avatar/I140-zachary-weisz-portrait-2.webp",
       "kind": "portrait",
       "caption": "Zachary Weisz",
       "year": null,
       "sourceUrl": "https://gwusports.com/sports/baseball/roster/coaches/zach-weisz/1167",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I140-zachary-weisz-portrait-2.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I372"
       ],
       "file": "gallery/I372-dr-jerry-allen-argovitz-portrait-2.webp",
+      "thumb": "avatar/I372-dr-jerry-allen-argovitz-portrait-2.webp",
       "kind": "portrait",
       "caption": "Dr. Jerry Allen Argovitz",
       "year": null,
       "sourceUrl": "https://www.usflsite.com/argovitz.php",
       "confidence": "probable",
-      "primary": false,
-      "thumb": "avatar/I372-dr-jerry-allen-argovitz-portrait-2.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-2.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sammy-laviage-obituary?id=36543555",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-3.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sammy-laviage-obituary?id=36543555",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-4.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sammy-laviage-obituary?id=36543555",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-5.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sammy-laviage-obituary?id=36543555",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-6.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy Laviage (right)",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sammy-laviage-obituary?id=36543555",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-7.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sammy-laviage-obituary?id=36543555",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-8.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
       "sourceUrl": "https://www.legacy.com/us/obituaries/houstonchronicle/name/sammy-laviage-obituary?id=36543555",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I307"
       ],
       "file": "gallery/I307-mandy-portrait-1.webp",
+      "thumb": "avatar/I307-mandy-portrait-1.webp",
       "kind": "portrait",
       "caption": "Mandy Weinman at the Sinai Hospital groundbreaking",
       "year": null,
       "sourceUrl": "https://www.jewishtimes.com/sinai-hospital-breaks-ground-on-cancer-building-named-for-jewish-baltimore-couple/",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I307-mandy-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I304"
       ],
       "file": "gallery/I304-dennis-weinman-portrait-1.webp",
+      "thumb": "avatar/I304-dennis-weinman-portrait-1.webp",
       "kind": "portrait",
       "caption": "Dennis Weinman at the Sinai Hospital groundbreaking",
       "year": null,
       "sourceUrl": "https://www.jewishtimes.com/sinai-hospital-breaks-ground-on-cancer-building-named-for-jewish-baltimore-couple/",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I304-dennis-weinman-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
@@ -3220,13 +3220,13 @@
         "I125"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-group-1.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Marlene Laviage Tanner and her daughter Lisa Shapiro Hoover",
       "year": null,
       "sourceUrl": "https://www.larsonjuhl.com/en-CA/articles/unique-arts-of-houston",
       "confidence": "probable",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
@@ -3234,52 +3234,52 @@
         "I125"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-group-2.webp",
+      "thumb": null,
       "kind": "group",
       "caption": "Marlene Laviage Tanner and her daughter Lisa Shapiro Hoover",
       "year": null,
       "sourceUrl": "https://www.larsonjuhl.com/en-CA/articles/unique-arts-of-houston",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I141"
       ],
       "file": "gallery/I141-keaton-weisz-portrait-2.webp",
+      "thumb": "avatar/I141-keaton-weisz-portrait-2.webp",
       "kind": "portrait",
       "caption": "Keaton Weisz batting",
       "year": null,
       "sourceUrl": "https://weiszsports.com/",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I141-keaton-weisz-portrait-2.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I36"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-portrait-1.webp",
+      "thumb": "avatar/I36-marlene-laviage-tanner-portrait-1.webp",
       "kind": "portrait",
       "caption": "Marlene Laviage Tanner",
       "year": null,
       "sourceUrl": "https://www.larsonjuhl.com/en-CA/articles/unique-arts-of-houston",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I36-marlene-laviage-tanner-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I36"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-portrait-2.webp",
+      "thumb": "avatar/I36-marlene-laviage-tanner-portrait-2.webp",
       "kind": "portrait",
       "caption": "Marlene Laviage Tanner in 1978",
       "year": 1978,
       "sourceUrl": "https://www.larsonjuhl.com/en-CA/articles/unique-arts-of-houston",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I36-marlene-laviage-tanner-portrait-2.webp"
+      "primary": false
     },
     {
       "personIds": [
@@ -3287,260 +3287,260 @@
         "I241"
       ],
       "file": "gallery/I242-sgt-sigmund-h-sig-albert-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Shared headstone of Sigmund and Betty Ann Albert",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/112486955",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I242"
       ],
       "file": "gallery/I242-sgt-sigmund-h-sig-albert-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Military headstone of Sigmund H. Albert",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/112486955",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I242"
       ],
       "file": "gallery/I242-sgt-sigmund-h-sig-albert-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Newspaper obituary of Sigmund \"Sig\" Albert",
       "year": 1993,
       "sourceUrl": "https://www.findagrave.com/memorial/112486955",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I242"
       ],
       "file": "gallery/I242-sgt-sigmund-h-sig-albert-document-2.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Continuation of the obituary of Sigmund \"Sig\" Albert",
       "year": 1993,
       "sourceUrl": "https://www.findagrave.com/memorial/112486955",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I170"
       ],
       "file": "gallery/I170-joan-claire-sampson-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Joan Claire Sampson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/15118206",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I93"
       ],
       "file": "gallery/I93-doris-silver-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Doris (Silver) Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/161201333",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I93"
       ],
       "file": "gallery/I93-doris-silver-laviage-document-1.webp",
+      "thumb": null,
       "kind": "document",
       "caption": "Death certificate of Doris Silver Laviage",
       "year": 1982,
       "sourceUrl": "https://www.findagrave.com/memorial/161201333",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I171"
       ],
       "file": "gallery/I171-gerald-tevis-pee-wee-sampson-portrait-1.webp",
+      "thumb": "avatar/I171-gerald-tevis-pee-wee-sampson-portrait-1.webp",
       "kind": "portrait",
       "caption": "Gerald Tevis Sampson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/174289346",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I171-gerald-tevis-pee-wee-sampson-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I185"
       ],
       "file": "gallery/I185-doris-zellah-mintz-leaman-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Doris Leaman",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/178420489",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I186"
       ],
       "file": "gallery/I186-loretta-jane-leaman-hawkins-portrait-1.webp",
+      "thumb": "avatar/I186-loretta-jane-leaman-hawkins-portrait-1.webp",
       "kind": "portrait",
       "caption": "Loretta Jane Leaman Hawkins",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/192653622",
       "confidence": "probable",
-      "primary": true,
-      "thumb": "avatar/I186-loretta-jane-leaman-hawkins-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I186"
       ],
       "file": "gallery/I186-loretta-jane-leaman-hawkins-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Loretta Jane (Leaman) Hawkins",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/192653622",
       "confidence": "probable",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I36"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-portrait-3.webp",
+      "thumb": "avatar/I36-marlene-laviage-tanner-portrait-3.webp",
       "kind": "portrait",
       "caption": "Marlene Laviage Tanner",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/236705952",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": "avatar/I36-marlene-laviage-tanner-portrait-3.webp"
+      "primary": false
     },
     {
       "personIds": [
         "I36"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Marlene (Laviage) Tanner",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/236705952",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Sammy Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/243635689",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I95"
       ],
       "file": "gallery/I95-evelyn-croft-laviage-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Evelyn (Croft) Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/267325637",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I95"
       ],
       "file": "gallery/I95-evelyn-croft-laviage-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Evelyn Croft Laviage",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/267325637",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I264"
       ],
       "file": "gallery/I264-morton-herbert-mort-meyerson-portrait-1.webp",
+      "thumb": "avatar/I264-morton-herbert-mort-meyerson-portrait-1.webp",
       "kind": "portrait",
       "caption": "Morton Herbert \"Mort\" Meyerson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/285692212",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I264-morton-herbert-mort-meyerson-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
         "I265"
       ],
       "file": "gallery/I265-david-nathan-meyerson-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of David Nathan Meyerson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/36995606",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I169"
       ],
       "file": "gallery/I169-mose-sampson-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Mose Sampson",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/40143420",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": null
+      "primary": true
     },
     {
       "personIds": [
         "I466"
       ],
       "file": "gallery/I466-irvin-leonard-irv-finifter-portrait-1.webp",
+      "thumb": "avatar/I466-irvin-leonard-irv-finifter-portrait-1.webp",
       "kind": "portrait",
       "caption": "Portrait of Irvin Leonard \"Irv\" Finifter",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/43403471",
       "confidence": "confirmed",
-      "primary": true,
-      "thumb": "avatar/I466-irvin-leonard-irv-finifter-portrait-1.webp"
+      "primary": true
     },
     {
       "personIds": [
@@ -3548,26 +3548,105 @@
         "I467"
       ],
       "file": "gallery/I466-irvin-leonard-irv-finifter-headstone-1.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Headstone of Irvin L. and Rachel B. Finifter",
       "year": null,
       "sourceUrl": "https://www.findagrave.com/memorial/228205402",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
     },
     {
       "personIds": [
         "I466"
       ],
       "file": "gallery/I466-irvin-leonard-irv-finifter-headstone-2.webp",
+      "thumb": null,
       "kind": "headstone",
       "caption": "Temporary grave marker of Irvin Finifter, 2009",
       "year": 2009,
       "sourceUrl": "https://www.findagrave.com/memorial/43403471",
       "confidence": "confirmed",
-      "primary": false,
-      "thumb": null
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I478"
+      ],
+      "file": "gallery/I478-gilbert-jerome-gil-baker-portrait-1.webp",
+      "thumb": "avatar/I478-gilbert-jerome-gil-baker-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Gilbert Jerome \"Gil\" Baker",
+      "year": null,
+      "sourceUrl": "https://www.houstonjewishfunerals.com/obituaries/Gilbert-Baker-3/",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I478",
+        "I479"
+      ],
+      "file": "gallery/I478-gilbert-jerome-gil-baker-headstone-1.webp",
+      "thumb": null,
+      "kind": "headstone",
+      "caption": "Headstone of Gilbert Jerome and Golda Claire Geller Baker",
+      "year": null,
+      "sourceUrl": "https://www.findagrave.com/memorial/275991735",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I479"
+      ],
+      "file": "gallery/I479-golda-claire-geller-baker-portrait-1.webp",
+      "thumb": "avatar/I479-golda-claire-geller-baker-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Golda Claire (Geller) Baker",
+      "year": null,
+      "sourceUrl": "https://www.findagrave.com/memorial/180432982/golda-claire-baker",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I493"
+      ],
+      "file": "gallery/I493-leonard-estis-portrait-1.webp",
+      "thumb": "avatar/I493-leonard-estis-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Leonard Estis",
+      "year": null,
+      "sourceUrl": "https://www.findagrave.com/memorial/204110644",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I494"
+      ],
+      "file": "gallery/I494-kevin-michael-gus-estis-portrait-1.webp",
+      "thumb": "avatar/I494-kevin-michael-gus-estis-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Kevin Michael \"Gus\" Estis",
+      "year": null,
+      "sourceUrl": "https://www.findagrave.com/memorial/271350116",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I500"
+      ],
+      "file": "gallery/I500-gary-stephen-levin-portrait-1.webp",
+      "thumb": "avatar/I500-gary-stephen-levin-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Gary Stephen Levin",
+      "year": null,
+      "sourceUrl": "https://www.findagrave.com/memorial/243117367",
+      "confidence": "confirmed",
+      "primary": true
     }
   ]
 }

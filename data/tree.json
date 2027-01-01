@@ -2,9 +2,9 @@
   "title": "Lampe and Lipton-Weisz Family Tree",
   "updated": "Jan 1, 2027",
   "counts": {
-    "people": 475,
+    "people": 511,
     "generations": 8,
-    "confirmed": 398,
+    "confirmed": 434,
     "probable": 72,
     "possible": 5
   },
@@ -1499,7 +1499,10 @@
             "type": "spouse"
           }
         ],
-        "siblings": [],
+        "siblings": [
+          "I477",
+          "I478"
+        ],
         "other": [],
         "namedAfter": [],
         "namesakes": []
@@ -1517,10 +1520,14 @@
         {
           "label": "Myra Irene (Baker) Lampe Grossman (1924-1998)",
           "url": "https://sortedbyname.com/letter_b/baker/index_11.html"
+        },
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
         }
       ],
       "story": "Born in Norfolk, Virginia, to Abe Baker and Sarah Garonsky. After Kolman's death in 1956, she remarried Zundel Richard Grossman on August 10, 1962 in Alexandria, Virginia.",
-      "bio": "Myra Irene Baker was born on July 18, 1924, in Norfolk, Virginia, the daughter of Abraham 'Abe' Baker and Sarah Garonsky, before the family settled in Baltimore, Maryland. She married Kolman 'Punkie' Lampe and raised their children, David and Eileen, enduring his sudden death in 1956. On August 10, 1962, she married Zundel Richard Grossman in Alexandria, Virginia, and had a daughter, Abby. Myra died on January 14, 1998, in Baltimore at age 73 and is buried at United Hebrew Cemetery in Halethorpe, Maryland."
+      "bio": "Myra Irene Baker was born on July 18, 1924, in Norfolk, Virginia, the daughter of Abraham 'Abe' Baker and Sarah Garonsky, before the family settled in Baltimore, Maryland. She married Kolman 'Punkie' Lampe and raised their children, David and Eileen, enduring his sudden death in 1956. On August 10, 1962, she married Zundel Richard Grossman in Alexandria, Virginia, and had a daughter, Abby. Myra died on January 14, 1998, in Baltimore at age 73 and is buried at United Hebrew Cemetery in Halethorpe, Maryland. Her siblings were Harriet Rae (Baker) Estis and Gilbert Jerome \"Gil\" Baker."
     },
     {
       "id": "I20",
@@ -3631,6 +3638,14 @@
           {
             "id": "I19",
             "type": "parent"
+          },
+          {
+            "id": "I477",
+            "type": "parent"
+          },
+          {
+            "id": "I478",
+            "type": "parent"
           }
         ],
         "spouses": [
@@ -3656,11 +3671,15 @@
         {
           "label": "Abraham B. Baker (1895-1963) & Sarah R. Baker (1901-1984)",
           "url": "https://www.findagrave.com/cemetery/80714/memorial-search?firstName=&lastName=Baker&includeMaidenName=true"
+        },
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
         }
       ],
       "story": "Immigration: Abraham B. Baker was born 8 January 1895. No record found states whether he was born in the United States or abroad, and no passenger manifest or naturalization record was tied to him.",
       "immigration": "Abraham B. Baker was born 8 January 1895. No record found states whether he was born in the United States or abroad, and no passenger manifest or naturalization record was tied to him.",
-      "bio": "Abraham B. 'Abe' Baker was born on January 8, 1895, and made his early married life in Norfolk, Virginia, with his wife, Sarah Garonsky (Garron). Their daughter Myra Irene was born in Norfolk in 1924, and the family later moved to Baltimore, Maryland. Abe died on February 8, 1963, at age 68, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore."
+      "bio": "Abraham B. 'Abe' Baker was born on January 8, 1895, and made his early married life in Norfolk, Virginia, with his wife, Sarah Garonsky (Garron). Their daughter Myra Irene was born in Norfolk in 1924, and the family later moved to Baltimore, Maryland. Abe died on February 8, 1963, at age 68, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore. Abe and Sarah had three children: Myra, Harriet, and Gilbert."
     },
     {
       "id": "I47",
@@ -3689,6 +3708,14 @@
           {
             "id": "I19",
             "type": "parent"
+          },
+          {
+            "id": "I477",
+            "type": "parent"
+          },
+          {
+            "id": "I478",
+            "type": "parent"
           }
         ],
         "spouses": [
@@ -3700,7 +3727,9 @@
             "type": "spouse"
           }
         ],
-        "siblings": [],
+        "siblings": [
+          "I498"
+        ],
         "other": [],
         "namedAfter": [],
         "namesakes": []
@@ -3714,11 +3743,15 @@
         {
           "label": "Abraham B. Baker (1895-1963) & Sarah R. Baker (1901-1984)",
           "url": "https://www.findagrave.com/cemetery/80714/memorial-search?firstName=&lastName=Baker&includeMaidenName=true"
+        },
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
         }
       ],
       "story": "Immigration: Sarah R. (Garonsky / Garron) Baker was born in 1901, in Norfolk, Virginia, on the available family records. No immigration record was tied to her or to her parents.",
       "immigration": "Sarah R. (Garonsky / Garron) Baker was born in 1901, in Norfolk, Virginia, on the available family records. No immigration record was tied to her or to her parents.",
-      "bio": "Sarah R. Garonsky (also recorded as Garron) was born in 1901 in Norfolk, Virginia, and married Abraham B. 'Abe' Baker. After their daughter Myra Irene was born in Norfolk in 1924, the family relocated to Baltimore, Maryland. Sarah outlived Abe by more than two decades, dying on March 2, 1984, at age 82, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore."
+      "bio": "Sarah R. Garonsky (also recorded as Garron) was born in 1901 in Norfolk, Virginia, and married Abraham B. 'Abe' Baker. After their daughter Myra Irene was born in Norfolk in 1924, the family relocated to Baltimore, Maryland. Sarah outlived Abe by more than two decades, dying on March 2, 1984, at age 82, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore. She and Abe had three children: Myra, Harriet, and Gilbert. Her sister was Helen (Garonsky) Levin."
     },
     {
       "id": "I48",
@@ -17219,7 +17252,12 @@
             "type": "parent"
           }
         ],
-        "children": [],
+        "children": [
+          {
+            "id": "I512",
+            "type": "adoptive"
+          }
+        ],
         "spouses": [],
         "siblings": [
           "I23",
@@ -17246,7 +17284,7 @@
         }
       ],
       "story": "Lived in Baltimore in 1930.",
-      "bio": "Rose Finifter was born on April 7, 1920 in Massachusetts, USA, the daughter of David Finifter and Malka \"Mildred\" (Yankelovich / Jacobs) Finifter. Her siblings were Ethel Lee (Finifter) Sibel, Morton Benjamin Finifter, and Irvin Leonard \"Irv\" Finifter. Irvin's 2009 death notice names her as Rose Gurney. Lived in Baltimore in 1930. She died on February 24, 2012."
+      "bio": "Rose Finifter was born on April 7, 1920 in Massachusetts, USA, the daughter of David Finifter and Malka \"Mildred\" (Yankelovich / Jacobs) Finifter. Her siblings were Ethel Lee (Finifter) Sibel, Morton Benjamin Finifter, and Irvin Leonard \"Irv\" Finifter. Irvin's 2009 death notice names her as Rose Gurney. Lived in Baltimore in 1930. She died on February 24, 2012. She adopted a son, Steven Gurney."
     },
     {
       "id": "I278",
@@ -27683,9 +27721,16 @@
         ],
         "spouses": [
           {
+            "id": "I511",
+            "family": "F188",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          },
+          {
             "id": "I467",
             "family": "F187",
-            "order": 1,
+            "order": 2,
             "marriage": null,
             "type": "spouse"
           }
@@ -27736,13 +27781,13 @@
         }
       ],
       "story": null,
-      "bio": "Irvin Leonard \"Irv\" Finifter was born on June 8, 1928, the son of David Finifter and Malka 'Mildred' (Yankelovich / Jacobs) Finifter, and the brother of Rose, Morton, and Ethel Lee. He was a caricature artist who worked for many years in Baltimore, Washington, D.C., and Ocean City, Maryland, including at the Face Place in Ocean City and later at Harborplace in Baltimore. His son Douglas began drawing caricatures alongside him at both places. Irv retired from drawing caricatures in 1999. Douglas later described him as a pioneer who influenced many artists around the country. Irv married Rachel Berger. His four children were Susan, Douglas, Jon, and Wendy. He died on October 21, 2009, at age 81, and is buried beside Rachel at Moses Montefiore Woodmoor Hebrew Cemetery in Halethorpe, Maryland. The Hebrew inscription on his gravestone names his father as David."
+      "bio": "Irvin Leonard \"Irv\" Finifter was born on June 8, 1928, the son of David Finifter and Malka 'Mildred' (Yankelovich / Jacobs) Finifter, and the brother of Rose, Morton, and Ethel Lee. He was a caricature artist who worked for many years in Baltimore, Washington, D.C., and Ocean City, Maryland, including at the Face Place in Ocean City and later at Harborplace in Baltimore. His son Douglas began drawing caricatures alongside him at both places. Irv retired from drawing caricatures in 1999. Douglas later described him as a pioneer who influenced many artists around the country. Irv married Edith Finifter, and they had four children: Susan, Douglas, Jon, and Wendy. His later wife was Rachel Berger. He died on October 21, 2009, at age 81, and is buried beside Rachel at Moses Montefiore Woodmoor Hebrew Cemetery in Halethorpe, Maryland. The Hebrew inscription on his gravestone names his father as David."
     },
     {
       "id": "I467",
       "name": "Rachel (Berger) Finifter",
       "middleName": null,
-      "relationship": "Wife of Irvin Leonard \"Irv\" Finifter",
+      "relationship": "Later wife of Irvin Leonard \"Irv\" Finifter",
       "generation": 4,
       "side": "sammy",
       "branch": "Finifter / Yankelovich",
@@ -27762,12 +27807,7 @@
       },
       "relationships": {
         "parents": [],
-        "children": [
-          {
-            "id": "I471",
-            "type": "parent"
-          }
-        ],
+        "children": [],
         "spouses": [
           {
             "id": "I466",
@@ -27794,13 +27834,13 @@
         }
       ],
       "story": null,
-      "bio": "Rachel Berger was born on August 7, 1938, and married the caricature artist Irvin Leonard \"Irv\" Finifter. She was the mother of Wendy Jane Finifter. Her gravestone names her father as Moses. She died on July 30, 2019, at age 80, and is buried beside Irv at Moses Montefiore Woodmoor Hebrew Cemetery in Halethorpe, Maryland."
+      "bio": "Rachel Berger was born on August 7, 1938, and married the caricature artist Irvin Leonard \"Irv\" Finifter. She was his later wife. Her gravestone names her father as Moses. She died on July 30, 2019, at age 80, and is buried beside Irv at Moses Montefiore Woodmoor Hebrew Cemetery in Halethorpe, Maryland."
     },
     {
       "id": "I468",
       "name": "Susan Finifter",
       "middleName": null,
-      "relationship": "Daughter of Irvin Leonard \"Irv\" Finifter; first cousin of Sammy's mother",
+      "relationship": "Daughter of Irvin Leonard \"Irv\" Finifter and Edith Finifter; first cousin of Sammy's mother",
       "generation": 3,
       "side": "sammy",
       "branch": "Finifter / Yankelovich",
@@ -27822,6 +27862,10 @@
         "parents": [
           {
             "id": "I466",
+            "type": "parent"
+          },
+          {
+            "id": "I511",
             "type": "parent"
           }
         ],
@@ -27850,7 +27894,7 @@
       "id": "I469",
       "name": "Douglas Finifter",
       "middleName": null,
-      "relationship": "Son of Irvin Leonard \"Irv\" Finifter; first cousin of Sammy's mother",
+      "relationship": "Son of Irvin Leonard \"Irv\" Finifter and Edith Finifter; first cousin of Sammy's mother",
       "generation": 3,
       "side": "sammy",
       "branch": "Finifter / Yankelovich",
@@ -27872,6 +27916,10 @@
         "parents": [
           {
             "id": "I466",
+            "type": "parent"
+          },
+          {
+            "id": "I511",
             "type": "parent"
           }
         ],
@@ -27916,7 +27964,7 @@
       "id": "I470",
       "name": "Jon Finifter",
       "middleName": null,
-      "relationship": "Son of Irvin Leonard \"Irv\" Finifter; first cousin of Sammy's mother",
+      "relationship": "Son of Irvin Leonard \"Irv\" Finifter and Edith Finifter; first cousin of Sammy's mother",
       "generation": 3,
       "side": "sammy",
       "branch": "Finifter / Yankelovich",
@@ -27938,6 +27986,10 @@
         "parents": [
           {
             "id": "I466",
+            "type": "parent"
+          },
+          {
+            "id": "I511",
             "type": "parent"
           }
         ],
@@ -27974,7 +28026,7 @@
       "id": "I471",
       "name": "Wendy Jane Finifter",
       "middleName": "Jane",
-      "relationship": "Daughter of Irvin Leonard \"Irv\" Finifter and Rachel (Berger) Finifter; first cousin of Sammy's mother",
+      "relationship": "Daughter of Irvin Leonard \"Irv\" Finifter and Edith Finifter; first cousin of Sammy's mother",
       "generation": 3,
       "side": "sammy",
       "branch": "Finifter / Yankelovich",
@@ -27999,7 +28051,7 @@
             "type": "parent"
           },
           {
-            "id": "I467",
+            "id": "I511",
             "type": "parent"
           }
         ],
@@ -28026,7 +28078,7 @@
         }
       ],
       "story": null,
-      "bio": "Wendy Jane Finifter was born on October 28, 1962, the daughter of Irvin Leonard \"Irv\" Finifter and Rachel (Berger) Finifter. She lived in Phoenix, Maryland, at the time of her father's death in 2009. She died on April 12, 2014, at age 51, and is buried at Oheb Shalom Memorial Park in Reisterstown, Maryland."
+      "bio": "Wendy Jane Finifter was born on October 28, 1962, the daughter of Irvin Leonard \"Irv\" Finifter and Edith Finifter. She lived in Phoenix, Maryland, at the time of her father's death in 2009. She died on April 12, 2014, at age 51, and is buried at Oheb Shalom Memorial Park in Reisterstown, Maryland."
     },
     {
       "id": "I472",
@@ -28263,6 +28315,2224 @@
       ],
       "story": null,
       "bio": null
+    },
+    {
+      "id": "I477",
+      "name": "Harriet Rae (Baker) Estis",
+      "middleName": null,
+      "relationship": "Sister of Myra Irene (Baker) Lampe Grossman; daughter of Abe and Sarah Baker; great-aunt of Sammy",
+      "generation": 4,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "d. 14 Apr 2014",
+        "birth": null,
+        "death": "14 APR 2014"
+      },
+      "places": {
+        "display": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA",
+        "birth": null,
+        "death": null,
+        "burial": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I46",
+            "type": "parent"
+          },
+          {
+            "id": "I47",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I494",
+            "type": "parent"
+          },
+          {
+            "id": "I496",
+            "type": "parent"
+          },
+          {
+            "id": "I495",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I493",
+            "family": "F195",
+            "order": 1,
+            "marriage": {
+              "date": "1952",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I19",
+          "I478"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Death notice of Harriet Rae Baker Estis, Find a Grave #128242807",
+          "url": "https://www.findagrave.com/memorial/128242807/harriet-rae-estis"
+        },
+        {
+          "label": "Obituary of Leonard Estis, Find a Grave #204110644",
+          "url": "https://www.findagrave.com/memorial/204110644/leonard-estis"
+        },
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": "Harriet Rae Baker was the daughter of Abraham B. 'Abe' Baker and Sarah R. Garonsky, and the sister of Myra and Gilbert Baker. In 1952 she married Leonard Estis after the two were introduced on a blind date. They lived in Baltimore and had three children, Kevin, Linda, and Ava. Harriet died on April 14, 2014, and is buried at Arlington Chizuk Amuno Cemetery in Baltimore."
+    },
+    {
+      "id": "I478",
+      "name": "Gilbert Jerome \"Gil\" Baker",
+      "middleName": null,
+      "relationship": "Brother of Myra Irene (Baker) Lampe Grossman; son of Abe and Sarah Baker; great-uncle of Sammy",
+      "generation": 4,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "16 Dec 1934 to 26 Oct 2024",
+        "birth": "16 DEC 1934",
+        "death": "26 OCT 2024"
+      },
+      "places": {
+        "display": "Baltimore, Maryland, USA; Houston, Texas, USA; Beth Jacob Cemetery, Houston, Texas, USA",
+        "birth": "Baltimore, Maryland, USA",
+        "death": "Houston, Texas, USA",
+        "burial": "Beth Jacob Cemetery, Houston, Texas, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I46",
+            "type": "parent"
+          },
+          {
+            "id": "I47",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I480",
+            "type": "parent"
+          },
+          {
+            "id": "I481",
+            "type": "parent"
+          },
+          {
+            "id": "I482",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I479",
+            "family": "F191",
+            "order": 1,
+            "marriage": {
+              "date": "1956",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I19",
+          "I477"
+        ],
+        "other": [
+          {
+            "id": "I490",
+            "type": "grandchild"
+          }
+        ],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Find a Grave #275991735, Gilbert Jerome Baker",
+          "url": "https://www.findagrave.com/memorial/275991735/gilbert-jerome-baker"
+        }
+      ],
+      "story": null,
+      "bio": "Gilbert Jerome \"Gil\" Baker was born on December 16, 1934, in Baltimore, Maryland, the youngest child of Abraham B. 'Abe' Baker and Sarah R. Garonsky, after his sisters Myra and Harriet. He graduated from Baltimore City College and worked for Comfort Springs Mattress Company, which sent him to Houston in 1954. There he met Golda Geller on a blind date, and they married in 1956. In 1957 he joined Pacific Mutual Life Insurance Company and later managed its Houston agency; in 1969 he and Art Kraus founded Associates in Financial Planning, later The AFP Group. Gil and Golda had three daughters, Karen, Ann, and Marcie. They helped save Camp Young Judaea Texas and founded The Baker Woods near Kiryat Shemona, Israel. Gil died on October 26, 2024, in Houston and is buried beside Golda at Beth Jacob Cemetery."
+    },
+    {
+      "id": "I479",
+      "name": "Golda Claire (Geller) Baker",
+      "middleName": null,
+      "relationship": "Wife of Gilbert Jerome \"Gil\" Baker",
+      "generation": 4,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "18 Jul 1933 to Jun 2017",
+        "birth": "18 JUL 1933",
+        "death": "JUN 2017"
+      },
+      "places": {
+        "display": "Houston, Texas, USA; Beth Jacob Cemetery, Houston, Texas, USA",
+        "birth": "Houston, Texas, USA",
+        "death": "Houston, Texas, USA",
+        "burial": "Beth Jacob Cemetery, Houston, Texas, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I491",
+            "type": "parent"
+          },
+          {
+            "id": "I492",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I480",
+            "type": "parent"
+          },
+          {
+            "id": "I481",
+            "type": "parent"
+          },
+          {
+            "id": "I482",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I478",
+            "family": "F191",
+            "order": 1,
+            "marriage": {
+              "date": "1956",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [
+          {
+            "id": "I490",
+            "type": "grandchild"
+          }
+        ],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        },
+        {
+          "label": "Find a Grave #180432982, Golda Claire Geller Baker",
+          "url": "https://www.findagrave.com/memorial/180432982/golda-claire-baker"
+        }
+      ],
+      "story": null,
+      "bio": "Golda Claire Geller was born on July 18, 1933, in Houston, Texas, the daughter of Abram L. Geller and Libby Yellen Geller. She attended the University of Texas and graduated in education from the University of Houston. She created the secular curriculum and was the first first-grade teacher when Congregation Beth Yeshurun expanded its preschool into elementary years. She married Gilbert Jerome Baker in 1956, and they raised three daughters, Karen, Ann, and Marcie. Golda was the financial manager of The AFP Group and a leader in Houston Hadassah and Camp Young Judaea Texas. She died in June 2017 and is buried at Beth Jacob Cemetery in Houston."
+    },
+    {
+      "id": "I480",
+      "name": "Karen Leba Baker",
+      "middleName": null,
+      "relationship": "Daughter of Gilbert Jerome \"Gil\" Baker and Golda Claire (Geller) Baker; first cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I478",
+            "type": "parent"
+          },
+          {
+            "id": "I479",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I481",
+          "I482"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I481",
+      "name": "Ann (Baker) Ronn",
+      "middleName": null,
+      "relationship": "Daughter of Gilbert Jerome \"Gil\" Baker and Golda Claire (Geller) Baker; first cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I478",
+            "type": "parent"
+          },
+          {
+            "id": "I479",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I485",
+            "type": "parent"
+          },
+          {
+            "id": "I486",
+            "type": "parent"
+          },
+          {
+            "id": "I487",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I483",
+            "family": "F192",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I480",
+          "I482"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        },
+        {
+          "label": "Ann Baker Ronn honored with NAIFA Houston Hall of Fame Award, Jewish Herald-Voice, 2022",
+          "url": "https://jhvonline.com/continuing-a-family-legacy-ann-baker-ronn-honored-with-naifa-houston-hall-p31249-108.htm"
+        }
+      ],
+      "story": null,
+      "bio": "Ann Baker Ronn works in the family insurance and financial services business in Houston, following her father, Gilbert Baker, and her maternal grandfather, Abram L. Geller. She received NAIFA Houston's John N. Neighbors Award in 2014 and its Hall of Fame Award in 2022."
+    },
+    {
+      "id": "I482",
+      "name": "Marcie (Baker) Turrin",
+      "middleName": null,
+      "relationship": "Daughter of Gilbert Jerome \"Gil\" Baker and Golda Claire (Geller) Baker; first cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I478",
+            "type": "parent"
+          },
+          {
+            "id": "I479",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I488",
+            "type": "parent"
+          },
+          {
+            "id": "I489",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I484",
+            "family": "F193",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I480",
+          "I481"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I483",
+      "name": "David Ronn",
+      "middleName": null,
+      "relationship": "Husband of Ann (Baker) Ronn",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I485",
+            "type": "parent"
+          },
+          {
+            "id": "I486",
+            "type": "parent"
+          },
+          {
+            "id": "I487",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I481",
+            "family": "F192",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I484",
+      "name": "Peter Turrin",
+      "middleName": null,
+      "relationship": "Husband of Marcie (Baker) Turrin",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I488",
+            "type": "parent"
+          },
+          {
+            "id": "I489",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I482",
+            "family": "F193",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I485",
+      "name": "Gabrielle",
+      "middleName": null,
+      "relationship": "Child of Ann (Baker) Ronn and David Ronn; grandchild of Gilbert Jerome \"Gil\" Baker",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I481",
+            "type": "parent"
+          },
+          {
+            "id": "I483",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I486",
+          "I487"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I486",
+      "name": "Netanya",
+      "middleName": null,
+      "relationship": "Child of Ann (Baker) Ronn and David Ronn; grandchild of Gilbert Jerome \"Gil\" Baker",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I481",
+            "type": "parent"
+          },
+          {
+            "id": "I483",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I485",
+          "I487"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I487",
+      "name": "Ahava",
+      "middleName": null,
+      "relationship": "Child of Ann (Baker) Ronn and David Ronn; grandchild of Gilbert Jerome \"Gil\" Baker",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I481",
+            "type": "parent"
+          },
+          {
+            "id": "I483",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I485",
+          "I486"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I488",
+      "name": "Bryan",
+      "middleName": null,
+      "relationship": "Child of Marcie (Baker) Turrin and Peter Turrin; grandchild of Gilbert Jerome \"Gil\" Baker",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I482",
+            "type": "parent"
+          },
+          {
+            "id": "I484",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I489"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I489",
+      "name": "Lev",
+      "middleName": null,
+      "relationship": "Child of Marcie (Baker) Turrin and Peter Turrin; grandchild of Gilbert Jerome \"Gil\" Baker",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I482",
+            "type": "parent"
+          },
+          {
+            "id": "I484",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I488"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I490",
+      "name": "Avi",
+      "middleName": null,
+      "relationship": "Grandchild of Gilbert Jerome \"Gil\" Baker and Golda Claire (Geller) Baker",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [],
+        "siblings": [],
+        "other": [
+          {
+            "id": "I478",
+            "type": "grandfather"
+          },
+          {
+            "id": "I479",
+            "type": "grandmother"
+          }
+        ],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        },
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I491",
+      "name": "Abram L. Geller",
+      "middleName": null,
+      "relationship": "Father of Golda Claire (Geller) Baker",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I479",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I492",
+            "family": "F194",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        },
+        {
+          "label": "Ann Baker Ronn honored with NAIFA Houston Hall of Fame Award, Jewish Herald-Voice, 2022",
+          "url": "https://jhvonline.com/continuing-a-family-legacy-ann-baker-ronn-honored-with-naifa-houston-hall-p31249-108.htm"
+        }
+      ],
+      "story": null,
+      "bio": "Abram L. Geller was a Houston insurance agent who began his career in 1928 and joined Pacific Mutual Life Insurance Company. He and his wife, Libby Yellen Geller, were founding members of Congregation Beth Jacob and the parents of Golda Claire (Geller) Baker. In 1957 he invited his son-in-law Gilbert Baker to join Pacific Mutual."
+    },
+    {
+      "id": "I492",
+      "name": "Libby (Yellen) Geller",
+      "middleName": null,
+      "relationship": "Mother of Golda Claire (Geller) Baker",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I479",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I491",
+            "family": "F194",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Golda Geller Baker, Jewish Herald-Voice, 22 Jun 2017",
+          "url": "https://jhvonline.com/golda-geller-baker-p22878-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I493",
+      "name": "Leonard Estis",
+      "middleName": null,
+      "relationship": "Husband of Harriet Rae (Baker) Estis",
+      "generation": 4,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "20 Jul 1930 to 24 Oct 2019",
+        "birth": "20 JUL 1930",
+        "death": "24 OCT 2019"
+      },
+      "places": {
+        "display": "Philadelphia County, Pennsylvania, USA; Baltimore County, Maryland, USA; Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA",
+        "birth": "Philadelphia County, Pennsylvania, USA",
+        "death": "Baltimore County, Maryland, USA",
+        "burial": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I494",
+            "type": "parent"
+          },
+          {
+            "id": "I496",
+            "type": "parent"
+          },
+          {
+            "id": "I495",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I477",
+            "family": "F195",
+            "order": 1,
+            "marriage": {
+              "date": "1952",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Leonard Estis, Find a Grave #204110644",
+          "url": "https://www.findagrave.com/memorial/204110644/leonard-estis"
+        },
+        {
+          "label": "Death notice of Harriet Rae Baker Estis, Find a Grave #128242807",
+          "url": "https://www.findagrave.com/memorial/128242807/harriet-rae-estis"
+        }
+      ],
+      "story": null,
+      "bio": "Leonard Estis was born on July 20, 1930, in Philadelphia, the son of Reuben and Anna Estis. He served in the U.S. Navy, training in sonar and serving on a minesweeper, and was honorably discharged in 1954. He married Harriet Baker in 1952, and they raised three children in Baltimore. A heraldic engraver, he founded Heraldic Artisans and worked for 55 years, including an engraving commissioned for George H. W. Bush. He died on October 24, 2019, in Baltimore County and is buried at Arlington Chizuk Amuno Cemetery in Baltimore."
+    },
+    {
+      "id": "I494",
+      "name": "Kevin Michael \"Gus\" Estis",
+      "middleName": null,
+      "relationship": "Son of Harriet Rae (Baker) Estis and Leonard Estis; first cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "23 Jul 1956 to Mar 2023",
+        "birth": "23 JUL 1956",
+        "death": "MAR 2023"
+      },
+      "places": {
+        "display": "Maryland, USA; Donated to Medical Science",
+        "birth": null,
+        "death": "Maryland, USA",
+        "burial": "Donated to Medical Science"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I493",
+            "type": "parent"
+          },
+          {
+            "id": "I477",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I496",
+          "I495"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Death notice of Harriet Rae Baker Estis, Find a Grave #128242807",
+          "url": "https://www.findagrave.com/memorial/128242807/harriet-rae-estis"
+        },
+        {
+          "label": "Obituary of Leonard Estis, Find a Grave #204110644",
+          "url": "https://www.findagrave.com/memorial/204110644/leonard-estis"
+        },
+        {
+          "label": "Find a Grave #271350116, Kevin Michael Estis",
+          "url": "https://www.findagrave.com/memorial/271350116/kevin-michael-estis"
+        },
+        {
+          "label": "Obituary of Gilbert Jerome Baker, Jewish Herald-Voice, 31 Oct 2024",
+          "url": "https://jhvonline.com/gilbert-jerome-baker-p34121-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": "Kevin Michael Estis, also known as Kevin Baker and nicknamed Gus, was born on July 23, 1956, the son of Leonard Estis and Harriet Rae (Baker) Estis. His siblings were Linda and Ava. He died in March 2023 in Maryland, at age 66."
+    },
+    {
+      "id": "I495",
+      "name": "Ava (Baker) Liss",
+      "middleName": null,
+      "relationship": "Daughter of Harriet Rae (Baker) Estis and Leonard Estis; first cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I493",
+            "type": "parent"
+          },
+          {
+            "id": "I477",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I497",
+            "family": "F196",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I494",
+          "I496"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Death notice of Harriet Rae Baker Estis, Find a Grave #128242807",
+          "url": "https://www.findagrave.com/memorial/128242807/harriet-rae-estis"
+        },
+        {
+          "label": "Obituary of Leonard Estis, Find a Grave #204110644",
+          "url": "https://www.findagrave.com/memorial/204110644/leonard-estis"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I496",
+      "name": "Linda Elaine Estis",
+      "middleName": null,
+      "relationship": "Daughter of Harriet Rae (Baker) Estis and Leonard Estis; first cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I493",
+            "type": "parent"
+          },
+          {
+            "id": "I477",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I494",
+          "I495"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Death notice of Harriet Rae Baker Estis, Find a Grave #128242807",
+          "url": "https://www.findagrave.com/memorial/128242807/harriet-rae-estis"
+        },
+        {
+          "label": "Obituary of Leonard Estis, Find a Grave #204110644",
+          "url": "https://www.findagrave.com/memorial/204110644/leonard-estis"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I497",
+      "name": "Ira Liss",
+      "middleName": null,
+      "relationship": "Husband of Ava (Baker) Liss",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I495",
+            "family": "F196",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Death notice of Harriet Rae Baker Estis, Find a Grave #128242807",
+          "url": "https://www.findagrave.com/memorial/128242807/harriet-rae-estis"
+        },
+        {
+          "label": "Obituary of Leonard Estis, Find a Grave #204110644",
+          "url": "https://www.findagrave.com/memorial/204110644/leonard-estis"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I498",
+      "name": "Helen (Garonsky) Levin",
+      "middleName": null,
+      "relationship": "Sister of Sarah R. (Garonsky / Garron) Baker; great-grandaunt of Sammy",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I500",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I499",
+            "family": "F197",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I47"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": "Helen Garonsky was a sister of Sarah R. (Garonsky / Garron) Baker. She married Samuel Levin, and they had a son, Gary Stephen Levin. She and Samuel both died before Gary's death in August 2022."
+    },
+    {
+      "id": "I499",
+      "name": "Samuel Levin",
+      "middleName": null,
+      "relationship": "Husband of Helen (Garonsky) Levin",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I500",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I498",
+            "family": "F197",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": "Samuel Levin married Helen Garonsky, and they had a son, Gary Stephen Levin, born in Baltimore in 1938. He died before Gary's death in August 2022."
+    },
+    {
+      "id": "I500",
+      "name": "Gary Stephen Levin",
+      "middleName": null,
+      "relationship": "Son of Helen (Garonsky) Levin and Samuel Levin; first cousin of Sammy's grandmother Myra",
+      "generation": 4,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "23 Sep 1938 to 28 Aug 2022",
+        "birth": "23 SEP 1938",
+        "death": "28 AUG 2022"
+      },
+      "places": {
+        "display": "Baltimore, Maryland, USA; Baltimore County, Maryland, USA; United Hebrew Cemetery, Halethorpe, Baltimore County, Maryland, USA",
+        "birth": "Baltimore, Maryland, USA",
+        "death": "Baltimore County, Maryland, USA",
+        "burial": "United Hebrew Cemetery, Halethorpe, Baltimore County, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I499",
+            "type": "parent"
+          },
+          {
+            "id": "I498",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I502",
+            "type": "parent"
+          },
+          {
+            "id": "I503",
+            "type": "parent"
+          },
+          {
+            "id": "I504",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I501",
+            "family": "F198",
+            "order": 1,
+            "marriage": {
+              "date": "1 JUN 1958",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        },
+        {
+          "label": "Find a Grave #243117367, Gary Stephen Levin",
+          "url": "https://www.findagrave.com/memorial/243117367/gary-stephen-levin"
+        }
+      ],
+      "story": null,
+      "bio": "Gary Stephen Levin was born on September 23, 1938, in Baltimore, Maryland, the son of Samuel Levin and Helen (Garonsky) Levin. He met Gloria on a blind date when they were both 17, and they married on June 1, 1958. They had three children, Jeffrey, Leslie, and Cindy. Gary died on August 28, 2022, in Baltimore County and is buried at United Hebrew Cemetery in Halethorpe, Maryland."
+    },
+    {
+      "id": "I501",
+      "name": "Gloria R. Levin",
+      "middleName": null,
+      "relationship": "Wife of Gary Stephen Levin",
+      "generation": 4,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "29 Mar 1938 to 11 Jan 2003",
+        "birth": "29 MAR 1938",
+        "death": "11 JAN 2003"
+      },
+      "places": {
+        "display": "United Hebrew Cemetery, Halethorpe, Baltimore County, Maryland, USA",
+        "birth": null,
+        "death": null,
+        "burial": "United Hebrew Cemetery, Halethorpe, Baltimore County, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I502",
+            "type": "parent"
+          },
+          {
+            "id": "I503",
+            "type": "parent"
+          },
+          {
+            "id": "I504",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I500",
+            "family": "F198",
+            "order": 1,
+            "marriage": {
+              "date": "1 JUN 1958",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        },
+        {
+          "label": "Find a Grave #243117367, Gary Stephen Levin",
+          "url": "https://www.findagrave.com/memorial/243117367/gary-stephen-levin"
+        },
+        {
+          "label": "Find a Grave search listing for Gloria R. Levin, 1938-2003",
+          "url": "https://www.findagrave.com/memorial/search?firstname=Gloria&lastname=Levin&birthyear=1938&deathyear=2003"
+        }
+      ],
+      "story": null,
+      "bio": "Gloria R. Levin was born on March 29, 1938. She married Gary Stephen Levin on June 1, 1958, and they had three children, Jeffrey, Leslie, and Cindy. She died on January 11, 2003, and is buried at United Hebrew Cemetery in Halethorpe, Maryland."
+    },
+    {
+      "id": "I502",
+      "name": "Jeffrey Levin",
+      "middleName": null,
+      "relationship": "Son of Gary Stephen Levin and Gloria R. Levin; second cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I500",
+            "type": "parent"
+          },
+          {
+            "id": "I501",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I503",
+          "I504"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I503",
+      "name": "Leslie (Levin) Ohayon",
+      "middleName": null,
+      "relationship": "Daughter of Gary Stephen Levin and Gloria R. Levin; second cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I500",
+            "type": "parent"
+          },
+          {
+            "id": "I501",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I508",
+            "type": "parent"
+          },
+          {
+            "id": "I509",
+            "type": "parent"
+          },
+          {
+            "id": "I510",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I507",
+            "family": "F200",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I502",
+          "I504"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I504",
+      "name": "Cindy (Levin) Moulton",
+      "middleName": null,
+      "relationship": "Daughter of Gary Stephen Levin and Gloria R. Levin; second cousin of Sammy's father",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I500",
+            "type": "parent"
+          },
+          {
+            "id": "I501",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I505",
+            "type": "parent"
+          },
+          {
+            "id": "I506",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [
+          "I502",
+          "I503"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I505",
+      "name": "John",
+      "middleName": null,
+      "relationship": "Son of Cindy (Levin) Moulton",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I504",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I506"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I506",
+      "name": "Sammy",
+      "middleName": null,
+      "relationship": "Son of Cindy (Levin) Moulton",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I504",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I505"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I507",
+      "name": "Albert Ohayon",
+      "middleName": null,
+      "relationship": "Husband of Leslie (Levin) Ohayon",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I508",
+            "type": "parent"
+          },
+          {
+            "id": "I509",
+            "type": "parent"
+          },
+          {
+            "id": "I510",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I503",
+            "family": "F200",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I508",
+      "name": "Adam",
+      "middleName": null,
+      "relationship": "Child of Leslie (Levin) Ohayon and Albert Ohayon; grandchild of Gary Stephen Levin",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I503",
+            "type": "parent"
+          },
+          {
+            "id": "I507",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I509",
+          "I510"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I509",
+      "name": "Sarrah",
+      "middleName": null,
+      "relationship": "Child of Leslie (Levin) Ohayon and Albert Ohayon; grandchild of Gary Stephen Levin",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I503",
+            "type": "parent"
+          },
+          {
+            "id": "I507",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I508",
+          "I510"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I510",
+      "name": "Karen",
+      "middleName": null,
+      "relationship": "Child of Leslie (Levin) Ohayon and Albert Ohayon; grandchild of Gary Stephen Levin",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Baker / Garonsky",
+      "sex": "U",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I503",
+            "type": "parent"
+          },
+          {
+            "id": "I507",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I508",
+          "I509"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Obituary of Gary Stephen Levin, 2022",
+          "url": "https://funeralinnovations.com/obituaries/view/648406/2"
+        }
+      ],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I511",
+      "name": "Edith Finifter",
+      "middleName": null,
+      "relationship": "Wife of Irvin Leonard \"Irv\" Finifter and mother of his children",
+      "generation": 4,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I468",
+            "type": "parent"
+          },
+          {
+            "id": "I469",
+            "type": "parent"
+          },
+          {
+            "id": "I470",
+            "type": "parent"
+          },
+          {
+            "id": "I471",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I466",
+            "family": "F188",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null,
+      "bio": null
+    },
+    {
+      "id": "I512",
+      "name": "Steven Gurney",
+      "middleName": null,
+      "relationship": "Adopted son of Rose (Finifter) Gurney; first cousin of Sammy's mother",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I277",
+            "type": "adoptive"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [],
+      "story": null,
+      "bio": null
     }
   ],
   "families": [
@@ -28443,6 +30713,14 @@
       "children": [
         {
           "id": "I19",
+          "type": "parent"
+        },
+        {
+          "id": "I477",
+          "type": "parent"
+        },
+        {
+          "id": "I478",
           "type": "parent"
         }
       ],
@@ -31062,18 +33340,14 @@
         "I466",
         "I467"
       ],
-      "children": [
-        {
-          "id": "I471",
-          "type": "parent"
-        }
-      ],
+      "children": [],
       "marriage": null
     },
     {
       "id": "F188",
       "partners": [
-        "I466"
+        "I466",
+        "I511"
       ],
       "children": [
         {
@@ -31086,6 +33360,10 @@
         },
         {
           "id": "I470",
+          "type": "parent"
+        },
+        {
+          "id": "I471",
           "type": "parent"
         }
       ],
@@ -31107,6 +33385,213 @@
         "I473"
       ],
       "children": [],
+      "marriage": null
+    },
+    {
+      "id": "F191",
+      "partners": [
+        "I478",
+        "I479"
+      ],
+      "children": [
+        {
+          "id": "I480",
+          "type": "parent"
+        },
+        {
+          "id": "I481",
+          "type": "parent"
+        },
+        {
+          "id": "I482",
+          "type": "parent"
+        }
+      ],
+      "marriage": {
+        "date": "1956",
+        "place": null,
+        "note": null
+      }
+    },
+    {
+      "id": "F192",
+      "partners": [
+        "I481",
+        "I483"
+      ],
+      "children": [
+        {
+          "id": "I485",
+          "type": "parent"
+        },
+        {
+          "id": "I486",
+          "type": "parent"
+        },
+        {
+          "id": "I487",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F193",
+      "partners": [
+        "I482",
+        "I484"
+      ],
+      "children": [
+        {
+          "id": "I488",
+          "type": "parent"
+        },
+        {
+          "id": "I489",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F194",
+      "partners": [
+        "I491",
+        "I492"
+      ],
+      "children": [
+        {
+          "id": "I479",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F195",
+      "partners": [
+        "I493",
+        "I477"
+      ],
+      "children": [
+        {
+          "id": "I494",
+          "type": "parent"
+        },
+        {
+          "id": "I496",
+          "type": "parent"
+        },
+        {
+          "id": "I495",
+          "type": "parent"
+        }
+      ],
+      "marriage": {
+        "date": "1952",
+        "place": null,
+        "note": null
+      }
+    },
+    {
+      "id": "F196",
+      "partners": [
+        "I495",
+        "I497"
+      ],
+      "children": [],
+      "marriage": null
+    },
+    {
+      "id": "F197",
+      "partners": [
+        "I499",
+        "I498"
+      ],
+      "children": [
+        {
+          "id": "I500",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F198",
+      "partners": [
+        "I500",
+        "I501"
+      ],
+      "children": [
+        {
+          "id": "I502",
+          "type": "parent"
+        },
+        {
+          "id": "I503",
+          "type": "parent"
+        },
+        {
+          "id": "I504",
+          "type": "parent"
+        }
+      ],
+      "marriage": {
+        "date": "1 JUN 1958",
+        "place": null,
+        "note": null
+      }
+    },
+    {
+      "id": "F199",
+      "partners": [
+        "I504"
+      ],
+      "children": [
+        {
+          "id": "I505",
+          "type": "parent"
+        },
+        {
+          "id": "I506",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F200",
+      "partners": [
+        "I503",
+        "I507"
+      ],
+      "children": [
+        {
+          "id": "I508",
+          "type": "parent"
+        },
+        {
+          "id": "I509",
+          "type": "parent"
+        },
+        {
+          "id": "I510",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F201",
+      "partners": [
+        "I277"
+      ],
+      "children": [
+        {
+          "id": "I512",
+          "type": "adoptive"
+        }
+      ],
       "marriage": null
     }
   ]

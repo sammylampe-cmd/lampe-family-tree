@@ -306,6 +306,7 @@ export function normalizeTree(raw: RawTree): FamilyData {
       parentIds: person.relationships.parents.map((parent) => parent.id),
       parentLinks: person.relationships.parents.map((parent) => ({ id: parent.id, type: parent.type })),
       childIds: person.relationships.children.map((child) => child.id),
+      childLinks: person.relationships.children.map((child) => ({ id: child.id, type: child.type })),
       spouseIds: person.relationships.spouses.map((spouse) => spouse.id),
       spouseLinks: person.relationships.spouses.map((spouse) => ({
         id: spouse.id,

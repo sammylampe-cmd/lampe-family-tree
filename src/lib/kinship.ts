@@ -97,7 +97,7 @@ function sharedParentCount(a: Person, b: Person) {
 }
 
 function bloodLabel(a: Person, b: Person, depthA: number, depthB: number, adoptive: boolean) {
-  const prefix = adoptive ? "adoptive " : "";
+  const prefix = !adoptive ? "" : depthA === 0 ? "adopted " : "adoptive ";
   if (depthA === 0) return `${prefix}${ancestorWord(depthB, b.sex, "down")}`.trim();
   if (depthB === 0) return `${prefix}${ancestorWord(depthA, b.sex, "up")}`.trim();
   if (depthA === 1 && depthB === 1) {
@@ -161,12 +161,13 @@ function spouseLabel(person: Person) {
 }
 
 function inLawLabel(from: Person, to: Person, blood: KinshipResult, spouse: Person) {
-  if (blood.label === "father" || blood.label === "mother" || blood.label === "parent" || blood.label === "adoptive father" || blood.label === "adoptive mother" || blood.label === "adoptive parent") {
-    const adoptive = blood.label.startsWith("adoptive ") ? "adoptive " : "";
+  const plain = blood.label.replace(/^(adopted|adoptive) /, "");
+  const adoptive = plain === blood.label ? "" : blood.label.startsWith("adopted ") ? "adopted " : "adoptive ";
+  if (plain === "father" || plain === "mother" || plain === "parent") {
     return `${adoptive}${to.sex === "F" ? "mother-in-law" : to.sex === "M" ? "father-in-law" : "parent-in-law"}`;
   }
-  if (blood.label === "son" || blood.label === "daughter" || blood.label === "child") {
-    return to.sex === "F" ? "daughter-in-law" : to.sex === "M" ? "son-in-law" : "child-in-law";
+  if (plain === "son" || plain === "daughter" || plain === "child") {
+    return `${adoptive}${to.sex === "F" ? "daughter-in-law" : to.sex === "M" ? "son-in-law" : "child-in-law"}`;
   }
   if (blood.label === "brother" || blood.label === "sister" || blood.label === "sibling" || blood.label.startsWith("half-")) {
     return to.sex === "F" ? "sister-in-law" : to.sex === "M" ? "brother-in-law" : "sibling-in-law";

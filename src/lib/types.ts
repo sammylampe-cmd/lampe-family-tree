@@ -20,6 +20,11 @@ export type ParentLink = {
   type: string;
 };
 
+export type ChildLink = {
+  id: string;
+  type: string;
+};
+
 export type SpouseLink = {
   id: string;
   type: string;
@@ -61,6 +66,7 @@ export type Person = {
   parentIds: string[];
   parentLinks: ParentLink[];
   childIds: string[];
+  childLinks: ChildLink[];
   spouseIds: string[];
   spouseLinks: SpouseLink[];
   siblingIds: string[];

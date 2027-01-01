@@ -155,9 +155,18 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }
             : "Spouse";
     relations.push({ label, person: rel });
   }
-  for (const id of person.childIds) {
-    const rel = people.get(id);
-    if (rel) relations.push({ label: "Child", person: rel });
+  for (const link of person.childLinks) {
+    const rel = people.get(link.id);
+    if (!rel) continue;
+    const label =
+      link.type === "adoptive"
+        ? rel.sex === "M"
+          ? "Adopted son"
+          : rel.sex === "F"
+            ? "Adopted daughter"
+            : "Adopted child"
+        : "Child";
+    relations.push({ label, person: rel });
   }
   for (const id of person.siblingIds) {
     const rel = people.get(id);
