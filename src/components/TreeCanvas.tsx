@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "./Avatar";
 import { LocateIcon } from "./Icons";
 import { prefersReducedMotion } from "@/lib/haptics";
-import { focusPoint, layoutTree, NODE_H, NODE_W } from "@/lib/layout";
+import { focusPoint, layoutTree, NODE_H } from "@/lib/layout";
 import type { FamilyData, FilterId, Person } from "@/lib/types";
 
 type Props = {
