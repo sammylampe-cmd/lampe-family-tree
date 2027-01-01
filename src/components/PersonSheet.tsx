@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Avatar, canShowPhotos } from "./Avatar";
 import { BASE_PATH } from "@/lib/base-path";
 import { PhotoGallery } from "./PhotoGallery";
@@ -67,7 +67,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
     return Math.max(0, sheet.offsetHeight - medium);
   }
 
-  function applyOffset(next: number) {
+  const applyOffset = useCallback((next: number) => {
     offset.current = next;
     const sheet = sheetRef.current;
     if (!sheet) return;
@@ -78,12 +78,12 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
       const travel = Math.max(sheet.offsetHeight, 1);
       backdrop.style.opacity = String(Math.max(0, 1 - Math.max(0, next) / travel));
     }
-  }
+  }, []);
 
-  function settle(to: number, velocity: number, done?: () => void) {
+  const settle = useCallback((to: number, velocity: number, done?: () => void) => {
     stopSpring.current?.();
     stopSpring.current = springTo(offset.current, to, velocity, applyOffset, done);
-  }
+  }, [applyOffset]);
 
   useLayoutEffect(() => {
     const sheet = sheetRef.current;
@@ -126,6 +126,17 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
   }, [person.id]);
 
   useEffect(() => () => stopSpring.current?.(), []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      settle(sheetRef.current?.offsetHeight ?? window.innerHeight, 0, onClose);
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose, settle]);
 
   const relations: { label: string; person: Person }[] = [];
   for (const link of person.parentLinks) {
@@ -214,7 +225,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
     const dismissAt = (sheet?.offsetHeight ?? 640) * 0.92;
     const projected = offset.current + velocity * 0.18;
 
-    if (velocity > 1100 || projected > dismissAt || (detentRef.current === "medium" && (dy > 120 || velocity > 700))) {
+    if (velocity > 900 || dy > 120 || projected > dismissAt || (detentRef.current === "medium" && (dy > 72 || velocity > 640))) {
       settle(sheet?.offsetHeight ?? window.innerHeight, velocity, onClose);
       return;
     }
@@ -249,14 +260,24 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
         aria-modal="true"
         aria-labelledby="person-name"
       >
-        <div
-          className="grabber-hit"
-          onPointerDown={onGrabPointerDown}
-          onPointerMove={onGrabPointerMove}
-          onPointerUp={onGrabPointerUp}
-          onPointerCancel={onGrabPointerUp}
-        >
-          <div className="grabber" />
+        <div className="sheet-top">
+          <div
+            className="grabber-hit"
+            onPointerDown={onGrabPointerDown}
+            onPointerMove={onGrabPointerMove}
+            onPointerUp={onGrabPointerUp}
+            onPointerCancel={onGrabPointerUp}
+          >
+            <div className="grabber" />
+          </div>
+          <button
+            type="button"
+            className="sheet-close"
+            aria-label="Close"
+            onClick={() => settle(sheetRef.current?.offsetHeight ?? window.innerHeight, 0, onClose)}
+          >
+            ×
+          </button>
         </div>
         <div className="sheet-hero">
           <Avatar person={person} large />

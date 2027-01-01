@@ -295,18 +295,38 @@ button { -webkit-tap-highlight-color: transparent; }
   -webkit-backdrop-filter: blur(28px) saturate(190%);
   touch-action: none;
 }
+.focus-peek-top {
+  position: relative;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .focus-peek-grabber {
   width: 36px;
   height: 5px;
-  margin: 2px auto 8px;
   border-radius: 99px;
   background: rgba(60, 60, 67, 0.3);
+}
+.focus-peek-close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(60, 60, 67, 0.08);
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
 }
 .focus-peek-controls {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 8px;
 }
+.focus-peek-controls.solo { grid-template-columns: 1fr; }
 .focus-peek-controls .focus-chip { width: 100%; }
 .focus-peek-person {
   display: flex;
@@ -609,8 +629,20 @@ button { -webkit-tap-highlight-color: transparent; }
   bottom: 14px;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
   z-index: 5;
+}
+.details-pill {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  font-weight: 650;
 }
 .float-tools .icon-btn {
   background: var(--bg-elev);
@@ -684,13 +716,30 @@ button { -webkit-tap-highlight-color: transparent; }
   from { opacity: 0; }
   to { opacity: 1; }
 }
-.grabber-hit {
+.sheet-top {
   position: sticky;
   top: 0;
-  z-index: 2;
-  padding: 8px 0 6px;
+  z-index: 3;
+  min-height: 44px;
   background: color-mix(in srgb, var(--bg) 88%, var(--card));
+}
+.grabber-hit {
+  min-height: 44px;
+  padding: 16px 52px 10px;
   touch-action: none;
+}
+.sheet-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(60, 60, 67, 0.08);
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
 }
 .grabber {
   width: 36px;

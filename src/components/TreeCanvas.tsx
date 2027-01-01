@@ -89,8 +89,11 @@ export function TreeCanvas({
   );
   const peopleById = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
   const [detailsHint, setDetailsHint] = useState(false);
+  const [peekOpen, setPeekOpen] = useState(true);
   const hintPending = useRef(false);
   const focusedPerson = familyFocusId ? peopleById.get(familyFocusId) ?? null : null;
+  const previousFocusId = focusTrail.length > 1 ? focusTrail[focusTrail.length - 2] : null;
+  const previousPerson = previousFocusId ? peopleById.get(previousFocusId) ?? null : null;
 
   const openFocusedDetails = () => {
     if (!focusedPerson) return;
@@ -269,12 +272,27 @@ export function TreeCanvas({
   }, [familyFocusId]);
 
   useEffect(() => {
+    setPeekOpen(true);
+  }, [familyFocusId]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || document.querySelector(".sheet")) return;
+      if (!familyFocusId) return;
+      if (peekOpen) setPeekOpen(false);
+      else onShowEveryone();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [familyFocusId, peekOpen, onShowEveryone]);
+
+  useEffect(() => {
     if (familyFocusId) fitFocus();
     else if (expandAll) fitAll();
     else centerOn(null);
-    // Recenter when the filter, expanded layout, or family focus changes.
+    // Recenter when the filter, expanded layout, family focus, or peek card changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, expandAll, layout.canvasW, layout.canvasH, familyFocusId, includeRing]);
+  }, [filter, expandAll, layout.canvasW, layout.canvasH, familyFocusId, includeRing, peekOpen]);
 
   useEffect(() => {
     if (familyFocusId) return;
@@ -422,7 +440,13 @@ export function TreeCanvas({
     if (pointers.current.size === 0) {
       lastPan.current = null;
       if (moved.current) startInertia();
-      else commitView(viewRef.current);
+      else {
+        commitView(viewRef.current);
+        const target = event.target as HTMLElement | null;
+        if (familyFocusId && peekOpen && target && !target.closest(".person-slot, .float-tools, button")) {
+          setPeekOpen(false);
+        }
+      }
     }
   };
 
@@ -607,6 +631,11 @@ export function TreeCanvas({
           ))}
         </div>
         <div className="float-tools">
+          {focusedPerson && !peekOpen && (
+            <button type="button" className="details-pill" onClick={() => setPeekOpen(true)}>
+              Details
+            </button>
+          )}
           <button
             className="icon-btn"
             type="button"
@@ -617,14 +646,16 @@ export function TreeCanvas({
           </button>
         </div>
       </div>
-      {focusedPerson && (
+      {focusedPerson && peekOpen && (
         <FocusPeek
           person={focusedPerson}
+          previous={previousPerson}
           data={data}
           people={peopleById}
           trail={focusTrail}
           includeRing={includeRing}
           onBack={onFocusBack}
+          onHide={() => setPeekOpen(false)}
           onShowEveryone={onShowEveryone}
           onToggleRing={onToggleRing}
           onCrumb={onFocusCrumb}

@@ -209,10 +209,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   }
 
   function focusBack() {
-    if (focusTrail.length < 2) {
-      leaveFamilyFocus();
-      return;
-    }
+    if (focusTrail.length < 2) return;
     const previous = focusTrail[focusTrail.length - 2];
     const person = people.get(previous);
     setFocusTrail((trail) => trail.slice(0, -1));

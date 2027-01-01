@@ -7,11 +7,13 @@ import type { FamilyData, Person } from "@/lib/types";
 
 type Props = {
   person: Person;
+  previous: Person | null;
   data: FamilyData;
   people: Map<string, Person>;
   trail: string[];
   includeRing: boolean;
   onBack: () => void;
+  onHide: () => void;
   onShowEveryone: () => void;
   onToggleRing: () => void;
   onCrumb: (personId: string) => void;
@@ -36,17 +38,19 @@ function relationshipToSammy(data: FamilyData, person: Person) {
 
 export function FocusPeek({
   person,
+  previous,
   data,
   people,
   trail,
   includeRing,
   onBack,
+  onHide,
   onShowEveryone,
   onToggleRing,
   onCrumb,
   onDetails,
 }: Props) {
-  const start = useRef<{ y: number; t: number; lifted: number } | null>(null);
+  const start = useRef<{ y: number; t: number; lifted: number; dropped: number } | null>(null);
   const dates = lifeDates(person);
   const relation = relationshipToSammy(data, person);
 
@@ -59,13 +63,14 @@ export function FocusPeek({
           start.current = null;
           return;
         }
-        start.current = { y: event.clientY, t: performance.now(), lifted: 0 };
+        start.current = { y: event.clientY, t: performance.now(), lifted: 0, dropped: 0 };
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
       onPointerMove={(event) => {
         const began = start.current;
         if (!began) return;
         began.lifted = Math.max(began.lifted, began.y - event.clientY);
+        began.dropped = Math.max(began.dropped, event.clientY - began.y);
       }}
       onPointerUp={(event) => {
         const began = start.current;
@@ -73,17 +78,28 @@ export function FocusPeek({
         if (!began) return;
         const dy = event.clientY - began.y;
         const dt = Math.max(16, performance.now() - began.t);
+        if (began.dropped > 36 || dy > 36 || dy / dt > 0.45) {
+          onHide();
+          return;
+        }
         if (began.lifted > 36 || dy < -36 || dy / dt < -0.45) onDetails();
       }}
       onPointerCancel={() => {
         start.current = null;
       }}
     >
-      <div className="focus-peek-grabber" aria-hidden="true" />
-      <div className="focus-peek-controls">
-        <button type="button" className="chip focus-chip" onClick={onBack}>
-          Back
+      <div className="focus-peek-top">
+        <div className="focus-peek-grabber" aria-hidden="true" />
+        <button type="button" className="focus-peek-close" aria-label="Hide card" onClick={onHide}>
+          ×
         </button>
+      </div>
+      <div className={`focus-peek-controls ${previous ? "" : "solo"}`}>
+        {previous && (
+          <button type="button" className="chip focus-chip" onClick={onBack}>
+            ‹ {previous.shortName}
+          </button>
+        )}
         <button type="button" className="chip focus-chip active" onClick={onShowEveryone}>
           Show everyone
         </button>
