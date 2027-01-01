@@ -39,6 +39,7 @@ function storyParagraphs(bio: string) {
 export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }: Props) {
   const photoBase = BASE_PATH;
   const people = new Map(data.people.map((item) => [item.id, item]));
+  const minor = person.living && person.generation === 1;
   const [detent, setDetent] = useState<Detent>("large");
   const sheetRef = useRef<HTMLElement>(null);
   const backdropRef = useRef<HTMLButtonElement>(null);
@@ -251,7 +252,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }
           <Avatar person={person} large />
           <div>
             <h2 id="person-name" className={person.nameUnknown ? "unknown" : undefined}>{person.displayName}</h2>
-            <div className={`badge ${person.confidence}`}>{person.confidence}</div>
+            {!minor && <div className={`badge ${person.confidence}`}>{person.confidence}</div>}
           </div>
         </div>
 
@@ -273,7 +274,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }
           )}
         </div>
 
-        {trail.length > 1 && (
+        {!minor && trail.length > 1 && (
           <nav className="breadcrumbs" aria-label="Relationship path">
             {trail.map((step, index) => (
               <span key={step.id}>
@@ -303,7 +304,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }
           </section>
         )}
 
-        {person.callout && (
+        {!minor && person.callout && (
           <div className="inset-group">
             <p className="story inset-copy">{person.callout}</p>
             {(person.calloutLinks ?? []).map((id) => {
@@ -359,7 +360,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }
           </>
         )}
 
-        <div className="inset-group">
+        {!minor && <div className="inset-group">
           <h3>Family</h3>
           {relations.length === 0 ? (
             <p className="hint inset-copy">No relatives are listed.</p>
@@ -379,9 +380,9 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }
               </button>
             ))
           )}
-        </div>
+        </div>}
 
-        {person.sourceRefs.length > 0 && (
+        {!minor && person.sourceRefs.length > 0 && (
           <div className="inset-group">
             <h3>Sources</h3>
             {person.sourceRefs.map((source) => (
@@ -397,7 +398,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }
           </div>
         )}
 
-        {canShowPhotos(person) && <PhotoGallery personId={person.id} records={photos} base={photoBase} />}
+        {canShowPhotos(person) && <PhotoGallery personId={person.id} records={photos} people={data.people} base={photoBase} />}
 
       </section>
     </>

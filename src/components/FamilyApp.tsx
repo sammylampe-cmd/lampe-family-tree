@@ -402,6 +402,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
               onOpen={openPerson}
               onOpenMarriages={() => setCalloutOpen(true)}
               onScroll={(top) => setCollapsed(top > 12)}
+              photoBase="/lampe-family-tree"
             />
           </div>
         )}

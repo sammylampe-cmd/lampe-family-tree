@@ -1,4 +1,4 @@
-const VERSION = "lampe-family-tree-v6";
+const VERSION = "lampe-family-tree-v7";
 const BASE = "/lampe-family-tree";
 const SHELL = [
   `${BASE}/manifest.webmanifest`,
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
 
   const accept = request.headers.get("accept") || "";
   const isHtml = request.mode === "navigate" || accept.includes("text/html");
-  if (isHtml || url.pathname === `${BASE}/sw.js` || url.pathname === `${BASE}/family.json`) {
+  if (isHtml || url.pathname === `${BASE}/sw.js` || url.pathname === `${BASE}/family.json` || url.pathname.startsWith(`${BASE}/photos/`)) {
     event.respondWith(fetch(request));
     return;
   }

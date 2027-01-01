@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildJourneys } from "@/lib/journeys";
 import { usePhotoManifest } from "@/lib/photo-store";
-import { photoSrc } from "@/lib/photos";
+import { journeyPhotos, photoSrc } from "@/lib/photos";
 import type { FamilyData, Person } from "@/lib/types";
 
 const TILE = 256;
@@ -489,15 +489,16 @@ export function MapView({
             );
           })}
           <div className="journey-photos">
-            {photos.filter((photo) => photo.personIds.some((id) => journey.peopleIds.includes(id)) && /place|ship|ancestor|portrait/.test(photo.kind)).length === 0 ? (
+            {journeyPhotos(photos, journey.peopleIds, peopleById).length === 0 ? (
               <p className="hint inset-copy">Place, ship, and ancestor photos will appear here when they are added.</p>
             ) : (
-              photos
-                .filter((photo) => photo.personIds.some((id) => journey.peopleIds.includes(id)))
-                .map((photo) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={photo.file} src={photoSrc(photo.file, photoBase)} alt={photo.caption} loading="lazy" decoding="async" />
-                ))
+              journeyPhotos(photos, journey.peopleIds, peopleById).map((photo) => (
+                <figure key={photo.file}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photoSrc(photo.file, photoBase)} alt={photo.caption} loading="lazy" decoding="async" />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))
             )}
           </div>
         </div>

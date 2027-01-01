@@ -853,12 +853,26 @@ html.dark .map-attrib {
   padding: 2px 7px;
   white-space: nowrap;
 }
+.story-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .story-result .hint {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.story-photo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  background: var(--fill);
+}
+.story-copy { min-width: 0; }
 
 .timeline-gen {
   background: var(--card);
@@ -984,11 +998,12 @@ html.dark .map-attrib {
 .related-toggle { margin: 8px 16px; }
 .photo-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px 12px; }
 .photo-gallery img, .journey-photos img { width: 100%; border-radius: 12px; display: block; background: var(--fill); }
-.photo-gallery figcaption { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.photo-gallery figcaption, .journey-photos figcaption { margin-top: 4px; font-size: 12px; color: var(--muted); }
 .journey-route { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.journey-card { max-height: 24%; }
+.journey-card { max-height: 58%; }
 .journey-chips { padding-top: 6px; padding-bottom: 0; }
 .journey-photos { display: grid; gap: 8px; padding: 8px 16px 12px; }
+.journey-photos figure { margin: 0; }
 .world-row { background: color-mix(in srgb, var(--accent-soft) 70%, var(--card)); }
 .skeleton-panel { padding: 16px; display: grid; gap: 10px; }
 .skeleton {

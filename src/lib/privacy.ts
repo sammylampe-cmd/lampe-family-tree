@@ -10,6 +10,7 @@ export function redactPerson(person: Person): Person {
     person.id === "I1" ? "Brooks David" : person.id === "I2" ? "Lottie" : person.displayName;
   const shortName = person.id === "I1" ? "Brooks David" : person.id === "I2" ? "Lottie" : person.shortName;
 
+  const minor = person.generation === 1;
   return {
     ...person,
     surname: person.childNamesOnly ? "" : person.surname,
@@ -22,10 +23,12 @@ export function redactPerson(person: Person): Person {
     deathYear: null,
     places: [],
     story: "",
-    bio: person.bio ?? "",
+    bio: minor ? "" : person.bio ?? "",
     note: "",
     immigration: "",
     relationship,
+    sourceIds: minor ? [] : person.sourceIds,
+    sourceRefs: minor ? [] : person.sourceRefs,
   };
 }
 

@@ -2,7 +2,10 @@
 
 import { useMemo } from "react";
 import { VirtualList } from "./VirtualList";
+import { canShowPhotos } from "./Avatar";
 import { tapFeedback } from "@/lib/haptics";
+import { usePhotoManifest } from "@/lib/photo-store";
+import { storyPhoto, storySrc } from "@/lib/photos";
 import type { FamilyData, Person } from "@/lib/types";
 
 type StoryItem =
@@ -13,17 +16,56 @@ function storyTitle(item: StoryItem) {
   return item.kind === "person" ? item.person.displayName : item.title;
 }
 
+function StoryPerson({
+  person,
+  photos,
+  people,
+  photoBase,
+  onOpen,
+}: {
+  person: Person;
+  photos: ReturnType<typeof usePhotoManifest>;
+  people: Map<string, Person>;
+  photoBase: string;
+  onOpen: (person: Person) => void;
+}) {
+  const photo = canShowPhotos(person) ? storyPhoto(photos, person.id, people) : null;
+  return (
+    <button
+      className="result story-result"
+      type="button"
+      onClick={() => {
+        tapFeedback();
+        onOpen(person);
+      }}
+    >
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="story-photo" src={storySrc(photo, photoBase)} alt="" loading="lazy" decoding="async" />
+      ) : null}
+      <span className="story-copy">
+        <strong className={person.nameUnknown ? "unknown" : undefined}>{person.displayName}</strong>
+        <div className="hint">{person.bio}</div>
+      </span>
+    </button>
+  );
+}
+
 export function StoriesView({
   data,
   onOpen,
   onOpenMarriages,
   onScroll,
+  photoBase = "",
 }: {
   data: FamilyData;
   onOpen: (person: Person) => void;
   onOpenMarriages: () => void;
   onScroll?: (top: number) => void;
+  photoBase?: string;
 }) {
+  const photos = usePhotoManifest(`${photoBase}/photos/manifest.json`);
+  const people = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data.people]);
   const stories = useMemo(() => {
     const items: StoryItem[] = [
       { kind: "marriages", title: data.callout.title, summary: data.callout.summary },
@@ -60,17 +102,13 @@ export function StoriesView({
               <div className="hint">{item.summary}</div>
             </button>
           ) : (
-            <button
-              className="result story-result"
-              type="button"
-              onClick={() => {
-                tapFeedback();
-                onOpen(item.person);
-              }}
-            >
-              <strong className={item.person.nameUnknown ? "unknown" : undefined}>{item.person.displayName}</strong>
-              <div className="hint">{item.person.bio}</div>
-            </button>
+            <StoryPerson
+              person={item.person}
+              photos={photos}
+              people={people}
+              photoBase={photoBase}
+              onOpen={onOpen}
+            />
           )
         }
       />

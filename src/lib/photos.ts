@@ -1,6 +1,9 @@
+import type { Person } from "./types";
+
 export type PhotoRecord = {
   personIds: string[];
   file: string;
+  thumb: string | null;
   kind: string;
   caption: string;
   year: number | null;
@@ -23,6 +26,7 @@ function asRecord(value: unknown): PhotoRecord | null {
   return {
     personIds,
     file: item.file.replace(/^\/+/, ""),
+    thumb: typeof item.thumb === "string" && item.thumb ? item.thumb.replace(/^\/+/, "") : null,
     kind: typeof item.kind === "string" ? item.kind : "portrait",
     caption: typeof item.caption === "string" ? item.caption : "",
     year: typeof item.year === "number" ? item.year : null,
@@ -51,17 +55,60 @@ export function loadPhotoManifest(url: string) {
   return pending;
 }
 
-export function photosFor(records: PhotoRecord[], personId: string) {
-  return records.filter((record) => record.personIds.includes(personId));
+export function isMinor(person: Person | undefined) {
+  return Boolean(person?.living && person.generation === 1);
 }
 
-export function primaryPortrait(records: PhotoRecord[], personId: string) {
-  const mine = photosFor(records, personId);
-  return mine.find((record) => record.primary && record.kind === "portrait") ?? mine.find((record) => record.primary) ?? null;
+export function showsMinor(record: PhotoRecord, people: ReadonlyMap<string, Person>) {
+  return record.personIds.some((id) => isMinor(people.get(id)));
+}
+
+export function photosFor(records: PhotoRecord[], personId: string, people?: ReadonlyMap<string, Person>) {
+  return records.filter((record) => record.personIds.includes(personId) && !(people && showsMinor(record, people)));
+}
+
+export function primaryPortrait(records: PhotoRecord[], personId: string, people?: ReadonlyMap<string, Person>) {
+  const portraits = photosFor(records, personId, people).filter((record) => record.kind === "portrait");
+  return portraits.find((record) => record.primary) ?? portraits[0] ?? null;
+}
+
+export function storyPhoto(records: PhotoRecord[], personId: string, people?: ReadonlyMap<string, Person>) {
+  const mine = photosFor(records, personId, people);
+  return (
+    mine.find((record) => record.kind === "portrait" && record.primary) ??
+    mine.find((record) => record.kind === "portrait") ??
+    mine.find((record) => record.kind === "group") ??
+    mine.find((record) => record.kind === "headstone") ??
+    mine[0] ??
+    null
+  );
+}
+
+const JOURNEY_KIND_ORDER: Record<string, number> = {
+  portrait: 0,
+  document: 1,
+  headstone: 2,
+  group: 3,
+  other: 4,
+};
+
+export function journeyPhotos(records: PhotoRecord[], personIds: string[], people?: ReadonlyMap<string, Person>) {
+  const ids = new Set(personIds);
+  return records
+    .filter((record) => record.personIds.some((id) => ids.has(id)) && !(people && showsMinor(record, people)))
+    .sort((a, b) => (JOURNEY_KIND_ORDER[a.kind] ?? 9) - (JOURNEY_KIND_ORDER[b.kind] ?? 9));
 }
 
 export function photoSrc(file: string, base = "") {
   if (/^https?:\/\//.test(file)) return file;
   const clean = file.replace(/^photos\//, "");
   return `${base}/photos/${clean}`;
+}
+
+export function avatarSrc(record: PhotoRecord, base = "") {
+  return photoSrc(record.thumb || record.file, base);
+}
+
+export function storySrc(record: PhotoRecord, base = "") {
+  return record.kind === "portrait" ? avatarSrc(record, base) : photoSrc(record.file, base);
 }

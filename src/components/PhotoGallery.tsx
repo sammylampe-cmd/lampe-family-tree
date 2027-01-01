@@ -1,17 +1,21 @@
 "use client";
 
 import { photoSrc, photosFor, type PhotoRecord } from "@/lib/photos";
+import type { Person } from "@/lib/types";
 
 export function PhotoGallery({
   personId,
   records,
+  people,
   base = "",
 }: {
   personId: string;
   records: PhotoRecord[];
+  people: Person[];
   base?: string;
 }) {
-  const photos = photosFor(records, personId);
+  const byId = new Map(people.map((person) => [person.id, person]));
+  const photos = photosFor(records, personId, byId);
   if (!photos.length) {
     return (
       <div className="inset-group">
