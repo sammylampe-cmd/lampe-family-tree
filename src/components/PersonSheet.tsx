@@ -17,6 +17,7 @@ type Props = {
   origin: DOMRect | null;
   onClose: () => void;
   onJump: (person: Person) => void;
+  onFocus?: (person: Person) => void;
   onRelated?: (person: Person) => void;
 };
 
@@ -36,7 +37,7 @@ function storyParagraphs(bio: string) {
   return paragraphs;
 }
 
-export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }: Props) {
+export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, onRelated }: Props) {
   const photoBase = BASE_PATH;
   const people = new Map(data.people.map((item) => [item.id, item]));
   const minor = person.living && person.generation === 1;
@@ -264,6 +265,11 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onRelated }
             {!minor && <div className={`badge ${person.confidence}`}>{person.confidence}</div>}
           </div>
         </div>
+        {onFocus && (
+          <button className="focus-person" type="button" onClick={() => onFocus(person)}>
+            Focus
+          </button>
+        )}
 
         <div className="inset-group related-line">
           <h3>How is this person related to me?</h3>

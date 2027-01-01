@@ -68,6 +68,10 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   const [selected, setSelected] = useState<Person | null>(null);
   const [origin, setOrigin] = useState<DOMRect | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
+  const [familyFocusId, setFamilyFocusId] = useState<string | null>(null);
+  const [focusTrail, setFocusTrail] = useState<string[]>([]);
+  const [includeRing, setIncludeRing] = useState(true);
+  const treeBeforeFocus = useRef<{ expandAll: boolean; branches: Set<string>; families: Set<string> } | null>(null);
   const [calloutOpen, setCalloutOpen] = useState(false);
   const [relatedOpen, setRelatedOpen] = useState(false);
   const [relatedPerson, setRelatedPerson] = useState<Person | null>(null);
@@ -172,13 +176,63 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
     tapFeedback();
   }
 
+  function enterFamilyFocus(person: Person) {
+    if (!familyFocusId) {
+      treeBeforeFocus.current = {
+        expandAll,
+        branches: new Set(openBranches),
+        families: new Set(openFamilies),
+      };
+    }
+    setTab("tree");
+    setTimelineOpen(false);
+    setRelatedOpen(false);
+    setSelected(null);
+    setFamilyFocusId(person.id);
+    setFocusId(person.id);
+    setFocusTrail((trail) => [...trail.filter((id) => id !== person.id), person.id].slice(-8));
+    setCalloutOpen(false);
+    tapFeedback();
+  }
+
+  function leaveFamilyFocus() {
+    const saved = treeBeforeFocus.current;
+    setFamilyFocusId(null);
+    setFocusTrail([]);
+    if (saved) {
+      setExpandAll(saved.expandAll);
+      setOpenBranches(new Set(saved.branches));
+      setOpenFamilies(new Set(saved.families));
+    }
+    treeBeforeFocus.current = null;
+    tapFeedback();
+  }
+
+  function focusBack() {
+    if (focusTrail.length < 2) {
+      leaveFamilyFocus();
+      return;
+    }
+    const previous = focusTrail[focusTrail.length - 2];
+    const person = people.get(previous);
+    setFocusTrail((trail) => trail.slice(0, -1));
+    if (person) {
+      setFamilyFocusId(person.id);
+      setFocusId(person.id);
+    }
+    tapFeedback();
+  }
+
   function openPerson(person: Person, rect?: DOMRect | null) {
     if (!rect) {
       setTab("tree");
       setTimelineOpen(false);
       setRelatedOpen(false);
+      setFamilyFocusId(null);
+      setFocusTrail([]);
+      treeBeforeFocus.current = null;
       showEveryone();
-    } else if (!expandAll) {
+    } else if (!familyFocusId && !expandAll) {
       const plan = planReveal(data, person.id, filter);
       if (plan.branches.size || plan.families.size) {
         setOpenBranches((current) => new Set([...current, ...plan.branches]));
@@ -193,6 +247,9 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
   }
 
   function changeFilter(next: FilterId) {
+    setFamilyFocusId(null);
+    setFocusTrail([]);
+    treeBeforeFocus.current = null;
     setFilter(next);
     setExpandAll(false);
     setOpenBranches(new Set());
@@ -366,13 +423,30 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
             onToggleBranch={toggleBranch}
             onToggleFamily={toggleFamily}
             onExpandAll={() => {
+              setFamilyFocusId(null);
+              setFocusTrail([]);
+              treeBeforeFocus.current = null;
               showEveryone();
               tapFeedback();
             }}
             onCollapse={collapseTree}
             onOpen={openPerson}
+            onFocus={enterFamilyFocus}
+            onShowEveryone={leaveFamilyFocus}
+            onFocusBack={focusBack}
+            onFocusCrumb={(personId) => {
+              const person = people.get(personId);
+              if (person) enterFamilyFocus(person);
+            }}
+            onToggleRing={() => {
+              setIncludeRing((current) => !current);
+              tapFeedback();
+            }}
             onPan={() => setCollapsed(true)}
             focusId={focusId}
+            familyFocusId={familyFocusId}
+            focusTrail={focusTrail}
+            includeRing={includeRing}
           />
         </div>
         {(viewKey === "related" || leavingKey === "related") && (
@@ -446,6 +520,7 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
           origin={origin}
           onClose={() => setSelected(null)}
           onJump={(person) => openPerson(person)}
+          onFocus={(person) => enterFamilyFocus(person)}
           onRelated={(person) => {
             setSelected(null);
             setRelatedPerson(person);

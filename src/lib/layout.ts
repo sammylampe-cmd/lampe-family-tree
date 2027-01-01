@@ -17,7 +17,7 @@ const GEN_Y: Record<number, number> = {
 const SLOT = NODE_W + 22;
 const MARGIN_X = 168;
 
-export type Placed = Person & { x: number; y: number; hiddenFamily: number };
+export type Placed = Person & { x: number; y: number; hiddenFamily: number; faded?: boolean };
 
 export type Cluster = {
   id: string;
@@ -296,6 +296,102 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
   }
 
   return { nodes, clusters, canvasW, canvasH, visibleIds: visible };
+}
+
+const FOCUS_SLOT = NODE_W + 18;
+const FOCUS_ROW = 176;
+
+function byAge(a: Person, b: Person) {
+  return (a.birthYear ?? 9999) - (b.birthYear ?? 9999) || a.displayName.localeCompare(b.displayName);
+}
+
+function visibleRelatives(byId: Map<string, Person>, ids: string[], skip: Set<string>) {
+  const people: Person[] = [];
+  for (const id of ids) {
+    if (skip.has(id)) continue;
+    const person = byId.get(id);
+    if (!person || person.hideFromTree) continue;
+    skip.add(id);
+    people.push(person);
+  }
+  return people;
+}
+
+export function layoutFocus(data: FamilyData, focusId: string, includeRing: boolean): TreeLayout {
+  const byId = new Map(data.people.map((person) => [person.id, person]));
+  const focus = byId.get(focusId);
+  const empty = { nodes: [] as Placed[], clusters: [] as Cluster[], canvasW: 420, canvasH: 640, visibleIds: new Set<string>() };
+  if (!focus || focus.hideFromTree) return empty;
+
+  const taken = new Set<string>([focus.id]);
+  const spouses = visibleRelatives(byId, focus.spouseIds, taken);
+  const siblings = visibleRelatives(byId, focus.siblingIds, taken).sort(byAge);
+  const parents = visibleRelatives(byId, focus.parentIds, taken).sort(byAge);
+  const children = visibleRelatives(byId, focus.childIds, taken).sort(byAge);
+  const grandparents: Person[] = [];
+  const grandkids: Person[] = [];
+  if (includeRing) {
+    for (const parent of parents) grandparents.push(...visibleRelatives(byId, parent.parentIds, taken));
+    for (const child of children) grandkids.push(...visibleRelatives(byId, child.childIds, taken));
+    grandparents.sort(byAge);
+    grandkids.sort(byAge);
+  }
+
+  const leftSiblings = siblings.filter((_, index) => index % 2 === 0);
+  const rightSiblings = siblings.filter((_, index) => index % 2 === 1);
+  const focusRow = [...leftSiblings, focus, ...spouses, ...rightSiblings];
+  const rows: { people: Person[]; faded: boolean }[] = [];
+  if (grandparents.length) rows.push({ people: grandparents, faded: true });
+  if (parents.length) rows.push({ people: parents, faded: false });
+  rows.push({ people: focusRow, faded: false });
+  if (children.length) rows.push({ people: children, faded: false });
+  if (grandkids.length) rows.push({ people: grandkids, faded: true });
+
+  const widest = Math.max(1, ...rows.map((row) => row.people.length));
+  const pad = NODE_W / 2 + 36;
+  const provisional = Math.max(420, pad * 2 + (widest - 1) * FOCUS_SLOT);
+  const placed: Placed[] = [];
+  rows.forEach((row, rowIndex) => {
+    const y = 96 + rowIndex * FOCUS_ROW;
+    const focusAt = row.people.findIndex((person) => person.id === focus.id);
+    if (focusAt >= 0) {
+      row.people.forEach((person, index) => {
+        placed.push({
+          ...person,
+          x: provisional / 2 + (index - focusAt) * FOCUS_SLOT,
+          y,
+          hiddenFamily: 0,
+          faded: false,
+        });
+      });
+      return;
+    }
+    const span = Math.max(row.people.length - 1, 0) * FOCUS_SLOT;
+    const start = provisional / 2 - span / 2;
+    row.people.forEach((person, index) => {
+      placed.push({
+        ...person,
+        x: row.people.length === 1 ? provisional / 2 : start + index * FOCUS_SLOT,
+        y,
+        hiddenFamily: 0,
+        faded: row.faded,
+      });
+    });
+  });
+
+  const focusNode = placed.find((node) => node.id === focus.id);
+  const focusX = focusNode?.x ?? provisional / 2;
+  const left = focusX - Math.min(...placed.map((node) => node.x)) + pad;
+  const right = Math.max(...placed.map((node) => node.x)) - focusX + pad;
+  const half = Math.max(left, right, provisional / 2);
+  const nodes = placed.map((node) => ({ ...node, x: node.x - focusX + half }));
+  return {
+    nodes,
+    clusters: [],
+    canvasW: half * 2,
+    canvasH: 96 + Math.max(rows.length - 1, 0) * FOCUS_ROW + NODE_H + 48,
+    visibleIds: new Set(nodes.map((node) => node.id)),
+  };
 }
 
 export function focusPoint(nodes: Placed[], canvasW: number, canvasH: number) {

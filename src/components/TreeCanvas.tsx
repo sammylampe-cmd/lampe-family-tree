@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "./Avatar";
 import { LocateIcon } from "./Icons";
 import { prefersReducedMotion } from "@/lib/haptics";
-import { focusPoint, layoutTree, NODE_H } from "@/lib/layout";
+import { focusPoint, layoutFocus, layoutTree, NODE_H } from "@/lib/layout";
 import type { FamilyData, FilterId, Person } from "@/lib/types";
 
 type Props = {
@@ -18,8 +18,16 @@ type Props = {
   onExpandAll: () => void;
   onCollapse: () => void;
   onOpen: (person: Person, rect?: DOMRect | null) => void;
+  onFocus: (person: Person) => void;
+  onShowEveryone: () => void;
+  onFocusBack: () => void;
+  onFocusCrumb: (personId: string) => void;
+  onToggleRing: () => void;
   onPan?: () => void;
   focusId: string | null;
+  familyFocusId: string | null;
+  focusTrail: string[];
+  includeRing: boolean;
 };
 
 type View = { x: number; y: number; scale: number };
@@ -58,15 +66,27 @@ export function TreeCanvas({
   onExpandAll,
   onCollapse,
   onOpen,
+  onFocus,
+  onShowEveryone,
+  onFocusBack,
+  onFocusCrumb,
+  onToggleRing,
   onPan,
   focusId,
+  familyFocusId,
+  focusTrail,
+  includeRing,
 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const layout = useMemo(
-    () => layoutTree(data, { filter, openBranches, openFamilies, showEveryone: expandAll }),
-    [data, filter, openBranches, openFamilies, expandAll],
+    () =>
+      familyFocusId
+        ? layoutFocus(data, familyFocusId, includeRing)
+        : layoutTree(data, { filter, openBranches, openFamilies, showEveryone: expandAll }),
+    [data, filter, openBranches, openFamilies, expandAll, familyFocusId, includeRing],
   );
+  const peopleById = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
   const byId = useMemo(() => new Map(layout.nodes.map((node) => [node.id, node])), [layout.nodes]);
   const [view, setView] = useState<View>({ x: 0, y: 0, scale: 0.42 });
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -160,9 +180,30 @@ export function TreeCanvas({
     });
   };
 
+  const fitFocus = () => {
+    const wrap = wrapRef.current;
+    const target = familyFocusId ? byId.get(familyFocusId) : null;
+    if (!wrap || !target || layout.nodes.length === 0) return;
+    const pad = 18;
+    const fit = Math.min(
+      (wrap.clientWidth - pad * 2) / layout.canvasW,
+      (wrap.clientHeight - pad * 2) / layout.canvasH,
+    );
+    const scale = clampScale(fit >= 0.5 ? Math.min(fit, 0.78) : 0.52);
+    animateTo({
+      scale,
+      x: wrap.clientWidth / 2 - target.x * scale,
+      y: wrap.clientHeight / 2 - target.y * scale + 8,
+    });
+  };
+
   const centerOn = (id?: string | null) => {
     const wrap = wrapRef.current;
     if (!wrap || layout.nodes.length === 0) return;
+    if (familyFocusId) {
+      fitFocus();
+      return;
+    }
     const target = id ? byId.get(id) : null;
     const fallback = focusPoint(layout.nodes, layout.canvasW, layout.canvasH);
     const point = target
@@ -189,16 +230,18 @@ export function TreeCanvas({
   const seenExpand = useRef(expandAll);
 
   useEffect(() => {
-    if (expandAll) fitAll();
+    if (familyFocusId) fitFocus();
+    else if (expandAll) fitAll();
     else centerOn(null);
-    // Recenter when the filter or expanded layout changes.
+    // Recenter when the filter, expanded layout, or family focus changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, expandAll, layout.canvasW]);
+  }, [filter, expandAll, layout.canvasW, layout.canvasH, familyFocusId, includeRing]);
 
   useEffect(() => {
+    if (familyFocusId) return;
     if (focusId && layout.visibleIds.has(focusId)) centerOn(focusId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focusId, layout.visibleIds.has(focusId ?? "")]);
+  }, [focusId, layout.visibleIds.has(focusId ?? ""), familyFocusId]);
 
   useEffect(() => {
     const opened = [...openBranches].find((branch) => !seenBranches.current.has(branch));
@@ -396,28 +439,74 @@ export function TreeCanvas({
 
   return (
     <div className="tree-stage">
-      <div className="branch-strip" aria-label="Family branches">
-        {expandAll ? (
-          <button type="button" className="chip active" onClick={onCollapse}>
-            Collapse
-          </button>
-        ) : (
-          <button type="button" className="chip" onClick={onExpandAll}>
-            Expand all
-          </button>
-        )}
-        {layout.clusters.map((cluster) => (
-          <button
-            key={cluster.id}
-            type="button"
-            className={`chip ${cluster.open ? "active" : ""}`}
-            data-branch={cluster.id}
-            onClick={() => onToggleBranch(cluster.id)}
-          >
-            {cluster.open && cluster.hiddenCount === 0 ? `Hide ${cluster.id}` : cluster.label}
-          </button>
-        ))}
-      </div>
+      {familyFocusId ? (
+        <div className="focus-strip" aria-label="Focused family">
+          <div className="focus-actions">
+            <button type="button" className="chip focus-chip" onClick={onFocusBack}>
+              Back
+            </button>
+            <button type="button" className="chip focus-chip active" onClick={onShowEveryone}>
+              Show everyone
+            </button>
+            <button
+              type="button"
+              className={`chip focus-chip ${includeRing ? "active" : ""}`}
+              aria-pressed={includeRing}
+              onClick={onToggleRing}
+            >
+              {includeRing ? "More family" : "Immediate"}
+            </button>
+            <button
+              type="button"
+              className="chip focus-chip"
+              onClick={() => {
+                const person = peopleById.get(familyFocusId);
+                const card = wrapRef.current?.querySelector<HTMLElement>(`[data-person="${CSS.escape(familyFocusId)}"] .person-node`);
+                if (person) onOpen(person, card?.getBoundingClientRect() ?? null);
+              }}
+            >
+              Details
+            </button>
+          </div>
+          <nav className="focus-crumbs" aria-label="Recent focuses">
+            {focusTrail.map((id, index) => {
+              const person = peopleById.get(id);
+              if (!person) return null;
+              return (
+                <span key={`${id}-${index}`}>
+                  {index > 0 && <span className="crumb-sep">›</span>}
+                  <button type="button" className={id === familyFocusId ? "current" : ""} onClick={() => onFocusCrumb(id)}>
+                    {person.shortName}
+                  </button>
+                </span>
+              );
+            })}
+          </nav>
+        </div>
+      ) : (
+        <div className="branch-strip" aria-label="Family branches">
+          {expandAll ? (
+            <button type="button" className="chip active" onClick={onCollapse}>
+              Collapse
+            </button>
+          ) : (
+            <button type="button" className="chip" onClick={onExpandAll}>
+              Expand all
+            </button>
+          )}
+          {layout.clusters.map((cluster) => (
+            <button
+              key={cluster.id}
+              type="button"
+              className={`chip ${cluster.open ? "active" : ""}`}
+              data-branch={cluster.id}
+              onClick={() => onToggleBranch(cluster.id)}
+            >
+              {cluster.open && cluster.hiddenCount === 0 ? `Hide ${cluster.id}` : cluster.label}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         ref={wrapRef}
         className="tree-wrap"
@@ -432,15 +521,15 @@ export function TreeCanvas({
       >
         <div
           ref={canvasRef}
-          className="tree-canvas"
+          className={`tree-canvas ${familyFocusId ? "focusing" : ""}`}
           style={{
             width: layout.canvasW,
             height: layout.canvasH,
             transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
           }}
         >
-          {detail === "card" && <div className="side-label" style={{ left: 24, top: 24 }}>Sammy’s side</div>}
-          {detail === "card" && <div className="side-label" style={{ right: 24, top: 24 }}>Frasier’s side</div>}
+          {!familyFocusId && detail === "card" && <div className="side-label" style={{ left: 24, top: 24 }}>Sammy’s side</div>}
+          {!familyFocusId && detail === "card" && <div className="side-label" style={{ right: 24, top: 24 }}>Frasier’s side</div>}
           <svg width={layout.canvasW} height={layout.canvasH} style={{ position: "absolute", inset: 0 }}>
             {lines.map((line) => (
               <path
@@ -454,19 +543,25 @@ export function TreeCanvas({
             ))}
           </svg>
           {visibleNodes.map((node) => (
-            <div key={node.id} className={`person-slot detail-${detail}`} style={{ left: node.x, top: node.y }}>
+            <div
+              key={node.id}
+              className={`person-slot detail-${detail} ${node.faded ? "faded" : ""} ${familyFocusId === node.id ? "focused" : ""}`}
+              data-person={node.id}
+              style={{ left: node.x, top: node.y }}
+            >
               <button
                 type="button"
                 className={`person-node ${node.directLine ? "direct" : ""} ${node.nameUnknown ? "unknown" : ""} ${node.bio ? "has-story" : ""}`}
                 aria-label={node.bio ? `${node.shortName}, has a story` : node.shortName}
+                aria-pressed={familyFocusId === node.id}
                 onClick={(event) => {
                   event.stopPropagation();
                   if (moved.current) return;
-                  if (detail !== "card") {
-                    centerOn(node.id);
+                  if (familyFocusId === node.id) {
+                    onOpen(node, event.currentTarget.getBoundingClientRect());
                     return;
                   }
-                  onOpen(node, event.currentTarget.getBoundingClientRect());
+                  onFocus(node);
                 }}
               >
                 {detail === "card" ? (
@@ -492,7 +587,7 @@ export function TreeCanvas({
                   </span>
                 )}
               </button>
-              {detail === "card" && node.hiddenFamily > 0 && (
+              {!familyFocusId && detail === "card" && node.hiddenFamily > 0 && (
                 <button
                   type="button"
                   className="family-toggle"
@@ -512,8 +607,8 @@ export function TreeCanvas({
           <button
             className="icon-btn"
             type="button"
-            onClick={() => (expandAll ? fitAll() : centerOn(null))}
-            aria-label={expandAll ? "Fit the whole tree" : "Center on Brooks and Lottie"}
+            onClick={() => (familyFocusId ? fitFocus() : expandAll ? fitAll() : centerOn(null))}
+            aria-label={familyFocusId ? "Center the focused family" : expandAll ? "Fit the whole tree" : "Center on Brooks and Lottie"}
           >
             <LocateIcon />
           </button>

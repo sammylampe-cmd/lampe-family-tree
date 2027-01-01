@@ -270,6 +270,63 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .branch-strip::-webkit-scrollbar { display: none; }
 
+.focus-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px 6px;
+  z-index: 7;
+}
+.focus-actions,
+.focus-crumbs {
+  display: flex;
+  gap: 8px;
+}
+.focus-actions {
+  flex-wrap: wrap;
+}
+.focus-crumbs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.focus-crumbs::-webkit-scrollbar { display: none; }
+.focus-chip {
+  flex: 1 1 calc(50% - 8px);
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.focus-crumbs {
+  align-items: center;
+  min-height: 44px;
+}
+.focus-crumbs button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 650;
+}
+.focus-crumbs button.current { color: var(--ink); }
+.crumb-sep {
+  color: var(--muted);
+  padding: 0 2px;
+}
+.focus-person {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  font-size: 17px;
+  font-weight: 650;
+}
+
 .tree-wrap {
   position: relative;
   flex: 1;
@@ -301,6 +358,11 @@ button { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   width: 112px;
   transform: translate(-50%, -62px);
+  transition: left 460ms var(--spring), top 460ms var(--spring), opacity 320ms ease;
+}
+.person-slot.faded { opacity: 0.42; }
+.person-slot.focused .person-card {
+  box-shadow: 0 0 0 3px var(--accent), var(--shadow);
 }
 .person-slot.detail-dot,
 .person-slot.detail-initials {
