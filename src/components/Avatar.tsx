@@ -15,8 +15,7 @@ export function initials(person: Person) {
 }
 
 export function canShowPhotos(person: Person) {
-  if (person.living && person.generation === 1) return false;
-  return !person.living || Boolean(person.bio);
+  return !(person.living && person.generation === 1);
 }
 
 export function Avatar({ person, large = false }: { person: Person; large?: boolean }) {
