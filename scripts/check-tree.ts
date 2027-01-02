@@ -152,7 +152,7 @@ const marla = people.find((person) => person.id === "I86");
 if (marla?.displayName !== "Marla Cooper" || marla.profileName !== "Marla Cooper") {
   fail(`I86 should be Marla Cooper, found ${marla?.displayName ?? "missing"} / ${marla?.profileName ?? "missing"}`);
 }
-if (people.length !== 551) fail(`Expected 551 people, found ${people.length}`);
+if (people.length !== 566) fail(`Expected 566 people, found ${people.length}`);
 const laden = people.find((person) => person.id === "I700");
 if (!laden || laden.displayName !== "Laden Strauss" || laden.side !== "frasier" || !laden.living) {
   fail("Laden Strauss I700 is missing or incomplete");
@@ -254,8 +254,25 @@ if (!lisa?.childIds.includes("I85") || !lisa.childIds.includes("I6")) {
 if (forrest.relationship !== "Daughter of Bobby Lipton and Lisa (Weisz) Lipton; sister of Frasier Sterling (Lipton) Lampe") {
   fail(`Forrest relationship is ${forrest.relationship}`);
 }
-if (lisa.relationship !== "Mother of Frasier Sterling (Lipton) Lampe and Forrest Lipton; daughter of Robert Alan Weisz and Harriet Weisz") {
+if (lisa.relationship !== "Mother of Frasier Sterling (Lipton) Lampe and Forrest Lipton; daughter of Alan Harry Berg and Harriet (Laviage) Weisz; stepdaughter of Robert Alan Weisz") {
   fail(`Lisa relationship is ${lisa.relationship}`);
+}
+if (!lisa.parentIds.includes("I28") || !lisa.parentIds.includes("I27") || !lisa.parentLinks.some((link) => link.id === "I25" && link.type === "step-parent")) {
+  fail("Lisa should list Alan and Harriet as parents and Robert as step-parent");
+}
+for (const id of ["I15", "I16"]) {
+  const sibling = people.find((person) => person.id === id);
+  if (!sibling?.parentIds.includes("I28") || !sibling.parentIds.includes("I27") || !sibling.parentLinks.some((link) => link.id === "I25" && link.type === "step-parent")) {
+    fail(`${id} should list Alan and Harriet as parents and Robert as step-parent`);
+  }
+}
+const alan = people.find((person) => person.id === "I28");
+const robert = people.find((person) => person.id === "I25");
+if (!alan?.directLine) fail("Alan Harry Berg should be on the direct line");
+if (robert?.directLine) fail("Robert Alan Weisz should stay off the direct line");
+for (const id of ["I553", "I554", "I555", "I556", "I557", "I558", "I559", "I560", "I561", "I562", "I563", "I564", "I565", "I566", "I567"]) {
+  if (!people.some((person) => person.id === id)) fail(`Missing ${id}`);
+  if (!frasierSide.has(id)) fail(`Frasier's side is missing ${id}`);
 }
 const forrestFocus = layoutFocus(data, "I27", true);
 if (!forrestFocus.visibleIds.has("I85")) fail("Focus on Harriet does not reach Forrest");

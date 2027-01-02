@@ -1,11 +1,11 @@
 {
   "title": "Lampe and Lipton-Weisz Family Tree",
-  "updated": "Jan 1, 2027",
+  "updated": "Jan 2, 2027",
   "counts": {
-    "people": 551,
+    "people": 566,
     "generations": 8,
-    "confirmed": 473,
-    "probable": 73,
+    "confirmed": 487,
+    "probable": 74,
     "possible": 5
   },
   "people": [
@@ -1066,10 +1066,10 @@
     {
       "id": "I14",
       "name": "Lisa (Weisz) Lipton",
-      "relationship": "Mother of Frasier Sterling (Lipton) Lampe and Forrest Lipton; daughter of Robert Alan Weisz and Harriet Weisz",
+      "relationship": "Mother of Frasier Sterling (Lipton) Lampe and Forrest Lipton; daughter of Alan Harry Berg and Harriet (Laviage) Weisz; stepdaughter of Robert Alan Weisz",
       "generation": 3,
       "side": "frasier",
-      "branch": "Weisz / Laviage",
+      "branch": "Berg / Laviage",
       "sex": "F",
       "direct": true,
       "living": true,
@@ -1087,12 +1087,16 @@
       "relationships": {
         "parents": [
           {
-            "id": "I25",
+            "id": "I28",
             "type": "parent"
           },
           {
             "id": "I27",
             "type": "parent"
+          },
+          {
+            "id": "I25",
+            "type": "step-parent"
           }
         ],
         "children": [
@@ -1145,10 +1149,10 @@
     {
       "id": "I15",
       "name": "Jonathan Weisz",
-      "relationship": "Brother of Lisa Weisz (uncle of Frasier); married Kim",
+      "relationship": "Brother of Lisa (Weisz) Lipton (uncle of Frasier); son of Alan Harry Berg and Harriet (Laviage) Weisz; stepson of Robert Alan Weisz; married Kim",
       "generation": 3,
       "side": "frasier",
-      "branch": "Weisz / Laviage",
+      "branch": "Berg / Laviage",
       "sex": "M",
       "direct": false,
       "living": true,
@@ -1166,12 +1170,16 @@
       "relationships": {
         "parents": [
           {
-            "id": "I25",
+            "id": "I28",
             "type": "parent"
           },
           {
             "id": "I27",
             "type": "parent"
+          },
+          {
+            "id": "I25",
+            "type": "step-parent"
           }
         ],
         "children": [
@@ -1234,10 +1242,10 @@
     {
       "id": "I16",
       "name": "Allison (Weisz) Goldberg",
-      "relationship": "Sister of Lisa Weisz (aunt of Frasier); married Joel Goldberg",
+      "relationship": "Sister of Lisa (Weisz) Lipton (aunt of Frasier); daughter of Alan Harry Berg and Harriet (Laviage) Weisz; stepdaughter of Robert Alan Weisz; married Joel Goldberg",
       "generation": 3,
       "side": "frasier",
-      "branch": "Weisz / Laviage",
+      "branch": "Berg / Laviage",
       "sex": "F",
       "direct": false,
       "living": true,
@@ -1255,12 +1263,16 @@
       "relationships": {
         "parents": [
           {
-            "id": "I25",
+            "id": "I28",
             "type": "parent"
           },
           {
             "id": "I27",
             "type": "parent"
+          },
+          {
+            "id": "I25",
+            "type": "step-parent"
           }
         ],
         "children": [
@@ -1931,12 +1943,12 @@
     {
       "id": "I25",
       "name": "Robert Alan Weisz",
-      "relationship": "Frasier's maternal grandfather; Harriet (Laviage) Weisz's second husband, married after 1968",
+      "relationship": "Stepfather of Lisa, Jonathan and Allison; Harriet's second husband; step-grandfather of Frasier",
       "generation": 4,
       "side": "frasier",
       "branch": "Weisz",
       "sex": "M",
-      "direct": true,
+      "direct": false,
       "living": false,
       "dates": {
         "display": "18 Jul 1944 to 28 Jul 2011",
@@ -1954,15 +1966,15 @@
         "children": [
           {
             "id": "I14",
-            "type": "parent"
+            "type": "step-parent"
           },
           {
             "id": "I15",
-            "type": "parent"
+            "type": "step-parent"
           },
           {
             "id": "I16",
-            "type": "parent"
+            "type": "step-parent"
           }
         ],
         "spouses": [
@@ -1984,23 +1996,23 @@
         "other": [
           {
             "id": "I139",
-            "type": "grandchild"
+            "type": "step-grandchild"
           },
           {
             "id": "I140",
-            "type": "grandchild"
+            "type": "step-grandchild"
           },
           {
             "id": "I141",
-            "type": "grandchild"
+            "type": "step-grandchild"
           },
           {
             "id": "I142",
-            "type": "grandchild"
+            "type": "step-grandchild"
           },
           {
             "id": "I143",
-            "type": "grandchild"
+            "type": "step-grandchild"
           }
         ],
         "namedAfter": [],
@@ -2018,7 +2030,7 @@
         }
       ],
       "story": "Robert Alan Weisz was adopted. His 2011 obituary does not name his adoptive parents. Founded Robert Weisz Office Furniture in Houston in 1968. Buried in Beth Yeshurun Cemetery Section EE Lot 42, right next to Charlie Laviage in Section EE Lot 41.",
-      "bio": "Robert Alan Weisz was born on July 18, 1944, in Houston, Texas, and was adopted as a child. An entrepreneur at heart, he founded Robert Weisz Office Furniture in Houston in 1968, running it for more than 18 years while mentoring other businesses, and he liked to boast that he never had an employee quit. Known for his loyalty, warmth, and love of gardening, golf, movies, and dogs, Robert married Harriet 'Nini' Laviage after her first husband's death and raised three children, Lisa, Jonathan, and Allison, along with seven grandchildren. He died peacefully at his home in San Diego, California, on July 28, 2011, at age 67, and is buried in Beth Yeshurun Cemetery in Houston, right beside Charlie Laviage."
+      "bio": "Robert Alan Weisz was born on July 18, 1944, in Houston, Texas, and was adopted as a child. An entrepreneur at heart, he founded Robert Weisz Office Furniture in Houston in 1968, running it for more than 18 years while mentoring other businesses, and he liked to boast that he never had an employee quit. Known for his loyalty, warmth, and love of gardening, golf, movies, and dogs, Robert married Harriet 'Nini' Laviage after her first husband, Alan Harry Berg, died in 1968, and became stepfather to her three children, Lisa, Jonathan, and Allison, raising them along with seven grandchildren. He died peacefully at his home in San Diego, California, on July 28, 2011, at age 67, and is buried in Beth Yeshurun Cemetery in Houston, right beside Charlie Laviage."
     },
     {
       "id": "I26",
@@ -2179,17 +2191,17 @@
         }
       ],
       "story": null,
-      "bio": "Harriet \"Nini\" Weisz professionally designed costume jewelry for more than a decade, and her large Swarovski crystal earrings were especially popular in the 1980s and 1990s. A regular on the trade show circuit, she even had her jewelry featured in a Pepsi commercial. She taught her granddaughter Frasier to make jewelry and supported the launch of Frasier Sterling in 2011, later helping with the brand's procurement. She was married to Robert Alan Weisz, and their children are Lisa, Jonathan, and Allison."
+      "bio": "Harriet \"Nini\" Weisz professionally designed costume jewelry for more than a decade, and her large Swarovski crystal earrings were especially popular in the 1980s and 1990s. A regular on the trade show circuit, she even had her jewelry featured in a Pepsi commercial. She taught her granddaughter Frasier to make jewelry and supported the launch of Frasier Sterling in 2011, later helping with the brand's procurement. She was first married to Alan Harry Berg, the father of her children Lisa, Jonathan, and Allison, and later married Robert Alan Weisz, who became their stepfather."
     },
     {
       "id": "I28",
       "name": "Alan Harry Berg",
-      "relationship": "First husband of Harriet (Laviage) Weisz",
+      "relationship": "Father of Lisa, Jonathan and Allison; Frasier's maternal grandfather; Harriet's first husband",
       "generation": 4,
       "side": "frasier",
       "branch": "Laviage / Berg",
       "sex": "M",
-      "direct": false,
+      "direct": true,
       "living": false,
       "dates": {
         "display": "12 Aug 1936 to 28 May 1968",
@@ -2203,8 +2215,30 @@
         "burial": "Beth Yeshurun Cemetery, Houston, Texas, USA (Section D, Lot 258)"
       },
       "relationships": {
-        "parents": [],
-        "children": [],
+        "parents": [
+          {
+            "id": "I553",
+            "type": "parent"
+          },
+          {
+            "id": "I554",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I14",
+            "type": "parent"
+          },
+          {
+            "id": "I15",
+            "type": "parent"
+          },
+          {
+            "id": "I16",
+            "type": "parent"
+          }
+        ],
         "spouses": [
           {
             "id": "I27",
@@ -2218,7 +2252,10 @@
             "type": "spouse"
           }
         ],
-        "siblings": [],
+        "siblings": [
+          "I555",
+          "I556"
+        ],
         "other": [],
         "namedAfter": [],
         "namesakes": []
@@ -2240,10 +2277,14 @@
         {
           "label": "NPR (2013)",
           "url": "https://www.npr.org/2013/06/15/189202715/family-tragedy-with-a-hollywood-connection-in-run-brother-run"
+        },
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
         }
       ],
-      "story": "Houston carpet salesman, son of Nathan Stewart Berg and Mildred Besser, and older brother of Houston trial attorney David Berg (author of the 2013 memoir Run, Brother, Run). Alan was murdered on May 28, 1968 in Fort Bend County, Texas, at age 31. Charles Voyde Harrelson (actor Woody Harrelson's father) was tried for Alan's murder and acquitted by a jury in Angleton, Texas, on September 22, 1970. (Harrelson was later convicted in two unrelated murder-for-hire cases.) Harriet married Alan first. After Alan died in 1968, she married Robert Alan Weisz.",
-      "bio": "Alan Harry Berg was born on August 12, 1936, in Little Rock, Arkansas, the son of Nathan Stewart Berg and Mildred Besser and older brother of Houston trial attorney David Berg. He worked as a carpet salesman in Houston and was the first husband of Harriet 'Nini' Laviage. On May 28, 1968, Alan was murdered in Fort Bend County, Texas, at age 31, and is buried at Beth Yeshurun Cemetery in Houston. Charles Voyde Harrelson was tried for the killing and acquitted in 1970, a case later recounted in David Berg's 2013 memoir Run, Brother, Run."
+      "story": "Houston carpet salesman, son of Nathan Stewart Berg and Mildred Besser, and older brother of Houston trial attorney David Berg (author of the 2013 memoir Run, Brother, Run). Alan was murdered on May 28, 1968 in Fort Bend County, Texas, at age 31. Charles Voyde Harrelson (actor Woody Harrelson's father) was tried for Alan's murder and acquitted by a jury in Angleton, Texas, on September 22, 1970. (Harrelson was later convicted in two unrelated murder-for-hire cases.) Alan and Harriet had three children, Lisa, Jonathan, and Allison; Allison was born after Alan died and was named after him. Harriet married Alan first. After Alan died in 1968, she married Robert Alan Weisz, who became the children's stepfather.",
+      "bio": "Alan Harry Berg was born on August 12, 1936, in Little Rock, Arkansas, the son of Nathan Stewart Berg and Mildred Besser and older brother of Houston trial attorney David Berg. He worked as a carpet salesman in Houston and was the first husband of Harriet 'Nini' Laviage. He was the father of Lisa, Jonathan, and Allison, and Frasier's maternal grandfather. Harriet was expecting Allison when Alan disappeared, and Allison, named after her dad, was born a week after his remains were found. On May 28, 1968, Alan was murdered in Fort Bend County, Texas, at age 31, and is buried at Beth Yeshurun Cemetery in Houston. Charles Voyde Harrelson was tried for the killing and acquitted in 1970, a case later recounted in David Berg's 2013 memoir Run, Brother, Run."
     },
     {
       "id": "I29",
@@ -9679,7 +9720,7 @@
         "other": [
           {
             "id": "I25",
-            "type": "grandparent"
+            "type": "step-grandparent"
           },
           {
             "id": "I6",
@@ -9768,7 +9809,7 @@
         "other": [
           {
             "id": "I25",
-            "type": "grandparent"
+            "type": "step-grandparent"
           },
           {
             "id": "I6",
@@ -9849,7 +9890,7 @@
         "other": [
           {
             "id": "I25",
-            "type": "grandparent"
+            "type": "step-grandparent"
           },
           {
             "id": "I6",
@@ -9925,7 +9966,7 @@
         "other": [
           {
             "id": "I25",
-            "type": "grandparent"
+            "type": "step-grandparent"
           },
           {
             "id": "I6",
@@ -9980,7 +10021,7 @@
         "other": [
           {
             "id": "I25",
-            "type": "grandparent"
+            "type": "step-grandparent"
           },
           {
             "id": "I6",
@@ -33056,6 +33097,938 @@
         }
       ],
       "story": null
+    },
+    {
+      "id": "I553",
+      "name": "Nathan Stewart \"Nat\" Berg",
+      "relationship": "Father of Alan Harry Berg, David Berg and Linda (Berg) Todar; Frasier's maternal great-grandfather; first husband of Mildred (Besser) Berg",
+      "generation": 5,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I28",
+            "type": "parent"
+          },
+          {
+            "id": "I555",
+            "type": "parent"
+          },
+          {
+            "id": "I556",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I554",
+            "family": "F224",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #118083132 (Alan Harry Berg)",
+          "url": "https://www.findagrave.com/memorial/118083132/alan_harry-berg"
+        },
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        },
+        {
+          "label": "NPR interview with David Berg (15 Jun 2013)",
+          "url": "https://www.npr.org/2013/06/15/189202715/family-tragedy-with-a-hollywood-connection-in-run-brother-run"
+        },
+        {
+          "label": "Dorothy Marie Berg obituary, Jewish Herald-Voice (15 Mar 2018)",
+          "url": "https://jhvonline.com/dorothy-marie-berg-p24032-124.htm"
+        }
+      ],
+      "story": null,
+      "bio": "Nathan Stewart \"Nat\" Berg was the father of Alan Harry Berg, David Berg, and Linda (Berg) Todar, and Frasier's maternal great-grandfather. He married Mildred \"Millie\" Besser of North Little Rock, Arkansas. Nat trained to be a doctor, but he was expelled from medical school six weeks before graduating after he tried to swap a final exam paper. He later ran a carpet business in Houston, where Alan became his partner. In December 1946 Nat and Millie separated, and Alan went to live with his father. Nat later married Dorothy \"Dot\" Heinrich, whom he had met in Kalamazoo, Michigan. His widow Dorothy died in 2018."
+    },
+    {
+      "id": "I554",
+      "name": "Mildred \"Millie\" (Besser) Berg Filion",
+      "relationship": "Mother of Alan Harry Berg, David Berg and Linda (Berg) Todar; Frasier's maternal great-grandmother; daughter of Joe and Hattie (Siegel) Besser",
+      "generation": 5,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "F",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": "27 Apr 1918 to 15 Jul 2000",
+        "birth": "27 APR 1918",
+        "death": "15 JUL 2000"
+      },
+      "places": {
+        "display": "North Little Rock, AR to Houston, TX",
+        "birth": "North Little Rock, Pulaski County, Arkansas, USA",
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I557",
+            "type": "parent"
+          },
+          {
+            "id": "I558",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I28",
+            "type": "parent"
+          },
+          {
+            "id": "I555",
+            "type": "parent"
+          },
+          {
+            "id": "I556",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I553",
+            "family": "F224",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I559"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #118083132 (Alan Harry Berg)",
+          "url": "https://www.findagrave.com/memorial/118083132/alan_harry-berg"
+        },
+        {
+          "label": "Social Security record of Mildred Besser Filion (Mildred Besser Berg), SortedByName",
+          "url": "https://sortedbyname.com/letter_f/filion/index_10.html"
+        },
+        {
+          "label": "Social Security record naming Joe Besser and Hattie Siegel as Mildred's parents, SortedByName",
+          "url": "https://sortedbyname.com/letter_b/besser/index_16.html"
+        },
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        },
+        {
+          "label": "Chapter 16, A Murdered Brother, Lost and Found (2013)",
+          "url": "https://chapter16.org/a-murdered-brother-lost-and-found/"
+        }
+      ],
+      "story": null,
+      "bio": "Mildred \"Millie\" Besser was born on April 27, 1918, in North Little Rock, Arkansas, the daughter of Joe Besser and Hattie (Siegel) Besser. She graduated as salutatorian of North Little Rock High School and wanted to go to college, but her father would not pay tuition for a girl. She married Nathan \"Nat\" Berg, and they had three children: Alan, David, and Linda. After Nat and Millie separated in December 1946, David stayed with Millie, and she moved back to her parents' home in Arkansas, where David grew up. She later married Filion. Mildred died on July 15, 2000, and her last residence was in Houston."
+    },
+    {
+      "id": "I555",
+      "name": "David Berg",
+      "relationship": "Son of Nathan Stewart Berg and Mildred (Besser) Berg; brother of Alan Harry Berg and Linda (Berg) Todar; Houston trial lawyer and author of Run, Brother, Run (2013); Frasier's great-uncle",
+      "generation": 4,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I553",
+            "type": "parent"
+          },
+          {
+            "id": "I554",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I565",
+            "type": "parent"
+          },
+          {
+            "id": "I566",
+            "type": "parent"
+          },
+          {
+            "id": "I567",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [
+          "I28",
+          "I556"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "NPR interview with David Berg (15 Jun 2013)",
+          "url": "https://www.npr.org/2013/06/15/189202715/family-tragedy-with-a-hollywood-connection-in-run-brother-run"
+        },
+        {
+          "label": "NPR excerpt, Run, Brother, Run (6 Jun 2013)",
+          "url": "https://www.npr.org/2013/06/06/188995598/excerpt-run-brother-run"
+        },
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        },
+        {
+          "label": "Dorothy Marie Berg obituary, Jewish Herald-Voice (15 Mar 2018)",
+          "url": "https://jhvonline.com/dorothy-marie-berg-p24032-124.htm"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I556",
+      "name": "Linda (Berg) Todar",
+      "relationship": "Daughter of Nathan Stewart Berg and Mildred (Besser) Berg; sister of Alan Harry Berg and David Berg; Frasier's great-aunt",
+      "generation": 4,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I553",
+            "type": "parent"
+          },
+          {
+            "id": "I554",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I28",
+          "I555"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "NPR excerpt, Run, Brother, Run (6 Jun 2013)",
+          "url": "https://www.npr.org/2013/06/06/188995598/excerpt-run-brother-run"
+        },
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        },
+        {
+          "label": "Dorothy Marie Berg obituary, Jewish Herald-Voice (15 Mar 2018)",
+          "url": "https://jhvonline.com/dorothy-marie-berg-p24032-124.htm"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I557",
+      "name": "Joe Besser",
+      "relationship": "Father of Mildred (Besser) Berg and Maurice A. Besser; husband of Hattie (Siegel) Besser; Frasier's maternal 2x great-grandfather",
+      "generation": 6,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": "16 May 1886 to Jun 1967 (likely)",
+        "birth": "16 MAY 1886",
+        "death": "JUN 1967"
+      },
+      "places": {
+        "display": "North Little Rock, AR",
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I554",
+            "type": "parent"
+          },
+          {
+            "id": "I559",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I558",
+            "family": "F225",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "probable",
+      "sources": [
+        {
+          "label": "Social Security record naming Joe Besser and Hattie Siegel as Mildred's parents, SortedByName",
+          "url": "https://sortedbyname.com/letter_b/besser/index_16.html"
+        },
+        {
+          "label": "Maurice A. Besser obituary, Griffin Leggett Healey & Roth, Little Rock (2020)",
+          "url": "https://www.dignitymemorial.com/obituaries/little-rock-ar/maurice-besser-9166039"
+        },
+        {
+          "label": "Social Security Death Index, Joe Besser born 16 May 1886, died Jun 1967, Arkansas, SortedByName (likely match)",
+          "url": "https://sortedbyname.com/letter_b/besser/index_16.html"
+        },
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        }
+      ],
+      "story": null,
+      "bio": "Joe Besser, called \"Daddy Joe\" by his grandson David Berg, was the husband of Hattie (Siegel) Besser and the father of Mildred \"Millie\" Besser and Maurice A. Besser. The family lived in North Little Rock, Arkansas. A Social Security death record for a Joe Besser born May 16, 1886, who died in June 1967 in Arkansas, is likely his."
+    },
+    {
+      "id": "I558",
+      "name": "Hattie (Siegel) Besser",
+      "relationship": "Mother of Mildred (Besser) Berg and Maurice A. Besser; wife of Joe Besser; daughter of Herman Siegel and Sarah (Flacks) Siegel; Frasier's maternal 2x great-grandmother",
+      "generation": 6,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "F",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": "16 Jan 1891 to 5 Jan 1988",
+        "birth": "16 JAN 1891",
+        "death": "5 JAN 1988"
+      },
+      "places": {
+        "display": "Buffalo to Little Rock, AR",
+        "birth": "Buffalo",
+        "death": "Little Rock, Pulaski County, Arkansas, USA",
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I561",
+            "type": "parent"
+          },
+          {
+            "id": "I562",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I554",
+            "type": "parent"
+          },
+          {
+            "id": "I559",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I557",
+            "family": "F225",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Social Security record of Hattie S. (Siegel) Besser, SortedByName",
+          "url": "https://sortedbyname.com/letter_b/besser/index_13.html"
+        },
+        {
+          "label": "Social Security record naming Herman Siegel and Sara D. Flacks as Hattie's parents, SortedByName",
+          "url": "https://sortedbyname.com/letter_s/siegel/herman_siegel_2.html"
+        },
+        {
+          "label": "Maurice A. Besser obituary, Griffin Leggett Healey & Roth, Little Rock (2020)",
+          "url": "https://www.dignitymemorial.com/obituaries/little-rock-ar/maurice-besser-9166039"
+        },
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        }
+      ],
+      "story": null,
+      "bio": "Hattie Siegel was born on January 16, 1891, in Buffalo, the daughter of Herman Siegel and Sarah (Flacks) Siegel. She married Joe Besser, and their children were Mildred \"Millie\" Besser and Maurice A. Besser. The family lived in North Little Rock, Arkansas. Her grandson David Berg remembered \"Momma Hattie\" as the safe harbor of his childhood. She died on January 5, 1988, in Little Rock."
+    },
+    {
+      "id": "I559",
+      "name": "Maurice A. Besser",
+      "relationship": "Son of Joe and Hattie (Siegel) Besser; younger brother of Mildred (Besser) Berg; husband of Helma (Strauss) Besser; Frasier's great-granduncle",
+      "generation": 5,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "24 Aug 1922 to 2 May 2020",
+        "birth": "24 AUG 1922",
+        "death": "2 MAY 2020"
+      },
+      "places": {
+        "display": "Little Rock, AR",
+        "birth": null,
+        "death": "Little Rock, Pulaski County, Arkansas, USA",
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I557",
+            "type": "parent"
+          },
+          {
+            "id": "I558",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I563",
+            "type": "parent"
+          },
+          {
+            "id": "I564",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I560",
+            "family": "F226",
+            "order": 1,
+            "marriage": {
+              "date": "1947",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I554"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Maurice A. Besser obituary, Griffin Leggett Healey & Roth, Little Rock (2020)",
+          "url": "https://www.dignitymemorial.com/obituaries/little-rock-ar/maurice-besser-9166039"
+        },
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        }
+      ],
+      "story": null,
+      "bio": "Maurice A. Besser was born on August 24, 1922, the son of Joe and Hattie Besser and the younger brother of Mildred \"Millie\" Besser. He served in the U.S. Coast Guard from 1942 and aboard a tanker in the South Pacific from 1944 to 1946, and married Helma Strauss in 1947. He graduated from the University of Central Arkansas in 1950, worked as a wholesale liquor salesman, and later owned Besser's Liquor in Little Rock until he retired in 1982. He was a lifetime member of Synagogue Agudath Achim and twice served as its president. He helped his nephew David Berg with the family's early history for Run, Brother, Run. Maurice died on May 2, 2020, at age 97."
+    },
+    {
+      "id": "I560",
+      "name": "Helma (Strauss) Besser",
+      "relationship": "Wife of Maurice A. Besser",
+      "generation": 5,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I563",
+            "type": "parent"
+          },
+          {
+            "id": "I564",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I559",
+            "family": "F226",
+            "order": 1,
+            "marriage": {
+              "date": "1947",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Maurice A. Besser obituary, Griffin Leggett Healey & Roth, Little Rock (2020)",
+          "url": "https://www.dignitymemorial.com/obituaries/little-rock-ar/maurice-besser-9166039"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I561",
+      "name": "Herman Siegel",
+      "relationship": "Father of Hattie (Siegel) Besser; husband of Sarah (Flacks) Siegel; Frasier's maternal 3x great-grandfather",
+      "generation": 7,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "M",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I558",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I562",
+            "family": "F227",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Social Security record of Hattie S. (Siegel) Besser, SortedByName",
+          "url": "https://sortedbyname.com/letter_b/besser/index_13.html"
+        },
+        {
+          "label": "Social Security record naming Herman Siegel and Sara D. Flacks as Hattie's parents, SortedByName",
+          "url": "https://sortedbyname.com/letter_s/siegel/herman_siegel_2.html"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I562",
+      "name": "Sarah (Flacks) Siegel",
+      "relationship": "Mother of Hattie (Siegel) Besser; wife of Herman Siegel; Frasier's maternal 3x great-grandmother",
+      "generation": 7,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "F",
+      "direct": true,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I558",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I561",
+            "family": "F227",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Social Security record of Hattie S. (Siegel) Besser, SortedByName",
+          "url": "https://sortedbyname.com/letter_b/besser/index_13.html"
+        },
+        {
+          "label": "Social Security record naming Herman Siegel and Sara D. Flacks as Hattie's parents, SortedByName",
+          "url": "https://sortedbyname.com/letter_s/siegel/herman_siegel_2.html"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I563",
+      "name": "Ken Besser",
+      "relationship": "Son of Maurice A. and Helma (Strauss) Besser; Little Rock",
+      "generation": 4,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I559",
+            "type": "parent"
+          },
+          {
+            "id": "I560",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I564"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Maurice A. Besser obituary, Griffin Leggett Healey & Roth, Little Rock (2020)",
+          "url": "https://www.dignitymemorial.com/obituaries/little-rock-ar/maurice-besser-9166039"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I564",
+      "name": "Vikki (Besser) Girone",
+      "relationship": "Daughter of Maurice A. and Helma (Strauss) Besser",
+      "generation": 4,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I559",
+            "type": "parent"
+          },
+          {
+            "id": "I560",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I563"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Maurice A. Besser obituary, Griffin Leggett Healey & Roth, Little Rock (2020)",
+          "url": "https://www.dignitymemorial.com/obituaries/little-rock-ar/maurice-besser-9166039"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I565",
+      "name": "Geoff Berg",
+      "relationship": "Son of David Berg",
+      "generation": 3,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I555",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I566",
+          "I567"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I566",
+      "name": "Gabe Berg",
+      "relationship": "Son of David Berg",
+      "generation": 3,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I555",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I565",
+          "I567"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I567",
+      "name": "Caitlin Berg",
+      "relationship": "Daughter of David Berg",
+      "generation": 3,
+      "side": "frasier",
+      "branch": "Laviage / Berg",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I555",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I565",
+          "I566"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "David Berg, Run, Brother, Run (2013), Google Books preview snippets",
+          "url": "https://books.google.com/books/about/Run_Brother_Run.html?id=Voa4AwAAQBAJ"
+        }
+      ],
+      "story": null
     }
   ],
   "families": [
@@ -33177,20 +34150,7 @@
         "I25",
         "I27"
       ],
-      "children": [
-        {
-          "id": "I14",
-          "type": "parent"
-        },
-        {
-          "id": "I15",
-          "type": "parent"
-        },
-        {
-          "id": "I16",
-          "type": "parent"
-        }
-      ],
+      "children": [],
       "marriage": {
         "date": "AFT 28 MAY 1968",
         "place": null,
@@ -33321,7 +34281,20 @@
         "I28",
         "I27"
       ],
-      "children": [],
+      "children": [
+        {
+          "id": "I14",
+          "type": "parent"
+        },
+        {
+          "id": "I15",
+          "type": "parent"
+        },
+        {
+          "id": "I16",
+          "type": "parent"
+        }
+      ],
       "marriage": {
         "date": null,
         "place": null,
@@ -36441,6 +37414,103 @@
         "I552"
       ],
       "children": [],
+      "marriage": null
+    },
+    {
+      "id": "F224",
+      "partners": [
+        "I553",
+        "I554"
+      ],
+      "children": [
+        {
+          "id": "I28",
+          "type": "parent"
+        },
+        {
+          "id": "I555",
+          "type": "parent"
+        },
+        {
+          "id": "I556",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F225",
+      "partners": [
+        "I557",
+        "I558"
+      ],
+      "children": [
+        {
+          "id": "I554",
+          "type": "parent"
+        },
+        {
+          "id": "I559",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F226",
+      "partners": [
+        "I559",
+        "I560"
+      ],
+      "children": [
+        {
+          "id": "I563",
+          "type": "parent"
+        },
+        {
+          "id": "I564",
+          "type": "parent"
+        }
+      ],
+      "marriage": {
+        "date": "1947",
+        "place": null,
+        "note": null
+      }
+    },
+    {
+      "id": "F227",
+      "partners": [
+        "I561",
+        "I562"
+      ],
+      "children": [
+        {
+          "id": "I558",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F228",
+      "partners": [
+        "I555"
+      ],
+      "children": [
+        {
+          "id": "I565",
+          "type": "parent"
+        },
+        {
+          "id": "I566",
+          "type": "parent"
+        },
+        {
+          "id": "I567",
+          "type": "parent"
+        }
+      ],
       "marriage": null
     }
   ]
