@@ -151,13 +151,23 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
           ? rel.sex === "F"
             ? "Mother"
             : "Biological father"
-          : "Parent";
+          : link.type === "step-parent"
+            ? rel.sex === "F"
+              ? "Stepmother"
+              : "Stepfather"
+            : "Parent";
     relations.push({ label, person: rel });
   }
-  for (const link of person.spouseLinks) {
+  for (const [index, link] of person.spouseLinks.entries()) {
     const rel = people.get(link.id);
     if (!rel) continue;
-    const label =
+    const family = data.families.find((item) => item.id === person.fams[index]);
+    const years = [
+      family?.marriageYear ? String(family.marriageYear) : null,
+      family?.divorced ? `div. ${family.divorceYear ?? ""}`.trim() : null,
+      !family?.divorced && rel.deathYear ? `to ${rel.deathYear}` : null,
+    ].filter(Boolean);
+    const role =
       link.type === "biological co-parent"
         ? "Biological co-parent"
         : person.spouseLinks.length > 1 && link.order === 1
@@ -165,7 +175,7 @@ export function PersonSheet({ person, data, origin, onClose, onJump, onFocus, on
           : person.spouseLinks.length > 1 && link.order === 2
             ? "Second spouse"
             : "Spouse";
-    relations.push({ label, person: rel });
+    relations.push({ label: years.length ? `${role} · ${years.join(" · ")}` : role, person: rel });
   }
   for (const link of person.childLinks) {
     const rel = people.get(link.id);

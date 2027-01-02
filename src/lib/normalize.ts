@@ -363,6 +363,8 @@ export function normalizeTree(raw: RawTree): FamilyData {
       : confidences.includes("Probable")
         ? "Probable"
         : "Confirmed";
+    const note = family.marriage?.note ?? null;
+    const divorced = Boolean(note && /divorc/i.test(note));
     return {
       id: family.id,
       husband,
@@ -371,6 +373,10 @@ export function normalizeTree(raw: RawTree): FamilyData {
       marriage: family.marriage
         ? { date: family.marriage.date, place: family.marriage.place }
         : null,
+      marriageNote: note,
+      marriageYear: yearOf(family.marriage?.date ?? null),
+      divorced,
+      divorceYear: divorced ? yearOf(note) : null,
       confidence,
       onTree: true,
     };

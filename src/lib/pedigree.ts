@@ -15,6 +15,9 @@ export type ChartLink = {
   d: string;
   kind: "marriage" | "descent" | "step";
   probable: boolean;
+  label?: string;
+  labelX?: number;
+  labelY?: number;
 };
 
 type FamilyUnit = {
@@ -100,6 +103,12 @@ export function layoutPedigree(people: Person[], families: Family[], visible: Se
   seatNearbySpouses(groups, generations, familiesOf, byId, x);
   separatePeople(groups, generations, familiesOf, x);
   seatLoneAncestors(groups, byId, x);
+  separatePeople(groups, generations, familiesOf, x);
+  seatLaterSpouses(familiesOf, byId, x);
+  separatePeople(groups, generations, familiesOf, x);
+  placeBergChildrenUnderParents(units, byId, x);
+  separatePeople(groups, generations, familiesOf, x);
+  seatLaterSpouses(familiesOf, byId, x);
   separatePeople(groups, generations, familiesOf, x);
 
   for (const id of visible) {
@@ -1289,9 +1298,156 @@ function marriedInIds(people: Person[], units: FamilyUnit[], visible: Set<string
   return ids;
 }
 
+function generationRow(generation: number, byId: Map<string, Person>, x: Map<string, number>) {
+  return [...x.keys()]
+    .filter((id) => byId.get(id)?.generation === generation)
+    .sort((left, right) => (x.get(left) ?? 0) - (x.get(right) ?? 0) || left.localeCompare(right));
+}
+
+function relatedOnRow(left: Person, right: Person) {
+  if (left.spouseIds.includes(right.id) || right.spouseIds.includes(left.id)) return true;
+  if (left.siblingIds.includes(right.id) || right.siblingIds.includes(left.id)) return true;
+  return left.parentIds.some((id) => right.parentIds.includes(id));
+}
+
+function expandRowGroup(ids: string[], byId: Map<string, Person>, x: Map<string, number>) {
+  const generation = byId.get(ids[0] ?? "")?.generation;
+  if (generation == null) return [];
+  const row = generationRow(generation, byId, x);
+  const wanted = new Set(ids.filter((id) => x.has(id)));
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const id of [...wanted]) {
+      const index = row.indexOf(id);
+      for (const neighbor of [row[index - 1], row[index + 1]]) {
+        if (!neighbor || wanted.has(neighbor)) continue;
+        const person = byId.get(id);
+        const other = byId.get(neighbor);
+        if (!person || !other) continue;
+        if (Math.abs((x.get(id) ?? 0) - (x.get(neighbor) ?? 0)) > NODE_W + COUPLE_GAP + 8) continue;
+        if (!relatedOnRow(person, other)) continue;
+        wanted.add(neighbor);
+        grew = true;
+      }
+    }
+  }
+  const group = row.filter((id) => wanted.has(id));
+  if (!group.length) return [];
+  const indexes = group.map((id) => row.indexOf(id));
+  if (Math.max(...indexes) - Math.min(...indexes) + 1 !== group.length) return [];
+  return group;
+}
+
+function shiftNearbySubtree(
+  id: string,
+  delta: number,
+  byId: Map<string, Person>,
+  x: Map<string, number>,
+  seen: Set<string>,
+) {
+  if (seen.has(id) || Math.abs(delta) < 0.5 || !x.has(id)) return;
+  seen.add(id);
+  const before = x.get(id) ?? 0;
+  x.set(id, before + delta);
+  for (const spouseId of byId.get(id)?.spouseIds ?? []) {
+    if (!x.has(spouseId) || seen.has(spouseId)) continue;
+    if (Math.abs((x.get(spouseId) ?? 0) - before) <= NODE_W + COUPLE_GAP + 8) {
+      shiftNearbySubtree(spouseId, delta, byId, x, seen);
+    }
+  }
+  for (const childId of byId.get(id)?.childIds ?? []) {
+    if (x.has(childId)) shiftNearbySubtree(childId, delta, byId, x, seen);
+  }
+}
+
+function seatLaterSpouses(
+  familiesOf: Map<string, FamilyUnit[]>,
+  byId: Map<string, Person>,
+  x: Map<string, number>,
+) {
+  const slot = NODE_W + COUPLE_GAP;
+  const people = [...byId.values()].filter((person) => x.has(person.id)).sort((left, right) => left.id.localeCompare(right.id));
+  for (const person of people) {
+    const spouses = (familiesOf.get(person.id) ?? [])
+      .flatMap((unit) => unit.partners.filter((id) => id !== person.id && x.has(id)))
+      .filter((id, index, list) => list.indexOf(id) === index)
+      .sort((left, right) => marriageOrder(person, left) - marriageOrder(person, right) || left.localeCompare(right));
+    if (spouses.length < 2) continue;
+    spouses.forEach((spouseId, index) => {
+      const personX = x.get(person.id) ?? 0;
+      const spouseX = x.get(spouseId) ?? 0;
+      if (Math.abs(spouseX - personX) <= slot + 2) return;
+      if (Math.abs(spouseX - personX) > 1600) return;
+      const firstX = x.get(spouses[0]) ?? personX;
+      const side = index === 0 ? (spouseX < personX ? -1 : 1) : firstX <= personX ? 1 : -1;
+      const target = personX + side * slot;
+      const row = generationRow(person.generation, byId, x);
+      const blockers = row.filter((id) => {
+        if (id === person.id || id === spouseId) return false;
+        const value = x.get(id) ?? 0;
+        const between = side > 0 ? value > personX + 1 && value < spouseX - 1 : value < personX - 1 && value > spouseX + 1;
+        return between || Math.abs(value - target) < NODE_W + 4;
+      });
+      if (blockers.length) {
+        const group = expandRowGroup(blockers, byId, x);
+        if (!group.length || group.includes(person.id) || group.includes(spouseId)) return;
+        const push = side > 0
+          ? target + slot - Math.min(...group.map((id) => x.get(id) ?? 0))
+          : target - slot - Math.max(...group.map((id) => x.get(id) ?? 0));
+        const seen = new Set<string>([person.id, spouseId]);
+        for (const id of group) shiftNearbySubtree(id, push, byId, x, seen);
+      }
+      shiftNearbySubtree(spouseId, target - (x.get(spouseId) ?? 0), byId, x, new Set([person.id]));
+    });
+  }
+}
+
+function placeBergChildrenUnderParents(
+  units: FamilyUnit[],
+  byId: Map<string, Person>,
+  x: Map<string, number>,
+) {
+  const unit = units.find((item) => item.id === "F13");
+  if (!unit) return;
+  const partners = unit.partners.filter((id) => x.has(id));
+  const children = unit.children.filter((id) => x.has(id));
+  if (partners.length < 2 || !children.length) return;
+  if (Math.abs((x.get(partners[0]) ?? 0) - (x.get(partners[1]) ?? 0)) > NODE_W + COUPLE_GAP + 4) return;
+  const block = expandRowGroup(children, byId, x);
+  if (!block.length || children.some((id) => !block.includes(id))) return;
+  const parentMid = partners.reduce((sum, id) => sum + (x.get(id) ?? 0), 0) / partners.length;
+  const blockLeft = Math.min(...block.map((id) => x.get(id) ?? 0));
+  const blockRight = Math.max(...block.map((id) => x.get(id) ?? 0));
+  const delta = parentMid - (blockLeft + blockRight) / 2;
+  if (Math.abs(delta) < 16) return;
+  const generation = byId.get(block[0])?.generation ?? 1;
+  const newLeft = blockLeft + delta;
+  const newRight = blockRight + delta;
+  const row = generationRow(generation, byId, x);
+  const hit = row.filter((id) => {
+    if (block.includes(id)) return false;
+    const value = x.get(id) ?? 0;
+    return value >= newLeft - NODE_W && value <= newRight + NODE_W;
+  });
+  const occupants = hit.length ? expandRowGroup(hit, byId, x) : [];
+  if (hit.length && (!occupants.length || occupants.some((id) => partners.includes(id) || block.includes(id)))) return;
+  if (occupants.length) {
+    const occLeft = Math.min(...occupants.map((id) => x.get(id) ?? 0));
+    const occRight = Math.max(...occupants.map((id) => x.get(id) ?? 0));
+    const push = delta > 0
+      ? Math.min(0, newLeft - NODE_W - SIB_GAP - occRight)
+      : Math.max(0, newRight + NODE_W + SIB_GAP - occLeft);
+    const seen = new Set<string>(block);
+    for (const id of occupants) shiftNearbySubtree(id, push, byId, x, seen);
+  }
+  const seen = new Set<string>();
+  for (const id of block) shiftNearbySubtree(id, delta, byId, x, seen);
+}
+
 function childIsStep(child: Person | undefined, partners: string[]) {
   if (!child) return false;
-  return child.parentLinks.some((link) => partners.includes(link.id) && (link.type === "adoptive" || link.type === "step-parent"));
+  return child.parentLinks.some((link) => partners.includes(link.id) && link.type === "step-parent");
 }
 
 function buildLinks(
@@ -1380,6 +1536,40 @@ function buildLinks(
         probable: bar.unit.probable,
       });
     }
+  }
+
+  const stepGroups = new Map<string, string[]>();
+  for (const person of byId.values()) {
+    if (!visible.has(person.id) || !x.has(person.id)) continue;
+    for (const link of person.parentLinks) {
+      if (link.type !== "step-parent" || !visible.has(link.id) || !x.has(link.id)) continue;
+      const partnerOfChildFamily = units.some((unit) => unit.partners.includes(link.id) && unit.children.includes(person.id));
+      if (partnerOfChildFamily) continue;
+      const list = stepGroups.get(link.id) ?? [];
+      list.push(person.id);
+      stepGroups.set(link.id, list);
+    }
+  }
+  for (const [parentId, childIds] of stepGroups) {
+    const parent = byId.get(parentId);
+    const parentX = x.get(parentId) ?? 0;
+    const parentY = (genY[parent?.generation ?? 1] ?? 1510) + NODE_H / 2 - 4;
+    const kids = childIds
+      .map((id) => ({ id, x: x.get(id) ?? 0, y: (genY[byId.get(id)?.generation ?? 1] ?? 1510) - NODE_H / 2 + 2 }))
+      .sort((left, right) => left.x - right.x);
+    const barY = Math.min(...kids.map((child) => child.y)) - 18;
+    const left = Math.min(parentX, ...kids.map((child) => child.x));
+    const right = Math.max(parentX, ...kids.map((child) => child.x));
+    const drops = kids.map((child) => `M ${child.x} ${barY} V ${child.y}`).join(" ");
+    links.push({
+      key: `step-${parentId}`,
+      d: `M ${parentX} ${parentY} V ${barY} M ${left} ${barY} H ${right} ${drops}`,
+      kind: "step",
+      probable: false,
+      label: "step",
+      labelX: (parentX + (Math.min(...kids.map((child) => child.x)) + Math.max(...kids.map((child) => child.x))) / 2) / 2,
+      labelY: barY - 6,
+    });
   }
   return links;
 }

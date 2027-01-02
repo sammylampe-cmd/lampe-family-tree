@@ -421,6 +421,43 @@ assertExpandedLayout("Sammy's side expanded", sammyLayout);
 assertExpandedLayout("Frasier's side expanded", frasierLayout);
 assertExpandedLayout("Everyone", everyone);
 
+function assertCouples(label: string, layout: ReturnType<typeof layoutTree>) {
+  const nodes = new Map(layout.nodes.map((node) => [node.id, node]));
+  const gap = (left: string, right: string) => {
+    const a = nodes.get(left);
+    const b = nodes.get(right);
+    return a && b ? Math.abs(a.x - b.x) : null;
+  };
+  if (nodes.has("I27") && nodes.has("I28") && nodes.has("I25")) {
+    const alan = gap("I27", "I28");
+    const robert = gap("I27", "I25");
+    if (alan == null || alan > 170 || robert == null || robert > 170) {
+      fail(`${label}: Nini is not beside Alan and Robert`);
+    }
+  }
+  if (nodes.has("I14") && nodes.has("I15") && nodes.has("I16") && nodes.has("I27") && nodes.has("I28")) {
+    const parentMid = ((nodes.get("I27")?.x ?? 0) + (nodes.get("I28")?.x ?? 0)) / 2;
+    const kids = ["I14", "I15", "I16"].map((id) => nodes.get(id)?.x ?? 0);
+    const childMid = (Math.min(...kids) + Math.max(...kids)) / 2;
+    if (Math.abs(childMid - parentMid) > 220) fail(`${label}: Lisa, Jonathan, and Allison are not under Alan and Nini`);
+  }
+  if (nodes.has("I515") && nodes.has("I403") && nodes.has("I516")) {
+    const bill = gap("I515", "I403");
+    const daniel = gap("I515", "I516");
+    if (bill == null || bill > 170 || daniel == null || daniel > 170) {
+      fail(`${label}: Marilyn is not beside Bill and Daniel`);
+    }
+  }
+}
+
+assertCouples("Frasier's side expanded", frasierLayout);
+assertCouples("Everyone", everyone);
+
+const billMarriage = data.families.find((family) => family.id === "F164");
+const alanMarriage = data.families.find((family) => family.id === "F13");
+if (!billMarriage?.divorced || billMarriage.divorceYear !== 1981) fail("Marilyn and Bill should be marked divorced in 1981");
+if (alanMarriage?.divorced) fail("Alan and Harriet's marriage ended by death, not divorce");
+
 console.log(`rendered nodes ${everyone.nodes.length} == ${expected} people`);
 console.log(`Sammy's side ${sammySide.size}`);
 console.log(`Frasier's side ${frasierSide.size}`);

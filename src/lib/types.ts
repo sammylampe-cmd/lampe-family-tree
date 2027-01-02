@@ -89,6 +89,10 @@ export type Family = {
   wife: string | null;
   children: string[];
   marriage: LifeEvent;
+  marriageNote: string | null;
+  marriageYear: number | null;
+  divorced: boolean;
+  divorceYear: number | null;
   confidence: Confidence;
   onTree: boolean;
 };

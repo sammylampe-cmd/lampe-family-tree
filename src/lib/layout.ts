@@ -353,7 +353,7 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
   const { visible, anchors, byId } = visiblePeople(data, options);
   const generations = [8, 7, 6, 5, 4, 3, 2, 1];
   const rows = new Map<number, Person[]>();
-  const pedigree = options.showEveryone ? layoutPedigree(data.people, data.families, visible, GEN_Y) : null;
+  const pedigree = layoutPedigree(data.people, data.families, visible, GEN_Y);
   let widest = 1;
 
   for (const generation of generations) {
@@ -426,10 +426,11 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
     });
   }
 
-  return { nodes, clusters, canvasW, canvasH, visibleIds: visible };
+  return { nodes, clusters, canvasW, canvasH, visibleIds: visible, links: pedigree.links };
 }
 
 const FOCUS_SLOT = NODE_W + 18;
+const FOCUS_COUPLE = NODE_W + 64;
 const FOCUS_ROW = 176;
 
 function byAge(a: Person, b: Person) {
@@ -455,7 +456,10 @@ export function layoutFocus(data: FamilyData, focusId: string, includeRing: bool
   if (!focus) return empty;
 
   const taken = new Set<string>([focus.id]);
-  const spouses = visibleRelatives(byId, focus.spouseIds, taken);
+  const spouses = visibleRelatives(byId, focus.spouseIds, taken).sort((left, right) => {
+    const order = (id: string) => focus.spouseLinks.find((link) => link.id === id)?.order ?? 99;
+    return order(left.id) - order(right.id) || left.displayName.localeCompare(right.displayName);
+  });
   const siblings = visibleRelatives(byId, focus.siblingIds, taken).sort(byAge);
   const parents = visibleRelatives(byId, focus.parentIds, taken).sort(byAge);
   const children = visibleRelatives(byId, focus.childIds, taken).sort(byAge);
@@ -470,39 +474,136 @@ export function layoutFocus(data: FamilyData, focusId: string, includeRing: bool
 
   const leftSiblings = siblings.filter((_, index) => index % 2 === 0);
   const rightSiblings = siblings.filter((_, index) => index % 2 === 1);
-  const focusRow = [...leftSiblings, focus, ...spouses, ...rightSiblings];
+  const focusRow = spouses.length > 1
+    ? [...leftSiblings, spouses[0], focus, ...spouses.slice(1), ...rightSiblings]
+    : [...leftSiblings, focus, ...spouses, ...rightSiblings];
+  const parentRow = orderFocusCouples(parents);
   const rows: { people: Person[]; faded: boolean }[] = [];
-  if (grandparents.length) rows.push({ people: grandparents, faded: true });
-  if (parents.length) rows.push({ people: parents, faded: false });
+  if (grandparents.length) rows.push({ people: orderFocusCouples(grandparents), faded: true });
+  if (parentRow.length) rows.push({ people: parentRow, faded: false });
   rows.push({ people: focusRow, faded: false });
   if (children.length) rows.push({ people: children, faded: false });
   if (grandkids.length) rows.push({ people: grandkids, faded: true });
 
   const widest = Math.max(1, ...rows.map((row) => row.people.length));
   const pad = NODE_W / 2 + 36;
-  const provisional = Math.max(420, pad * 2 + (widest - 1) * FOCUS_SLOT);
+  const provisional = Math.max(420, pad * 2 + (widest - 1) * FOCUS_COUPLE);
+  const xOf = new Map<string, number>();
+  const gapBetween = (left: Person, right: Person) =>
+    left.spouseIds.includes(right.id) || right.spouseIds.includes(left.id) ? FOCUS_COUPLE : FOCUS_SLOT;
+
+  const focusAt = focusRow.findIndex((person) => person.id === focus.id);
+  xOf.set(focus.id, 0);
+  for (let index = focusAt - 1; index >= 0; index -= 1) {
+    xOf.set(focusRow[index].id, (xOf.get(focusRow[index + 1].id) ?? 0) - gapBetween(focusRow[index], focusRow[index + 1]));
+  }
+  for (let index = focusAt + 1; index < focusRow.length; index += 1) {
+    xOf.set(focusRow[index].id, (xOf.get(focusRow[index - 1].id) ?? 0) + gapBetween(focusRow[index - 1], focusRow[index]));
+  }
+
+  const placeCentered = (people: Person[], anchor: number) => {
+    if (!people.length) return;
+    const gaps = people.slice(1).map((person, index) => gapBetween(people[index], person));
+    const span = gaps.reduce((sum, gap) => sum + gap, 0);
+    let cursor = anchor - span / 2;
+    people.forEach((person, index) => {
+      xOf.set(person.id, cursor);
+      cursor += gaps[index] ?? 0;
+    });
+  };
+
+  const marriageAnchor = (child: Person, fallback: number) => {
+    const family = data.families.find((item) =>
+      item.children.includes(child.id) &&
+      [item.husband, item.wife].some((id) => id && xOf.has(id)),
+    );
+    const xs = [family?.husband, family?.wife]
+      .map((id) => (id ? xOf.get(id) : undefined))
+      .filter((value): value is number => value != null);
+    if (!xs.length) return fallback;
+    return xs.reduce((sum, value) => sum + value, 0) / xs.length;
+  };
+
+  const placeByMarriage = (people: Person[], fallback: number) => {
+    const groups = new Map<number, Person[]>();
+    for (const person of people) {
+      const anchor = Math.round(marriageAnchor(person, fallback));
+      const list = groups.get(anchor) ?? [];
+      list.push(person);
+      groups.set(anchor, list);
+    }
+    const placedGroups: { left: number; right: number }[] = [];
+    for (const [anchor, group] of [...groups.entries()].sort((a, b) => a[0] - b[0])) {
+      const gaps = group.slice(1).map((person, index) => gapBetween(group[index], person));
+      const span = gaps.reduce((sum, gap) => sum + gap, 0);
+      let left = anchor - span / 2;
+      let right = anchor + span / 2;
+      for (const prior of placedGroups) {
+        if (left < prior.right + FOCUS_SLOT) {
+          const push = prior.right + FOCUS_SLOT - left;
+          left += push;
+          right += push;
+        }
+      }
+      let cursor = left;
+      group.forEach((person, index) => {
+        xOf.set(person.id, cursor);
+        cursor += gaps[index] ?? 0;
+      });
+      placedGroups.push({ left, right });
+    }
+  };
+
+  if (parentRow.length) {
+    const bioFamily = data.families.find((family) =>
+      family.children.includes(focus.id) &&
+      Boolean(family.husband && family.wife) &&
+      parentRow.some((person) => person.id === family.husband) &&
+      parentRow.some((person) => person.id === family.wife),
+    );
+    if (bioFamily?.husband && bioFamily.wife) {
+      const husband = parentRow.find((person) => person.id === bioFamily.husband);
+      const wife = parentRow.find((person) => person.id === bioFamily.wife);
+      if (husband && wife) {
+        const remarried = [husband, wife].find((person) => person.spouseLinks.length > 1) ?? wife;
+        const first = remarried.spouseLinks.find((link) => link.order === 1)?.id;
+        const leftParent = first === husband.id || (first !== wife.id && husband.birthYear != null && wife.birthYear != null && husband.birthYear <= wife.birthYear) ? husband : wife;
+        const rightParent = leftParent.id === husband.id ? wife : husband;
+        xOf.set(leftParent.id, -FOCUS_COUPLE / 2);
+        xOf.set(rightParent.id, FOCUS_COUPLE / 2);
+        const extras = parentRow.filter((person) => person.id !== husband.id && person.id !== wife.id);
+        let leftEdge = -FOCUS_COUPLE / 2;
+        let rightEdge = FOCUS_COUPLE / 2;
+        for (const extra of extras) {
+          const beside = extra.spouseIds.includes(leftParent.id) ? leftParent : rightParent;
+          if (beside.id === leftParent.id) {
+            leftEdge -= FOCUS_COUPLE;
+            xOf.set(extra.id, leftEdge);
+          } else {
+            rightEdge += FOCUS_COUPLE;
+            xOf.set(extra.id, rightEdge);
+          }
+        }
+      }
+    } else {
+      placeCentered(parentRow, 0);
+    }
+  }
+
+  const parentAnchor = parentRow.length
+    ? parentRow.reduce((sum, person) => sum + (xOf.get(person.id) ?? 0), 0) / parentRow.length
+    : 0;
+  if (grandparents.length) placeCentered(orderFocusCouples(grandparents), parentAnchor);
+  if (children.length) placeByMarriage(children, 0);
+  if (grandkids.length) placeByMarriage(grandkids, 0);
+
   const placed: Placed[] = [];
   rows.forEach((row, rowIndex) => {
     const y = 96 + rowIndex * FOCUS_ROW;
-    const focusAt = row.people.findIndex((person) => person.id === focus.id);
-    if (focusAt >= 0) {
-      row.people.forEach((person, index) => {
-        placed.push({
-          ...person,
-          x: provisional / 2 + (index - focusAt) * FOCUS_SLOT,
-          y,
-          hiddenFamily: 0,
-          faded: false,
-        });
-      });
-      return;
-    }
-    const span = Math.max(row.people.length - 1, 0) * FOCUS_SLOT;
-    const start = provisional / 2 - span / 2;
-    row.people.forEach((person, index) => {
+    row.people.forEach((person) => {
       placed.push({
         ...person,
-        x: row.people.length === 1 ? provisional / 2 : start + index * FOCUS_SLOT,
+        x: provisional / 2 + (xOf.get(person.id) ?? 0),
         y,
         hiddenFamily: 0,
         faded: row.faded,
@@ -523,6 +624,40 @@ export function layoutFocus(data: FamilyData, focusId: string, includeRing: bool
     canvasH: 96 + Math.max(rows.length - 1, 0) * FOCUS_ROW + NODE_H + 48,
     visibleIds: new Set(nodes.map((node) => node.id)),
   };
+}
+
+function orderFocusCouples(people: Person[]) {
+  const remaining = [...people];
+  const ordered: Person[] = [];
+  const remarried = remaining.filter((person) => person.spouseLinks.filter((link) => remaining.some((other) => other.id === link.id)).length > 1);
+  const queue = [...remarried, ...remaining.filter((person) => !remarried.includes(person))];
+  for (const person of queue) {
+    if (!remaining.includes(person)) continue;
+    const spouses = person.spouseLinks
+      .filter((link) => remaining.some((other) => other.id === link.id))
+      .sort((left, right) => (left.order ?? 99) - (right.order ?? 99))
+      .map((link) => remaining.find((other) => other.id === link.id))
+      .filter((other): other is Person => Boolean(other));
+    if (spouses.length > 1) {
+      ordered.push(spouses[0], person, ...spouses.slice(1));
+      for (const member of [person, ...spouses]) {
+        const index = remaining.indexOf(member);
+        if (index >= 0) remaining.splice(index, 1);
+      }
+      continue;
+    }
+    if (spouses.length === 1) {
+      ordered.push(person, spouses[0]);
+      for (const member of [person, spouses[0]]) {
+        const index = remaining.indexOf(member);
+        if (index >= 0) remaining.splice(index, 1);
+      }
+      continue;
+    }
+    ordered.push(person);
+    remaining.splice(remaining.indexOf(person), 1);
+  }
+  return ordered;
 }
 
 export function focusPoint(nodes: Placed[], canvasW: number, canvasH: number) {

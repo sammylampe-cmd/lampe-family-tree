@@ -453,11 +453,75 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--muted);
 }
 
+.couple-frame {
+  position: absolute;
+  border: 1.5px solid rgba(90, 80, 68, 0.28);
+  border-radius: 22px;
+  background: rgba(255, 250, 244, 0.55);
+  pointer-events: none;
+  z-index: 0;
+}
+.couple-frame.divorced {
+  border-style: dashed;
+  border-color: rgba(122, 84, 48, 0.42);
+}
+.link-label {
+  fill: #5c5146;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.div-label { fill: #8a4b28; }
+.step-label { fill: #7a5430; }
+.tree-legend {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card);
+}
+.tree-legend div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.legend-swatch {
+  width: 34px;
+  height: 0;
+  border-top: 2.5px solid rgba(74, 62, 48, 0.88);
+  position: relative;
+}
+.legend-swatch.married::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: -6px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid rgba(74, 62, 48, 0.88);
+  border-radius: 50%;
+  background: var(--card);
+}
+.legend-swatch.divorced {
+  border-top-style: dashed;
+  border-color: rgba(122, 84, 48, 0.8);
+}
+.legend-swatch.step {
+  border-top-style: dotted;
+  border-color: rgba(122, 84, 48, 0.78);
+}
+.legend-swatch.descent {
+  border-top-width: 1.5px;
+  border-color: rgba(90, 80, 68, 0.42);
+}
 .person-slot {
   position: absolute;
   width: 112px;
   transform: translate(-50%, -62px);
   transition: left 460ms var(--spring), top 460ms var(--spring), opacity 320ms ease;
+  z-index: 1;
 }
 .person-slot.faded { opacity: 0.42; }
 .person-slot.focused .person-card {

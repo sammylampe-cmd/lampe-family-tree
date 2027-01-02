@@ -594,6 +594,12 @@ export function FamilyApp({ initialData }: { initialData: FamilyData }) {
           <section className="sheet detent-medium more-sheet" role="dialog" aria-modal="true" aria-label="More">
             <div className="grabber" />
             <h2>More</h2>
+            <div className="tree-legend" aria-label="Tree legend">
+              <div><span className="legend-swatch married" aria-hidden="true" />Married</div>
+              <div><span className="legend-swatch divorced" aria-hidden="true" />Divorced</div>
+              <div><span className="legend-swatch step" aria-hidden="true" />Step</div>
+              <div><span className="legend-swatch descent" aria-hidden="true" />Parent to child</div>
+            </div>
             <div className="inset-group">
               <button
                 className="inset-row more-row"

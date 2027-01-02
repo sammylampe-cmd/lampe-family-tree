@@ -5,7 +5,7 @@ import { Avatar } from "./Avatar";
 import { FocusPeek } from "./FocusPeek";
 import { LocateIcon } from "./Icons";
 import { prefersReducedMotion } from "@/lib/haptics";
-import { focusPoint, layoutFocus, layoutTree, NODE_H, type SideId } from "@/lib/layout";
+import { focusPoint, layoutFocus, layoutTree, NODE_H, NODE_W, type SideId } from "@/lib/layout";
 import type { FamilyData, FilterId, Person } from "@/lib/types";
 
 type Props = {
@@ -480,39 +480,106 @@ export function TreeCanvas({
     [layout.nodes, windowBox],
   );
 
+  const couples = useMemo(() => {
+    return data.families.flatMap((family) => {
+      if (!family.husband || !family.wife) return [];
+      const husband = byId.get(family.husband);
+      const wife = byId.get(family.wife);
+      if (!husband || !wife) return [];
+      if (Math.abs(husband.x - wife.x) > NODE_W + 80) return [];
+      const left = husband.x <= wife.x ? husband : wife;
+      const right = left.id === husband.id ? wife : husband;
+      const remarriedPartner = [husband, wife]
+        .filter((person) => person.spouseLinks.length > 1)
+        .sort((left, right) => right.spouseLinks.length - left.spouseLinks.length)[0];
+      const remarried = Boolean(remarriedPartner);
+      const order = remarriedPartner
+        ? remarriedPartner.spouseLinks.find((link) => link.id === (remarriedPartner.id === husband.id ? wife.id : husband.id))?.order ?? null
+        : null;
+      return [{
+        id: family.id,
+        leftX: left.x,
+        rightX: right.x,
+        y: (left.y + right.y) / 2,
+        year: family.marriageYear,
+        divorced: family.divorced,
+        ordinal: remarried && order ? (order === 1 ? "1st" : order === 2 ? "2nd" : `${order}`) : null,
+      }];
+    });
+  }, [data.families, byId]);
+
   const lines = useMemo(() => {
     if (layout.links) {
-      return layout.links.map((link) => ({
-        key: link.key,
-        d: link.d,
-        kind: link.kind,
-        probable: link.probable,
-      }));
+      return layout.links
+        .filter((link) => link.kind !== "marriage")
+        .map((link) => ({
+          key: link.key,
+          d: link.d,
+          kind: link.kind,
+          probable: link.probable,
+          label: link.label,
+          labelX: link.labelX,
+          labelY: link.labelY,
+        }));
     }
-    return data.families.flatMap((family) => {
+    const familyLines = data.families.flatMap((family) => {
       if (family.onTree === false) return [];
       const parents = [family.husband, family.wife]
         .map((id) => (id ? byId.get(id) : null))
         .filter((node): node is NonNullable<typeof node> => Boolean(node));
+      if (!parents.length) return [];
+      const midX = parents.reduce((sum, parent) => sum + parent.x, 0) / parents.length;
+      const parentY = parents.reduce((sum, parent) => sum + parent.y, 0) / parents.length;
       return family.children.flatMap((childId) => {
         const child = byId.get(childId);
         if (!child) return [];
-        return parents.flatMap((parent) => {
-          const left = Math.min(parent.x, child.x);
-          const right = Math.max(parent.x, child.x);
-          const top = Math.min(parent.y, child.y);
-          const bottom = Math.max(parent.y, child.y);
-          if (right < windowBox.left || left > windowBox.right || bottom < windowBox.top || top > windowBox.bottom) return [];
-          return [{
-            key: `${family.id}-${parent.id}-${child.id}`,
-            d: `M ${parent.x} ${parent.y + NODE_H / 2 - 8} C ${parent.x} ${(parent.y + child.y) / 2}, ${child.x} ${(parent.y + child.y) / 2}, ${child.x} ${child.y - NODE_H / 2 + 8}`,
-            kind: "descent" as const,
-            probable: family.confidence === "Probable",
-          }];
-        });
+        const step = child.parentLinks.some((link) => parents.some((parent) => parent.id === link.id) && link.type === "step-parent");
+        return [{
+          key: `${family.id}-${child.id}`,
+          d: `M ${midX} ${parentY + NODE_H / 2 - 8} C ${midX} ${(parentY + child.y) / 2}, ${child.x} ${(parentY + child.y) / 2}, ${child.x} ${child.y - NODE_H / 2 + 8}`,
+          kind: step ? "step" as const : "descent" as const,
+          probable: family.confidence === "Probable",
+          label: undefined as string | undefined,
+          labelX: undefined as number | undefined,
+          labelY: undefined as number | undefined,
+        }];
       });
     });
-  }, [data.families, byId, windowBox, layout.links]);
+    const stepGroups = new Map<string, { parent: NonNullable<ReturnType<typeof byId.get>>; children: NonNullable<ReturnType<typeof byId.get>>[] }>();
+    for (const person of data.people) {
+      const child = byId.get(person.id);
+      if (!child) continue;
+      for (const link of person.parentLinks) {
+        if (link.type !== "step-parent") continue;
+        const parent = byId.get(link.id);
+        if (!parent) continue;
+        const inFamily = data.families.some((family) => family.children.includes(person.id) && (family.husband === link.id || family.wife === link.id));
+        if (inFamily) continue;
+        const group = stepGroups.get(link.id) ?? { parent, children: [] };
+        group.children.push(child);
+        stepGroups.set(link.id, group);
+      }
+    }
+    const stepLines = [...stepGroups.entries()].map(([parentId, group]) => {
+      const kids = [...group.children].sort((left, right) => left.x - right.x);
+      const parentBottom = group.parent.y + NODE_H / 2 - 4;
+      const childTop = Math.min(...kids.map((child) => child.y)) - NODE_H / 2 + 2;
+      const barY = childTop - 18;
+      const left = Math.min(group.parent.x, ...kids.map((child) => child.x));
+      const right = Math.max(group.parent.x, ...kids.map((child) => child.x));
+      const drops = kids.map((child) => `M ${child.x} ${barY} V ${child.y - NODE_H / 2 + 2}`).join(" ");
+      return {
+        key: `step-${parentId}`,
+        d: `M ${group.parent.x} ${parentBottom} V ${barY} M ${left} ${barY} H ${right} ${drops}`,
+        kind: "step" as const,
+        probable: false,
+        label: "step",
+        labelX: (group.parent.x + (left + right) / 2) / 2,
+        labelY: barY - 6,
+      };
+    });
+    return [...familyLines, ...stepLines];
+  }, [data.families, data.people, byId, layout.links]);
 
   return (
     <div className="tree-stage">
@@ -567,18 +634,58 @@ export function TreeCanvas({
         >
           {!familyFocusId && detail === "card" && <div className="side-label" style={{ left: 24, top: 24 }}>Sammy’s side</div>}
           {!familyFocusId && detail === "card" && <div className="side-label" style={{ right: 24, top: 24 }}>Frasier’s side</div>}
+          {detail === "card" && couples.map((couple) => (
+            <div
+              key={`frame-${couple.id}`}
+              className={`couple-frame ${couple.divorced ? "divorced" : ""}`}
+              style={{
+                left: couple.leftX - NODE_W / 2 - 8,
+                top: couple.y - NODE_H / 2 - 10,
+                width: couple.rightX - couple.leftX + NODE_W + 16,
+                height: NODE_H + 28,
+              }}
+            />
+          ))}
           <svg width={layout.canvasW} height={layout.canvasH} style={{ position: "absolute", inset: 0 }}>
             {lines.map((line) => (
-              <path
-                key={line.key}
-                d={line.d}
-                fill="none"
-                stroke={line.kind === "marriage" ? "rgba(90,80,68,0.72)" : line.probable ? "rgba(154,107,18,0.55)" : "rgba(90,80,68,0.42)"}
-                strokeWidth={(detail === "card" ? (line.kind === "marriage" ? 2.2 : line.probable ? 2 : 1.6) : 1.35) / Math.min(view.scale, 1)}
-                strokeDasharray={line.kind === "step" || line.probable ? "6 5" : undefined}
-                strokeLinecap="round"
-              />
+              <g key={line.key}>
+                <path
+                  d={line.d}
+                  fill="none"
+                  stroke={line.kind === "step" ? "rgba(122, 84, 48, 0.78)" : line.probable ? "rgba(154,107,18,0.55)" : "rgba(90,80,68,0.42)"}
+                  strokeWidth={(detail === "card" ? (line.kind === "step" ? 1.8 : line.probable ? 2 : 1.6) : 1.35) / Math.min(view.scale, 1)}
+                  strokeDasharray={line.kind === "step" ? "1.5 4.5" : line.probable ? "6 5" : undefined}
+                  strokeLinecap="round"
+                />
+                {line.label && line.labelX != null && line.labelY != null && detail === "card" ? (
+                  <text x={line.labelX} y={line.labelY} textAnchor="middle" className="link-label step-label">{line.label}</text>
+                ) : null}
+              </g>
             ))}
+            {couples.map((couple) => {
+              const mid = (couple.leftX + couple.rightX) / 2;
+              const leftEdge = couple.leftX + NODE_W / 2;
+              const rightEdge = couple.rightX - NODE_W / 2;
+              const stroke = couple.divorced ? "rgba(122, 84, 48, 0.8)" : "rgba(74, 62, 48, 0.88)";
+              const dash = couple.divorced ? "5 4" : undefined;
+              const width = (detail === "card" ? 2.1 : 1.4) / Math.min(view.scale, 1);
+              return (
+                <g key={`marriage-${couple.id}`}>
+                  <path d={`M ${leftEdge} ${couple.y - 3} H ${rightEdge}`} fill="none" stroke={stroke} strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" />
+                  <path d={`M ${leftEdge} ${couple.y + 3} H ${rightEdge}`} fill="none" stroke={stroke} strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" />
+                  <circle cx={mid} cy={couple.y} r={detail === "card" ? 6 : 4} fill="var(--card, #fffaf4)" stroke={stroke} strokeWidth={width} strokeDasharray={dash} />
+                  {detail === "card" && couple.ordinal ? (
+                    <text x={mid} y={couple.y - 12} textAnchor="middle" className="link-label">{couple.ordinal}</text>
+                  ) : null}
+                  {detail === "card" && couple.year ? (
+                    <text x={mid} y={couple.y + 20} textAnchor="middle" className="link-label">{couple.year}</text>
+                  ) : null}
+                  {detail === "card" && couple.divorced ? (
+                    <text x={mid} y={couple.y + (couple.year ? 34 : 20)} textAnchor="middle" className="link-label div-label">div.</text>
+                  ) : null}
+                </g>
+              );
+            })}
           </svg>
           {visibleNodes.map((node) => (
             <div
