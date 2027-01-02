@@ -34019,14 +34019,14 @@
       "branch": "Laviage / Nathan",
       "sex": "F",
       "direct": false,
-      "living": true,
+      "living": false,
       "dates": {
-        "display": null,
-        "birth": null,
-        "death": null
+        "display": "1953 to 17 Sep 2019",
+        "birth": "1953",
+        "death": "17 SEP 2019"
       },
       "places": {
-        "display": null,
+        "display": "Houston, TX",
         "birth": null,
         "death": null,
         "burial": null
@@ -34050,9 +34050,18 @@
         {
           "label": "Facebook family listings (private, viewed Jan 1, 2027)",
           "url": null
+        },
+        {
+          "label": "Obituary of Deborah Lynn Susman, Jewish Herald-Voice, 3 Oct 2019",
+          "url": "https://jhvonline.com/deborah-lynn-susman-p26585-124.htm"
+        },
+        {
+          "label": "Family confirmation that Debbie had died (Jan 2, 2027)",
+          "url": null
         }
       ],
-      "story": null
+      "story": null,
+      "bio": "Deborah Lynn Susman, known as Debbie, was born in 1953, the daughter of Carol Sonia (Laviage) Susman. In Houston she opened Art Cards, remembered as the city's first contemporary greeting card store, and she helped get the souvenir T-shirt company Outhouse Designs off the ground. Friends recalled that she never met a stranger and loved to talk. While living with cancer, Debbie spent time in the infusion lab reassuring newly diagnosed patients before their first chemotherapy. She wrote a book about her experience, \"Faith is Not Just a Name on the Door,\" meant to encourage others, and was invited to join the advocacy council of the Dan L. Duncan Comprehensive Cancer Center at Baylor College of Medicine. Debbie died on September 17, 2019, survived by her wife, Jackie, her aunts, and many cousins."
     },
     {
       "id": "I526",

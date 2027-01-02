@@ -5,7 +5,7 @@
         "I17"
       ],
       "file": "gallery/I17-kolman-m-punkie-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I17-kolman-m-punkie-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Kolman M. \"Punkie\" Lampe",
       "year": null,
@@ -20,7 +20,7 @@
         "I45"
       ],
       "file": "gallery/I17-kolman-m-punkie-lampe-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I17-kolman-m-punkie-lampe-headstone-2.webp",
       "kind": "headstone",
       "caption": "Back of the Lampe family headstone",
       "year": null,
@@ -33,7 +33,7 @@
         "I17"
       ],
       "file": "gallery/I17-kolman-m-punkie-lampe-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I17-kolman-m-punkie-lampe-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Kolman M. Lampe",
       "year": null,
@@ -59,7 +59,7 @@
         "I18"
       ],
       "file": "gallery/I18-irving-r-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I18-irving-r-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Irving R. Lampe",
       "year": null,
@@ -72,7 +72,7 @@
         "I18"
       ],
       "file": "gallery/I18-irving-r-lampe-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I18-irving-r-lampe-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Irving R. Lampe",
       "year": null,
@@ -85,7 +85,7 @@
         "I18"
       ],
       "file": "gallery/I18-irving-r-lampe-headstone-3.webp",
-      "thumb": null,
+      "thumb": "thumb/I18-irving-r-lampe-headstone-3.webp",
       "kind": "headstone",
       "caption": "Headstone of Irving R. Lampe",
       "year": null,
@@ -124,7 +124,7 @@
         "I28"
       ],
       "file": "gallery/I28-alan-harry-berg-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I28-alan-harry-berg-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Alan Harry Berg",
       "year": null,
@@ -150,7 +150,7 @@
         "I30"
       ],
       "file": "gallery/I30-patricia-helene-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I30-patricia-helene-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Patricia Helene Nathan",
       "year": null,
@@ -163,7 +163,7 @@
         "I30"
       ],
       "file": "gallery/I30-patricia-helene-nathan-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I30-patricia-helene-nathan-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker with photo of Patricia Helene Nathan",
       "year": null,
@@ -202,7 +202,7 @@
         "I32"
       ],
       "file": "gallery/I32-mendel-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I32-mendel-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Mendel Laviage",
       "year": null,
@@ -241,7 +241,7 @@
         "I38"
       ],
       "file": "gallery/I38-michael-lynn-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I38-michael-lynn-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Michael Lynn Laviage",
       "year": null,
@@ -254,7 +254,7 @@
         "I38"
       ],
       "file": "gallery/I38-michael-lynn-laviage-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I38-michael-lynn-laviage-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Michael Lynn Laviage",
       "year": null,
@@ -267,7 +267,7 @@
         "I44"
       ],
       "file": "gallery/I44-samuel-h-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I44-samuel-h-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Samuel H. Lampe",
       "year": null,
@@ -280,7 +280,7 @@
         "I44"
       ],
       "file": "gallery/I44-samuel-h-lampe-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I44-samuel-h-lampe-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Samuel H. Lampe",
       "year": 1970,
@@ -293,7 +293,7 @@
         "I45"
       ],
       "file": "gallery/I45-ethel-mopsikov-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I45-ethel-mopsikov-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Ethel (Mopsikov) Lampe",
       "year": null,
@@ -306,7 +306,7 @@
         "I45"
       ],
       "file": "gallery/I45-ethel-mopsikov-lampe-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I45-ethel-mopsikov-lampe-document-1.webp",
       "kind": "document",
       "caption": "Newspaper notice of Ethel M. Lampe funeral",
       "year": 1934,
@@ -319,7 +319,7 @@
         "I45"
       ],
       "file": "gallery/I45-ethel-mopsikov-lampe-document-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I45-ethel-mopsikov-lampe-document-2.webp",
       "kind": "document",
       "caption": "Continuation of Ethel M. Lampe funeral article",
       "year": 1934,
@@ -332,7 +332,7 @@
         "I53"
       ],
       "file": "gallery/I53-jacob-israel-mopsikov-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I53-jacob-israel-mopsikov-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Jacob Israel Mopsikov",
       "year": null,
@@ -358,7 +358,7 @@
         "I54"
       ],
       "file": "gallery/I54-lottie-lampe-neuburger-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I54-lottie-lampe-neuburger-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Lottie (Lampe) Neuburger",
       "year": null,
@@ -371,7 +371,7 @@
         "I54"
       ],
       "file": "gallery/I54-lottie-lampe-neuburger-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I54-lottie-lampe-neuburger-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Lottie (Lampe) Neuburger",
       "year": null,
@@ -384,7 +384,7 @@
         "I54"
       ],
       "file": "gallery/I54-lottie-lampe-neuburger-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I54-lottie-lampe-neuburger-document-1.webp",
       "kind": "document",
       "caption": "Newspaper obituary of Lottie Lampe Neuburger",
       "year": null,
@@ -397,7 +397,7 @@
         "I55"
       ],
       "file": "gallery/I55-eli-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I55-eli-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Eli Laviage",
       "year": null,
@@ -410,7 +410,7 @@
         "I55"
       ],
       "file": "gallery/I55-eli-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I55-eli-laviage-document-1.webp",
       "kind": "document",
       "caption": "World War II draft registration card of Eli Laviage",
       "year": null,
@@ -423,7 +423,7 @@
         "I56"
       ],
       "file": "gallery/I56-libby-nathan-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I56-libby-nathan-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Libby (Nathan) Laviage",
       "year": null,
@@ -436,7 +436,7 @@
         "I57"
       ],
       "file": "gallery/I57-sam-william-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I57-sam-william-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Sam William Laviage",
       "year": null,
@@ -449,7 +449,7 @@
         "I58"
       ],
       "file": "gallery/I58-lottie-nathan-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I58-lottie-nathan-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Lottie (Nathan) Laviage",
       "year": null,
@@ -463,7 +463,7 @@
         "I57"
       ],
       "file": "gallery/I58-lottie-nathan-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I58-lottie-nathan-laviage-document-1.webp",
       "kind": "document",
       "caption": "Marriage record of Sam William Laviage and Lottie Nathan",
       "year": null,
@@ -476,7 +476,7 @@
         "I59"
       ],
       "file": "gallery/I59-florence-fanny-laviage-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I59-florence-fanny-laviage-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Florence \"Fanny\" (Laviage) Nathan",
       "year": null,
@@ -489,7 +489,7 @@
         "I60"
       ],
       "file": "gallery/I60-alexander-trader-horn-zepenuk-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I60-alexander-trader-horn-zepenuk-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Alexander \"Trader Horn\" Zepenuk Nathan",
       "year": null,
@@ -502,7 +502,7 @@
         "I60"
       ],
       "file": "gallery/I60-alexander-trader-horn-zepenuk-nathan-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I60-alexander-trader-horn-zepenuk-nathan-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstones of Alexander Nathan and a neighboring grave",
       "year": null,
@@ -515,7 +515,7 @@
         "I60"
       ],
       "file": "gallery/I60-alexander-trader-horn-zepenuk-nathan-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I60-alexander-trader-horn-zepenuk-nathan-document-1.webp",
       "kind": "document",
       "caption": "Marriage record of Alexander Nathan",
       "year": null,
@@ -541,7 +541,7 @@
         "I61"
       ],
       "file": "gallery/I61-jack-jake-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I61-jack-jake-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Jack \"Jake\" Laviage",
       "year": null,
@@ -554,7 +554,7 @@
         "I61"
       ],
       "file": "gallery/I61-jack-jake-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I61-jack-jake-laviage-document-1.webp",
       "kind": "document",
       "caption": "Family account of Jack Laviage",
       "year": null,
@@ -580,7 +580,7 @@
         "I62"
       ],
       "file": "gallery/I62-louis-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I62-louis-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Louis Laviage",
       "year": null,
@@ -593,7 +593,7 @@
         "I62"
       ],
       "file": "gallery/I62-louis-laviage-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I62-louis-laviage-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Louis Laviage",
       "year": null,
@@ -606,7 +606,7 @@
         "I63"
       ],
       "file": "gallery/I63-maurice-morris-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I63-maurice-morris-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Maurice \"Morris\" Laviage",
       "year": null,
@@ -622,7 +622,7 @@
         "I96"
       ],
       "file": "gallery/I63-maurice-morris-laviage-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I63-maurice-morris-laviage-headstone-2.webp",
       "kind": "headstone",
       "caption": "Back of the Laviage family monument",
       "year": null,
@@ -635,7 +635,7 @@
         "I63"
       ],
       "file": "gallery/I63-maurice-morris-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I63-maurice-morris-laviage-document-1.webp",
       "kind": "document",
       "caption": "Newspaper funeral notice for Maurice Laviage",
       "year": 1930,
@@ -648,7 +648,7 @@
         "I63"
       ],
       "file": "gallery/I63-maurice-morris-laviage-document-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I63-maurice-morris-laviage-document-2.webp",
       "kind": "document",
       "caption": "Death certificate of Maurice Laviage",
       "year": 1930,
@@ -674,7 +674,7 @@
         "I64"
       ],
       "file": "gallery/I64-charlie-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I64-charlie-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Charlie Laviage",
       "year": null,
@@ -687,7 +687,7 @@
         "I64"
       ],
       "file": "gallery/I64-charlie-laviage-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I64-charlie-laviage-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Charlie Laviage",
       "year": null,
@@ -700,7 +700,7 @@
         "I65"
       ],
       "file": "gallery/I65-michael-michel-zipeniuk-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I65-michael-michel-zipeniuk-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Michael \"Michel\" Zipeniuk Nathan",
       "year": null,
@@ -713,7 +713,7 @@
         "I65"
       ],
       "file": "gallery/I65-michael-michel-zipeniuk-nathan-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I65-michael-michel-zipeniuk-nathan-document-1.webp",
       "kind": "document",
       "caption": "Naturalization record of Michael Nathan",
       "year": null,
@@ -726,7 +726,7 @@
         "I65"
       ],
       "file": "gallery/I65-michael-michel-zipeniuk-nathan-document-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I65-michael-michel-zipeniuk-nathan-document-2.webp",
       "kind": "document",
       "caption": "Death certificate of Michael Nathan",
       "year": 1973,
@@ -739,7 +739,7 @@
         "I65"
       ],
       "file": "gallery/I65-michael-michel-zipeniuk-nathan-other-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I65-michael-michel-zipeniuk-nathan-other-1.webp",
       "kind": "other",
       "caption": "Historical map showing the area associated with Michael Nathan",
       "year": null,
@@ -752,7 +752,7 @@
         "I66"
       ],
       "file": "gallery/I66-louis-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I66-louis-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Louis Nathan",
       "year": null,
@@ -765,7 +765,7 @@
         "I66"
       ],
       "file": "gallery/I66-louis-nathan-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I66-louis-nathan-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Louis Nathan",
       "year": 1977,
@@ -778,7 +778,7 @@
         "I67"
       ],
       "file": "gallery/I67-michael-abraham-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I67-michael-abraham-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Michael Abraham Lampe",
       "year": null,
@@ -791,7 +791,7 @@
         "I67"
       ],
       "file": "gallery/I67-michael-abraham-lampe-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I67-michael-abraham-lampe-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Michael Abraham Lampe",
       "year": 1920,
@@ -804,7 +804,7 @@
         "I68"
       ],
       "file": "gallery/I68-ethel-etta-seigel-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I68-ethel-etta-seigel-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Ethel Etta (Seigel) Lampe",
       "year": null,
@@ -817,7 +817,7 @@
         "I68"
       ],
       "file": "gallery/I68-ethel-etta-seigel-lampe-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I68-ethel-etta-seigel-lampe-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Ethel Etta Lampe",
       "year": 1936,
@@ -830,7 +830,7 @@
         "I69"
       ],
       "file": "gallery/I69-kalmen-kalman-mopsikov-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I69-kalmen-kalman-mopsikov-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Kalmen (Kalman) Mopsikov",
       "year": null,
@@ -843,7 +843,7 @@
         "I69"
       ],
       "file": "gallery/I69-kalmen-kalman-mopsikov-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I69-kalmen-kalman-mopsikov-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Kalmen (Kalman) Mopsikov",
       "year": null,
@@ -856,7 +856,7 @@
         "I69"
       ],
       "file": "gallery/I69-kalmen-kalman-mopsikov-headstone-3.webp",
-      "thumb": null,
+      "thumb": "thumb/I69-kalmen-kalman-mopsikov-headstone-3.webp",
       "kind": "headstone",
       "caption": "Headstone of Kalmen (Kalman) Mopsikov",
       "year": null,
@@ -870,7 +870,7 @@
         "I76"
       ],
       "file": "gallery/I75-harry-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I75-harry-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Laviage family plot",
       "year": null,
@@ -883,7 +883,7 @@
         "I75"
       ],
       "file": "gallery/I75-harry-laviage-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I75-harry-laviage-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Harry Laviage",
       "year": null,
@@ -896,7 +896,7 @@
         "I75"
       ],
       "file": "gallery/I75-harry-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I75-harry-laviage-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Harry Laviage",
       "year": 1939,
@@ -909,7 +909,7 @@
         "I76"
       ],
       "file": "gallery/I76-mary-harr-haar-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I76-mary-harr-haar-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Mary (Harr / Haar) Laviage",
       "year": null,
@@ -923,7 +923,7 @@
         "I75"
       ],
       "file": "gallery/I76-mary-harr-haar-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I76-mary-harr-haar-laviage-document-1.webp",
       "kind": "document",
       "caption": "Marriage application record of Harry Laviage and Mary Harr",
       "year": null,
@@ -936,7 +936,7 @@
         "I76"
       ],
       "file": "gallery/I76-mary-harr-haar-laviage-document-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I76-mary-harr-haar-laviage-document-2.webp",
       "kind": "document",
       "caption": "Death certificate of Mary Laviage",
       "year": 1963,
@@ -949,7 +949,7 @@
         "I77"
       ],
       "file": "gallery/I77-leon-haar-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I77-leon-haar-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Leon Haar",
       "year": null,
@@ -962,7 +962,7 @@
         "I77"
       ],
       "file": "gallery/I77-leon-haar-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I77-leon-haar-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Leon Haar",
       "year": null,
@@ -975,7 +975,7 @@
         "I78"
       ],
       "file": "gallery/I78-mendel-nathan-zipeniuk-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I78-mendel-nathan-zipeniuk-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Mendel Nathan (Zipeniuk)",
       "year": null,
@@ -988,7 +988,7 @@
         "I78"
       ],
       "file": "gallery/I78-mendel-nathan-zipeniuk-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I78-mendel-nathan-zipeniuk-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Mendel Nathan (Zipeniuk)",
       "year": null,
@@ -1001,7 +1001,7 @@
         "I78"
       ],
       "file": "gallery/I78-mendel-nathan-zipeniuk-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I78-mendel-nathan-zipeniuk-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Mendel Nathan",
       "year": 1933,
@@ -1014,7 +1014,7 @@
         "I79"
       ],
       "file": "gallery/I79-rebecca-rosen-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I79-rebecca-rosen-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Rebecca (Rosen) Nathan",
       "year": null,
@@ -1027,7 +1027,7 @@
         "I79"
       ],
       "file": "gallery/I79-rebecca-rosen-nathan-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I79-rebecca-rosen-nathan-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Rebecca Nathan",
       "year": 1961,
@@ -1040,7 +1040,7 @@
         "I79"
       ],
       "file": "gallery/I79-rebecca-rosen-nathan-other-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I79-rebecca-rosen-nathan-other-1.webp",
       "kind": "other",
       "caption": "Historical map from the records of Rebecca Nathan",
       "year": null,
@@ -1054,7 +1054,7 @@
         "I83"
       ],
       "file": "gallery/I82-moses-harr-haar-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I82-moses-harr-haar-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstones of Moses Harr and Clara Harr",
       "year": null,
@@ -1067,7 +1067,7 @@
         "I82"
       ],
       "file": "gallery/I82-moses-harr-haar-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I82-moses-harr-haar-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Moses Harr (Haar)",
       "year": null,
@@ -1080,7 +1080,7 @@
         "I82"
       ],
       "file": "gallery/I82-moses-harr-haar-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I82-moses-harr-haar-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Moses Harr",
       "year": 1920,
@@ -1093,7 +1093,7 @@
         "I83"
       ],
       "file": "gallery/I83-clara-kine-harr-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I83-clara-kine-harr-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Clara (Kine) Harr",
       "year": null,
@@ -1106,7 +1106,7 @@
         "I83"
       ],
       "file": "gallery/I83-clara-kine-harr-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I83-clara-kine-harr-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Clara (Kine) Harr",
       "year": null,
@@ -1132,7 +1132,7 @@
         "I92"
       ],
       "file": "gallery/I92-cleo-pat-johnson-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I92-cleo-pat-johnson-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Cleo \"Pat\" (Johnson) Laviage",
       "year": null,
@@ -1145,7 +1145,7 @@
         "I92"
       ],
       "file": "gallery/I92-cleo-pat-johnson-laviage-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I92-cleo-pat-johnson-laviage-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Cleo \"Pat\" Laviage",
       "year": null,
@@ -1158,7 +1158,7 @@
         "I96"
       ],
       "file": "gallery/I96-pauline-phillips-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I96-pauline-phillips-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Pauline (Phillips) Laviage",
       "year": null,
@@ -1171,7 +1171,7 @@
         "I96"
       ],
       "file": "gallery/I96-pauline-phillips-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I96-pauline-phillips-laviage-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Pauline Laviage",
       "year": 1938,
@@ -1184,7 +1184,7 @@
         "I96"
       ],
       "file": "gallery/I96-pauline-phillips-laviage-document-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I96-pauline-phillips-laviage-document-2.webp",
       "kind": "document",
       "caption": "Death certificate of Pauline Laviage",
       "year": 1938,
@@ -1197,7 +1197,7 @@
         "I97"
       ],
       "file": "gallery/I97-carol-sonia-laviage-susman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I97-carol-sonia-laviage-susman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Carol Sonia (Laviage) Susman",
       "year": null,
@@ -1210,7 +1210,7 @@
         "I97"
       ],
       "file": "gallery/I97-carol-sonia-laviage-susman-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I97-carol-sonia-laviage-susman-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Carol Sonia Susman",
       "year": 1973,
@@ -1223,7 +1223,7 @@
         "I98"
       ],
       "file": "gallery/I98-paul-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I98-paul-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Paul Laviage",
       "year": null,
@@ -1236,7 +1236,7 @@
         "I98"
       ],
       "file": "gallery/I98-paul-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I98-paul-laviage-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Paul Laviage",
       "year": 1945,
@@ -1249,7 +1249,7 @@
         "I144"
       ],
       "file": "gallery/I144-bessie-trifon-haar-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I144-bessie-trifon-haar-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Bessie (Trifon) Haar",
       "year": null,
@@ -1262,7 +1262,7 @@
         "I145"
       ],
       "file": "gallery/I145-soloman-a-sol-haar-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I145-soloman-a-sol-haar-document-1.webp",
       "kind": "document",
       "caption": "Newspaper obituary of Soloman A. Haar",
       "year": 1991,
@@ -1288,7 +1288,7 @@
         "I146"
       ],
       "file": "gallery/I146-ola-marie-meyers-whitcomb-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I146-ola-marie-meyers-whitcomb-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Ola Marie (Meyers) Whitcomb",
       "year": null,
@@ -1314,7 +1314,7 @@
         "I149"
       ],
       "file": "gallery/I149-michael-david-haar-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I149-michael-david-haar-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Michael David Haar",
       "year": null,
@@ -1327,7 +1327,7 @@
         "I149"
       ],
       "file": "gallery/I149-michael-david-haar-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I149-michael-david-haar-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Michael David Haar",
       "year": null,
@@ -1340,7 +1340,7 @@
         "I150"
       ],
       "file": "gallery/I150-samuel-frank-haar-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I150-samuel-frank-haar-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Samuel Frank Haar",
       "year": null,
@@ -1353,7 +1353,7 @@
         "I150"
       ],
       "file": "gallery/I150-samuel-frank-haar-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I150-samuel-frank-haar-headstone-2.webp",
       "kind": "headstone",
       "caption": "Haar family monument",
       "year": null,
@@ -1366,7 +1366,7 @@
         "I150"
       ],
       "file": "gallery/I150-samuel-frank-haar-other-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I150-samuel-frank-haar-other-1.webp",
       "kind": "other",
       "caption": "Memorial bench at the Haar family plot",
       "year": null,
@@ -1379,7 +1379,7 @@
         "I150"
       ],
       "file": "gallery/I150-samuel-frank-haar-headstone-3.webp",
-      "thumb": null,
+      "thumb": "thumb/I150-samuel-frank-haar-headstone-3.webp",
       "kind": "headstone",
       "caption": "Headstone of Samuel Frank Haar",
       "year": null,
@@ -1392,7 +1392,7 @@
         "I163"
       ],
       "file": "gallery/I163-helen-haar-lipnick-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I163-helen-haar-lipnick-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Helen (Haar) Lipnick",
       "year": null,
@@ -1405,7 +1405,7 @@
         "I164"
       ],
       "file": "gallery/I164-milton-lipnick-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I164-milton-lipnick-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Milton Lipnick",
       "year": null,
@@ -1419,7 +1419,7 @@
         "I167"
       ],
       "file": "gallery/I166-anna-harr-leaman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I166-anna-harr-leaman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Shared headstone of Anna and Morris A. Leaman",
       "year": null,
@@ -1432,7 +1432,7 @@
         "I166"
       ],
       "file": "gallery/I166-anna-harr-leaman-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I166-anna-harr-leaman-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Anna (Harr) Leaman",
       "year": null,
@@ -1445,7 +1445,7 @@
         "I166"
       ],
       "file": "gallery/I166-anna-harr-leaman-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I166-anna-harr-leaman-document-1.webp",
       "kind": "document",
       "caption": "Newspaper obituary of Anna Leaman",
       "year": 1990,
@@ -1458,7 +1458,7 @@
         "I167"
       ],
       "file": "gallery/I167-morris-a-leaman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I167-morris-a-leaman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Morris A. Leaman",
       "year": null,
@@ -1471,7 +1471,7 @@
         "I167"
       ],
       "file": "gallery/I167-morris-a-leaman-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I167-morris-a-leaman-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Morris A. Leaman",
       "year": 1949,
@@ -1484,7 +1484,7 @@
         "I168"
       ],
       "file": "gallery/I168-sade-leaman-sampson-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I168-sade-leaman-sampson-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Sade (Leaman) Sampson",
       "year": null,
@@ -1497,7 +1497,7 @@
         "I168"
       ],
       "file": "gallery/I168-sade-leaman-sampson-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I168-sade-leaman-sampson-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Sade Leaman Sampson",
       "year": 1979,
@@ -1510,7 +1510,7 @@
         "I172"
       ],
       "file": "gallery/I172-eli-leaman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I172-eli-leaman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Eli Leaman",
       "year": null,
@@ -1536,7 +1536,7 @@
         "I174"
       ],
       "file": "gallery/I174-robert-charles-leaman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I174-robert-charles-leaman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Robert Charles Leaman",
       "year": null,
@@ -1563,7 +1563,7 @@
         "I185"
       ],
       "file": "gallery/I184-max-meyer-leaman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I184-max-meyer-leaman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Shared headstone of Doris and Max Leaman",
       "year": null,
@@ -1589,7 +1589,7 @@
         "I187"
       ],
       "file": "gallery/I187-rosa-lee-leaman-mellinger-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I187-rosa-lee-leaman-mellinger-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Rosa Lee (Leaman) Mellinger",
       "year": null,
@@ -1603,7 +1603,7 @@
         "I189"
       ],
       "file": "gallery/I187-rosa-lee-leaman-mellinger-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I187-rosa-lee-leaman-mellinger-headstone-2.webp",
       "kind": "headstone",
       "caption": "Mellinger family monument",
       "year": null,
@@ -1616,7 +1616,7 @@
         "I188"
       ],
       "file": "gallery/I188-dr-harold-roosth-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I188-dr-harold-roosth-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Dr. Harold Roosth",
       "year": null,
@@ -1629,7 +1629,7 @@
         "I188"
       ],
       "file": "gallery/I188-dr-harold-roosth-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I188-dr-harold-roosth-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Dr. Harold Roosth",
       "year": null,
@@ -1642,7 +1642,7 @@
         "I188"
       ],
       "file": "gallery/I188-dr-harold-roosth-headstone-3.webp",
-      "thumb": null,
+      "thumb": "thumb/I188-dr-harold-roosth-headstone-3.webp",
       "kind": "headstone",
       "caption": "Headstone of Dr. Harold Roosth",
       "year": null,
@@ -1655,7 +1655,7 @@
         "I189"
       ],
       "file": "gallery/I189-meyer-mellinger-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I189-meyer-mellinger-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Meyer Mellinger",
       "year": null,
@@ -1668,7 +1668,7 @@
         "I189"
       ],
       "file": "gallery/I189-meyer-mellinger-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I189-meyer-mellinger-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Meyer Mellinger",
       "year": null,
@@ -1681,7 +1681,7 @@
         "I190"
       ],
       "file": "gallery/I190-fannie-harr-wilson-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I190-fannie-harr-wilson-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Fannie (Harr) Wilson",
       "year": null,
@@ -1694,7 +1694,7 @@
         "I190"
       ],
       "file": "gallery/I190-fannie-harr-wilson-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I190-fannie-harr-wilson-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Fannie (Harr) Wilson",
       "year": null,
@@ -1707,7 +1707,7 @@
         "I190"
       ],
       "file": "gallery/I190-fannie-harr-wilson-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I190-fannie-harr-wilson-document-1.webp",
       "kind": "document",
       "caption": "Newspaper obituary of Fannie Wilson",
       "year": 1984,
@@ -1720,7 +1720,7 @@
         "I192"
       ],
       "file": "gallery/I192-joe-brecher-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I192-joe-brecher-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Joe Brecher",
       "year": null,
@@ -1733,7 +1733,7 @@
         "I196"
       ],
       "file": "gallery/I196-ronald-coleman-brecher-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I196-ronald-coleman-brecher-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Ronald Coleman Brecher",
       "year": null,
@@ -1759,7 +1759,7 @@
         "I206"
       ],
       "file": "gallery/I206-clara-doris-dolly-brecher-goldberg-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I206-clara-doris-dolly-brecher-goldberg-headstone-1.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Clara Doris Goldberg",
       "year": null,
@@ -1772,7 +1772,7 @@
         "I207"
       ],
       "file": "gallery/I207-morris-samuel-goldberg-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I207-morris-samuel-goldberg-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Morris Samuel Goldberg",
       "year": null,
@@ -1798,7 +1798,7 @@
         "I209"
       ],
       "file": "gallery/I209-charles-goldberg-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I209-charles-goldberg-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Charles Goldberg",
       "year": null,
@@ -1811,7 +1811,7 @@
         "I209"
       ],
       "file": "gallery/I209-charles-goldberg-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I209-charles-goldberg-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Charles Goldberg",
       "year": null,
@@ -1825,7 +1825,7 @@
         "I238"
       ],
       "file": "gallery/I237-joseph-joe-harr-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I237-joseph-joe-harr-headstone-1.webp",
       "kind": "headstone",
       "caption": "Shared headstone of Joe and Esther Harr",
       "year": null,
@@ -1838,7 +1838,7 @@
         "I237"
       ],
       "file": "gallery/I237-joseph-joe-harr-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I237-joseph-joe-harr-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Joseph Harr",
       "year": 1975,
@@ -1851,7 +1851,7 @@
         "I239"
       ],
       "file": "gallery/I239-maurice-arthur-harr-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I239-maurice-arthur-harr-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Maurice Arthur Harr",
       "year": null,
@@ -1864,7 +1864,7 @@
         "I240"
       ],
       "file": "gallery/I240-eileen-carolyn-harr-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I240-eileen-carolyn-harr-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Eileen Carolyn Harr",
       "year": null,
@@ -1891,7 +1891,7 @@
         "I242"
       ],
       "file": "gallery/I241-betty-ann-harr-albert-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I241-betty-ann-harr-albert-headstone-1.webp",
       "kind": "headstone",
       "caption": "Shared headstone of Sigmund and Betty Ann Albert",
       "year": null,
@@ -1904,7 +1904,7 @@
         "I241"
       ],
       "file": "gallery/I241-betty-ann-harr-albert-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I241-betty-ann-harr-albert-headstone-2.webp",
       "kind": "headstone",
       "caption": "Detail of the headstone of Betty Ann Albert",
       "year": null,
@@ -1930,7 +1930,7 @@
         "I258"
       ],
       "file": "gallery/I258-etta-haar-tartak-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I258-etta-haar-tartak-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Etta (Haar) Tartak",
       "year": null,
@@ -1943,7 +1943,7 @@
         "I259"
       ],
       "file": "gallery/I259-charles-h-brand-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I259-charles-h-brand-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Charles H. Brand",
       "year": null,
@@ -1956,7 +1956,7 @@
         "I259"
       ],
       "file": "gallery/I259-charles-h-brand-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I259-charles-h-brand-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Charles H. Brand",
       "year": 1951,
@@ -1969,7 +1969,7 @@
         "I260"
       ],
       "file": "gallery/I260-abraham-tartak-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I260-abraham-tartak-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Abraham Tartak",
       "year": null,
@@ -1982,7 +1982,7 @@
         "I260"
       ],
       "file": "gallery/I260-abraham-tartak-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I260-abraham-tartak-document-1.webp",
       "kind": "document",
       "caption": "Newspaper obituary of Abraham Tartak",
       "year": 1980,
@@ -1995,7 +1995,7 @@
         "I261"
       ],
       "file": "gallery/I261-tillye-harr-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I261-tillye-harr-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Tillye (Harr) Nathan",
       "year": null,
@@ -2008,7 +2008,7 @@
         "I262"
       ],
       "file": "gallery/I262-david-henry-nathan-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I262-david-henry-nathan-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of David Henry Nathan",
       "year": 1965,
@@ -2021,7 +2021,7 @@
         "I262"
       ],
       "file": "gallery/I262-david-henry-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I262-david-henry-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of David Henry Nathan",
       "year": null,
@@ -2035,7 +2035,7 @@
         "I261"
       ],
       "file": "gallery/I262-david-henry-nathan-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I262-david-henry-nathan-headstone-2.webp",
       "kind": "headstone",
       "caption": "Nathan family monument",
       "year": null,
@@ -2048,7 +2048,7 @@
         "I263"
       ],
       "file": "gallery/I263-marlene-nathan-meyerson-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I263-marlene-nathan-meyerson-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Marlene (Nathan) Meyerson",
       "year": null,
@@ -2075,7 +2075,7 @@
         "I275"
       ],
       "file": "gallery/I273-isadore-harr-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I273-isadore-harr-headstone-1.webp",
       "kind": "headstone",
       "caption": "Shared headstone of Katherine and Isadore Harr",
       "year": null,
@@ -2088,7 +2088,7 @@
         "I273"
       ],
       "file": "gallery/I273-isadore-harr-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I273-isadore-harr-document-1.webp",
       "kind": "document",
       "caption": "Application for government headstone for Isadore Harr",
       "year": null,
@@ -2101,7 +2101,7 @@
         "I274"
       ],
       "file": "gallery/I274-leah-goldgar-harr-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I274-leah-goldgar-harr-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Leah (Goldgar) Harr",
       "year": null,
@@ -2127,7 +2127,7 @@
         "I289"
       ],
       "file": "gallery/I289-birdie-lavenstein-mopsikov-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I289-birdie-lavenstein-mopsikov-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Birdie (Lavenstein) Mopsikov",
       "year": null,
@@ -2140,7 +2140,7 @@
         "I289"
       ],
       "file": "gallery/I289-birdie-lavenstein-mopsikov-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I289-birdie-lavenstein-mopsikov-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Birdie (Lavenstein) Mopsikov",
       "year": null,
@@ -2153,7 +2153,7 @@
         "I290"
       ],
       "file": "gallery/I290-reba-mopsikov-block-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I290-reba-mopsikov-block-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Reba (Mopsikov) Block",
       "year": null,
@@ -2166,7 +2166,7 @@
         "I291"
       ],
       "file": "gallery/I291-elsie-lavenstein-mopsikov-schapiro-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I291-elsie-lavenstein-mopsikov-schapiro-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Elsie Lavenstein (Mopsikov) Schapiro",
       "year": null,
@@ -2180,7 +2180,7 @@
         "I289"
       ],
       "file": "gallery/I292-robert-edward-mopsikov-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I292-robert-edward-mopsikov-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Robert E. Mopsikov, beside the headstone of Birdie L. Mopsikov",
       "year": null,
@@ -2193,7 +2193,7 @@
         "I310"
       ],
       "file": "gallery/I310-benjamin-mourice-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I310-benjamin-mourice-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Benjamin Mourice Lampe",
       "year": null,
@@ -2206,7 +2206,7 @@
         "I310"
       ],
       "file": "gallery/I310-benjamin-mourice-lampe-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I310-benjamin-mourice-lampe-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Benjamin Lampe",
       "year": 1962,
@@ -2219,7 +2219,7 @@
         "I311"
       ],
       "file": "gallery/I311-bessie-lampe-glickman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I311-bessie-lampe-glickman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Bessie (Lampe) Glickman",
       "year": null,
@@ -2233,7 +2233,7 @@
         "I317"
       ],
       "file": "gallery/I311-bessie-lampe-glickman-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I311-bessie-lampe-glickman-headstone-2.webp",
       "kind": "headstone",
       "caption": "Glickman family monument",
       "year": null,
@@ -2246,7 +2246,7 @@
         "I311"
       ],
       "file": "gallery/I311-bessie-lampe-glickman-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I311-bessie-lampe-glickman-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Bessie Glickman",
       "year": 1969,
@@ -2259,7 +2259,7 @@
         "I312"
       ],
       "file": "gallery/I312-anna-e-annie-lampe-margolis-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I312-anna-e-annie-lampe-margolis-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Anna E. \"Annie\" (Lampe) Margolis",
       "year": null,
@@ -2272,7 +2272,7 @@
         "I313"
       ],
       "file": "gallery/I313-ceil-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I313-ceil-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Ceil Lampe",
       "year": null,
@@ -2285,7 +2285,7 @@
         "I313"
       ],
       "file": "gallery/I313-ceil-lampe-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I313-ceil-lampe-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Ceil Lampe",
       "year": 1981,
@@ -2311,7 +2311,7 @@
         "I314"
       ],
       "file": "gallery/I314-leon-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I314-leon-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Leon Lampe",
       "year": null,
@@ -2324,7 +2324,7 @@
         "I314"
       ],
       "file": "gallery/I314-leon-lampe-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I314-leon-lampe-headstone-2.webp",
       "kind": "headstone",
       "caption": "Lampe family monument",
       "year": null,
@@ -2337,7 +2337,7 @@
         "I316"
       ],
       "file": "gallery/I316-rose-lampe-debois-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I316-rose-lampe-debois-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Rose (Lampe) Debois",
       "year": null,
@@ -2350,7 +2350,7 @@
         "I316"
       ],
       "file": "gallery/I316-rose-lampe-debois-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I316-rose-lampe-debois-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Rose (Lampe) Debois",
       "year": null,
@@ -2363,7 +2363,7 @@
         "I316"
       ],
       "file": "gallery/I316-rose-lampe-debois-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I316-rose-lampe-debois-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Rose L. DeBois",
       "year": 1983,
@@ -2376,7 +2376,7 @@
         "I317"
       ],
       "file": "gallery/I317-robert-glickman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I317-robert-glickman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Robert Glickman",
       "year": null,
@@ -2389,7 +2389,7 @@
         "I317"
       ],
       "file": "gallery/I317-robert-glickman-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I317-robert-glickman-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Robert Glickman",
       "year": 1941,
@@ -2402,7 +2402,7 @@
         "I318"
       ],
       "file": "gallery/I318-harry-glickman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I318-harry-glickman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Harry Glickman",
       "year": null,
@@ -2415,7 +2415,7 @@
         "I320"
       ],
       "file": "gallery/I320-alvin-glickman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I320-alvin-glickman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Alvin Glickman",
       "year": null,
@@ -2454,7 +2454,7 @@
         "I321"
       ],
       "file": "gallery/I321-nettie-bloom-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I321-nettie-bloom-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Nettie (Bloom) Lampe",
       "year": null,
@@ -2467,7 +2467,7 @@
         "I322"
       ],
       "file": "gallery/I322-nan-stella-o-malley-lampe-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I322-nan-stella-o-malley-lampe-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Nan Stella (O'Malley) Lampe",
       "year": null,
@@ -2480,7 +2480,7 @@
         "I322"
       ],
       "file": "gallery/I322-nan-stella-o-malley-lampe-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I322-nan-stella-o-malley-lampe-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Nan Stella (O'Malley) Lampe",
       "year": null,
@@ -2493,7 +2493,7 @@
         "I322"
       ],
       "file": "gallery/I322-nan-stella-o-malley-lampe-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I322-nan-stella-o-malley-lampe-document-1.webp",
       "kind": "document",
       "caption": "Newspaper death notice for Nan S. Lampe",
       "year": 1968,
@@ -2519,7 +2519,7 @@
         "I372"
       ],
       "file": "gallery/I372-dr-jerry-allen-argovitz-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I372-dr-jerry-allen-argovitz-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Dr. Jerry Allen Argovitz",
       "year": null,
@@ -2532,7 +2532,7 @@
         "I372"
       ],
       "file": "gallery/I372-dr-jerry-allen-argovitz-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I372-dr-jerry-allen-argovitz-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Dr. Jerry Allen Argovitz",
       "year": null,
@@ -2558,7 +2558,7 @@
         "I382"
       ],
       "file": "gallery/I382-harry-argovitz-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I382-harry-argovitz-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Harry Argovitz",
       "year": null,
@@ -2571,7 +2571,7 @@
         "I382"
       ],
       "file": "gallery/I382-harry-argovitz-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I382-harry-argovitz-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Harry Argovitz",
       "year": null,
@@ -2585,7 +2585,7 @@
         "I391"
       ],
       "file": "gallery/I390-isadore-izzy-argovitz-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I390-isadore-izzy-argovitz-headstone-1.webp",
       "kind": "headstone",
       "caption": "Shared headstone of Isadore and Rose Argovitz",
       "year": null,
@@ -2599,7 +2599,7 @@
         "I391"
       ],
       "file": "gallery/I390-isadore-izzy-argovitz-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I390-isadore-izzy-argovitz-headstone-2.webp",
       "kind": "headstone",
       "caption": "Shared headstone of Isadore and Rose Argovitz",
       "year": null,
@@ -2612,7 +2612,7 @@
         "I393"
       ],
       "file": "gallery/I393-charles-jack-argovitz-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I393-charles-jack-argovitz-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Charles \"Jack\" Argovitz",
       "year": null,
@@ -2625,7 +2625,7 @@
         "I395"
       ],
       "file": "gallery/I395-donald-ray-argovitz-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I395-donald-ray-argovitz-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Donald Ray Argovitz",
       "year": null,
@@ -2638,7 +2638,7 @@
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I398-max-weitzman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Max Weitzman",
       "year": null,
@@ -2651,7 +2651,7 @@
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I398-max-weitzman-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Max Weitzman",
       "year": null,
@@ -2664,7 +2664,7 @@
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I398-max-weitzman-document-1.webp",
       "kind": "document",
       "caption": "Census record of Max Weitzman",
       "year": null,
@@ -2677,7 +2677,7 @@
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-document-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I398-max-weitzman-document-2.webp",
       "kind": "document",
       "caption": "World War I draft registration record of Max Weitzman",
       "year": null,
@@ -2690,7 +2690,7 @@
         "I398"
       ],
       "file": "gallery/I398-max-weitzman-document-3.webp",
-      "thumb": null,
+      "thumb": "thumb/I398-max-weitzman-document-3.webp",
       "kind": "document",
       "caption": "Death certificate of Max Weitzman",
       "year": 1942,
@@ -2703,7 +2703,7 @@
         "I399"
       ],
       "file": "gallery/I399-devora-rosenstein-weitzman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I399-devora-rosenstein-weitzman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Devora (Rosenstein) Weitzman",
       "year": null,
@@ -2716,7 +2716,7 @@
         "I399"
       ],
       "file": "gallery/I399-devora-rosenstein-weitzman-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I399-devora-rosenstein-weitzman-headstone-2.webp",
       "kind": "headstone",
       "caption": "Headstone of Devora (Rosenstein) Weitzman",
       "year": null,
@@ -2729,7 +2729,7 @@
         "I399"
       ],
       "file": "gallery/I399-devora-rosenstein-weitzman-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I399-devora-rosenstein-weitzman-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Devora Weitzman",
       "year": 1953,
@@ -2742,7 +2742,7 @@
         "I400"
       ],
       "file": "gallery/I400-louie-weitzman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I400-louie-weitzman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Louie Weitzman",
       "year": null,
@@ -2755,7 +2755,7 @@
         "I400"
       ],
       "file": "gallery/I400-louie-weitzman-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I400-louie-weitzman-document-1.webp",
       "kind": "document",
       "caption": "Marriage record of Louie Weitzman",
       "year": null,
@@ -2768,7 +2768,7 @@
         "I400"
       ],
       "file": "gallery/I400-louie-weitzman-document-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I400-louie-weitzman-document-2.webp",
       "kind": "document",
       "caption": "World War II draft registration card of Louie Weitzman",
       "year": null,
@@ -2781,7 +2781,7 @@
         "I400"
       ],
       "file": "gallery/I400-louie-weitzman-document-3.webp",
-      "thumb": null,
+      "thumb": "thumb/I400-louie-weitzman-document-3.webp",
       "kind": "document",
       "caption": "Census record of Louie Weitzman",
       "year": null,
@@ -2794,7 +2794,7 @@
         "I401"
       ],
       "file": "gallery/I401-ida-weitzman-friedman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I401-ida-weitzman-friedman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Ida (Weitzman) Friedman",
       "year": null,
@@ -2807,7 +2807,7 @@
         "I421"
       ],
       "file": "gallery/I421-celia-lesky-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I421-celia-lesky-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Celia (Lesky) Nathan",
       "year": null,
@@ -2820,7 +2820,7 @@
         "I422"
       ],
       "file": "gallery/I422-martin-robert-marty-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I422-martin-robert-marty-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Martin Robert \"Marty\" Nathan",
       "year": null,
@@ -2833,7 +2833,7 @@
         "I423"
       ],
       "file": "gallery/I423-roberta-tylene-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I423-roberta-tylene-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Roberta Tylene Nathan",
       "year": null,
@@ -2846,7 +2846,7 @@
         "I423"
       ],
       "file": "gallery/I423-roberta-tylene-nathan-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I423-roberta-tylene-nathan-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Roberta Tylene Nathan",
       "year": 1973,
@@ -2859,7 +2859,7 @@
         "I435"
       ],
       "file": "gallery/I435-lola-etta-bailey-nathan-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I435-lola-etta-bailey-nathan-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Lola Etta (Bailey) Nathan",
       "year": null,
@@ -2872,7 +2872,7 @@
         "I454"
       ],
       "file": "gallery/I454-rose-leah-leah-mopsikov-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I454-rose-leah-leah-mopsikov-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Rose Leah (Leah) Mopsikov",
       "year": null,
@@ -2885,7 +2885,7 @@
         "I454"
       ],
       "file": "gallery/I454-rose-leah-leah-mopsikov-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I454-rose-leah-leah-mopsikov-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Rose Leah Mopsikov",
       "year": 1937,
@@ -2920,7 +2920,7 @@
         "I139"
       ],
       "file": "gallery/I3-samuel-jay-sammy-lampe-group-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I3-samuel-jay-sammy-lampe-group-1.webp",
       "kind": "group",
       "caption": "Sammy and Frasier Lampe with their wedding party",
       "year": 2020,
@@ -2946,7 +2946,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-group-1.webp",
       "kind": "group",
       "caption": "Sammy Laviage with friends",
       "year": null,
@@ -3115,7 +3115,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-group-2.webp",
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
@@ -3128,7 +3128,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-3.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-group-3.webp",
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
@@ -3141,7 +3141,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-4.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-group-4.webp",
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
@@ -3154,7 +3154,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-5.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-group-5.webp",
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
@@ -3167,7 +3167,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-6.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-group-6.webp",
       "kind": "group",
       "caption": "Sammy Laviage (right)",
       "year": null,
@@ -3180,7 +3180,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-7.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-group-7.webp",
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
@@ -3193,7 +3193,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-group-8.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-group-8.webp",
       "kind": "group",
       "caption": "Sammy Laviage with friends and family",
       "year": null,
@@ -3233,7 +3233,7 @@
         "I125"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-group-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I36-marlene-laviage-tanner-group-1.webp",
       "kind": "group",
       "caption": "Marlene Laviage Tanner and her daughter Lisa Shapiro Hoover",
       "year": null,
@@ -3247,7 +3247,7 @@
         "I125"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-group-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I36-marlene-laviage-tanner-group-2.webp",
       "kind": "group",
       "caption": "Marlene Laviage Tanner and her daughter Lisa Shapiro Hoover",
       "year": null,
@@ -3300,7 +3300,7 @@
         "I241"
       ],
       "file": "gallery/I242-sgt-sigmund-h-sig-albert-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I242-sgt-sigmund-h-sig-albert-headstone-1.webp",
       "kind": "headstone",
       "caption": "Shared headstone of Sigmund and Betty Ann Albert",
       "year": null,
@@ -3313,7 +3313,7 @@
         "I242"
       ],
       "file": "gallery/I242-sgt-sigmund-h-sig-albert-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I242-sgt-sigmund-h-sig-albert-headstone-2.webp",
       "kind": "headstone",
       "caption": "Military headstone of Sigmund H. Albert",
       "year": null,
@@ -3326,7 +3326,7 @@
         "I242"
       ],
       "file": "gallery/I242-sgt-sigmund-h-sig-albert-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I242-sgt-sigmund-h-sig-albert-document-1.webp",
       "kind": "document",
       "caption": "Newspaper obituary of Sigmund \"Sig\" Albert",
       "year": 1993,
@@ -3339,7 +3339,7 @@
         "I242"
       ],
       "file": "gallery/I242-sgt-sigmund-h-sig-albert-document-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I242-sgt-sigmund-h-sig-albert-document-2.webp",
       "kind": "document",
       "caption": "Continuation of the obituary of Sigmund \"Sig\" Albert",
       "year": 1993,
@@ -3352,7 +3352,7 @@
         "I170"
       ],
       "file": "gallery/I170-joan-claire-sampson-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I170-joan-claire-sampson-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Joan Claire Sampson",
       "year": null,
@@ -3365,7 +3365,7 @@
         "I93"
       ],
       "file": "gallery/I93-doris-silver-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I93-doris-silver-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Doris (Silver) Laviage",
       "year": null,
@@ -3378,7 +3378,7 @@
         "I93"
       ],
       "file": "gallery/I93-doris-silver-laviage-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I93-doris-silver-laviage-document-1.webp",
       "kind": "document",
       "caption": "Death certificate of Doris Silver Laviage",
       "year": 1982,
@@ -3404,7 +3404,7 @@
         "I185"
       ],
       "file": "gallery/I185-doris-zellah-mintz-leaman-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I185-doris-zellah-mintz-leaman-headstone-1.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Doris Leaman",
       "year": null,
@@ -3430,7 +3430,7 @@
         "I186"
       ],
       "file": "gallery/I186-loretta-jane-leaman-hawkins-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I186-loretta-jane-leaman-hawkins-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Loretta Jane (Leaman) Hawkins",
       "year": null,
@@ -3456,7 +3456,7 @@
         "I36"
       ],
       "file": "gallery/I36-marlene-laviage-tanner-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I36-marlene-laviage-tanner-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Marlene (Laviage) Tanner",
       "year": null,
@@ -3469,7 +3469,7 @@
         "I34"
       ],
       "file": "gallery/I34-sammy-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I34-sammy-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Sammy Laviage",
       "year": null,
@@ -3482,7 +3482,7 @@
         "I95"
       ],
       "file": "gallery/I95-evelyn-croft-laviage-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I95-evelyn-croft-laviage-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Evelyn (Croft) Laviage",
       "year": null,
@@ -3495,7 +3495,7 @@
         "I95"
       ],
       "file": "gallery/I95-evelyn-croft-laviage-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I95-evelyn-croft-laviage-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary funeral home marker for Evelyn Croft Laviage",
       "year": null,
@@ -3521,7 +3521,7 @@
         "I265"
       ],
       "file": "gallery/I265-david-nathan-meyerson-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I265-david-nathan-meyerson-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of David Nathan Meyerson",
       "year": null,
@@ -3534,7 +3534,7 @@
         "I169"
       ],
       "file": "gallery/I169-mose-sampson-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I169-mose-sampson-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Mose Sampson",
       "year": null,
@@ -3561,7 +3561,7 @@
         "I467"
       ],
       "file": "gallery/I466-irvin-leonard-irv-finifter-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I466-irvin-leonard-irv-finifter-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Irvin L. and Rachel B. Finifter",
       "year": null,
@@ -3574,7 +3574,7 @@
         "I466"
       ],
       "file": "gallery/I466-irvin-leonard-irv-finifter-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I466-irvin-leonard-irv-finifter-headstone-2.webp",
       "kind": "headstone",
       "caption": "Temporary grave marker of Irvin Finifter, 2009",
       "year": 2009,
@@ -3601,7 +3601,7 @@
         "I479"
       ],
       "file": "gallery/I478-gilbert-jerome-gil-baker-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I478-gilbert-jerome-gil-baker-headstone-1.webp",
       "kind": "headstone",
       "caption": "Headstone of Gilbert Jerome and Golda Claire Geller Baker",
       "year": null,
@@ -3940,7 +3940,7 @@
         "I10"
       ],
       "file": "gallery/I7-david-ira-lampe-gphotos-4.webp",
-      "thumb": null,
+      "thumb": "thumb/I7-david-ira-lampe-gphotos-4.webp",
       "kind": "group",
       "caption": "David Ira Lampe and Karen Beth Lampe by a stone wall",
       "year": null,
@@ -4436,7 +4436,7 @@
         "I27"
       ],
       "file": "gallery/I85-forrest-lipton-gphotos-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I85-forrest-lipton-gphotos-2.webp",
       "kind": "group",
       "caption": "Forrest Lipton, Frasier Lampe, and Harriet \"Nini\" Weisz",
       "year": null,
@@ -4451,7 +4451,7 @@
         "I29"
       ],
       "file": "gallery/I33-elaine-laviage-gphotos-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I33-elaine-laviage-gphotos-2.webp",
       "kind": "group",
       "caption": "Elaine Argovitz, Harriet \"Nini\" Weisz, and Marcia Strauss",
       "year": null,
@@ -4474,7 +4474,7 @@
         "I299"
       ],
       "file": "gallery/I299-max-rozga-gphotos-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I299-max-rozga-gphotos-2.webp",
       "kind": "group",
       "caption": "Dillon and Ben's Bar Mitzvah, April 2, 2023",
       "year": 2023,
@@ -4490,7 +4490,7 @@
         "I309"
       ],
       "file": "gallery/I307-mandy-gphotos-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I307-mandy-gphotos-2.webp",
       "kind": "group",
       "caption": "Mandy and Dennis Weinman with Dillon and Benjamin, 2020",
       "year": 2020,
@@ -4542,7 +4542,7 @@
         "I491"
       ],
       "file": "gallery/I491-abram-l-geller-r27-group-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I491-abram-l-geller-r27-group-1.webp",
       "kind": "group",
       "caption": "Abram L. Geller (left), re-elected president of the Southwest Zionist Region, with honorary president Joseph Swiff, holding a national award for the region's membership growth, November 1953.",
       "year": 1953,
@@ -4594,7 +4594,7 @@
         "I800"
       ],
       "file": "gallery/I800-jacob-geller-r27-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I800-jacob-geller-r27-headstone-2.webp",
       "kind": "headstone",
       "caption": "Grave marker of Rabbi Jacob Geller inside the ohel at Adath Israel Cemetery, Houston, photographed in 2026.",
       "year": 2026,
@@ -4608,7 +4608,7 @@
         "I49"
       ],
       "file": "gallery/I48-samuel-sibel-r27-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I48-samuel-sibel-r27-document-1.webp",
       "kind": "document",
       "caption": "Samuel and Alice Sibel in the 1950 U.S. Census, Baltimore; Samuel is listed as proprietor of a laundry",
       "year": 1950,
@@ -4623,7 +4623,7 @@
         "I701"
       ],
       "file": "gallery/I24-morton-benjamin-finifter-r27-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I24-morton-benjamin-finifter-r27-document-1.webp",
       "kind": "document",
       "caption": "Morton, Sylvia, and two-year-old Joanne Finifter in the 1950 U.S. Census, Baltimore",
       "year": 1950,
@@ -4637,7 +4637,7 @@
         "I818"
       ],
       "file": "gallery/I420-simcho-sibel-r27-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I420-simcho-sibel-r27-document-1.webp",
       "kind": "document",
       "caption": "Simcho and Tmima Sibel in the 1950 U.S. Census, Baltimore; Simcho owned a laundry and Tmima taught religion at a private school",
       "year": 1950,
@@ -4651,7 +4651,7 @@
         "I326"
       ],
       "file": "gallery/I325-joseph-finifter-r27-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I325-joseph-finifter-r27-document-1.webp",
       "kind": "document",
       "caption": "Joseph and Rose Finifter in the 1950 U.S. Census, Baltimore; Joseph is listed as a certified public accountant for a retail clothing company",
       "year": 1950,
@@ -4690,7 +4690,7 @@
         "I561"
       ],
       "file": "gallery/I561-herman-siegel-r27-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I561-herman-siegel-r27-document-1.webp",
       "kind": "document",
       "caption": "Death notice of Herman Siegel, St. Louis Post-Dispatch, May 29, 1923",
       "year": 1923,
@@ -4782,7 +4782,7 @@
         "I872"
       ],
       "file": "gallery/I871-albert-zatman-r27-group-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I871-albert-zatman-r27-group-2.webp",
       "kind": "group",
       "caption": "Wedding photograph of Albert and Leah (Goodman) Zatman, Manchester, England, 1914",
       "year": 1914,
@@ -4860,7 +4860,7 @@
         "I892"
       ],
       "file": "gallery/I892-thomas-isekoff-r27-group-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I892-thomas-isekoff-r27-group-1.webp",
       "kind": "group",
       "caption": "Thomas Isekoff (standing, center), counsellor of the Hebrew Free Loan Association, with fellow officers in Baltimore, 1959.",
       "year": 1959,
@@ -4873,7 +4873,7 @@
         "I893"
       ],
       "file": "gallery/I893-allan-michael-mike-isekoff-r27-group-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I893-allan-michael-mike-isekoff-r27-group-1.webp",
       "kind": "group",
       "caption": "Allan \"Mike\" Isekoff (front row, far left) with the boys' baseball team of the Isaac Davidson Hebrew School in Baltimore.",
       "year": null,
@@ -4900,7 +4900,7 @@
         "I195"
       ],
       "file": "gallery/I194-harold-sonny-brecher-r27-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I194-harold-sonny-brecher-r27-document-1.webp",
       "kind": "document",
       "caption": "Harold and Dorothy Brecher in the 1950 U.S. Census, Galveston County, Texas (left and right halves of the rows shown stacked); Harold is listed as a bookkeeper at a petroleum refinery",
       "year": 1950,
@@ -4914,7 +4914,7 @@
         "I193"
       ],
       "file": "gallery/I192-joe-brecher-r27-document-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I192-joe-brecher-r27-document-1.webp",
       "kind": "document",
       "caption": "Joe and Gloria Brecher in the 1950 U.S. Census, Galveston, Texas (left and right halves of the rows shown stacked); Joe is listed as an office manager for a cotton company and Gloria as keeping house",
       "year": 1950,
@@ -4966,7 +4966,7 @@
         "I333"
       ],
       "file": "gallery/I333-neil-burton-strauss-r27-group-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I333-neil-burton-strauss-r27-group-1.webp",
       "kind": "group",
       "caption": "Cyrus Adler chapter of AZA in Houston; Neil Strauss is in the middle row, fourth from the right",
       "year": null,
@@ -5057,7 +5057,7 @@
         "I420"
       ],
       "file": "gallery/I420-simcho-sibel-r27-other-3.webp",
-      "thumb": null,
+      "thumb": "thumb/I420-simcho-sibel-r27-other-3.webp",
       "kind": "other",
       "caption": "Simcho Sibel in uniform, likely during his Jewish Legion service, 1918-1919 (Jewish Museum of Maryland)",
       "year": null,
@@ -5070,7 +5070,7 @@
         "I21"
       ],
       "file": "gallery/I21-sidney-sibel-r27-other-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I21-sidney-sibel-r27-other-1.webp",
       "kind": "other",
       "caption": "Sid Sibel in his Packard, photographed for a Baltimore Jewish Times feature on antique cars, May 1989 (Jewish Museum of Maryland)",
       "year": 1989,
@@ -5083,7 +5083,7 @@
         "I818"
       ],
       "file": "gallery/I818-tmima-kleinman-sibel-r27-group-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I818-tmima-kleinman-sibel-r27-group-1.webp",
       "kind": "group",
       "caption": "Tmima Sibel (front row, second from right) among teachers honored by the Board of Jewish Education for 25 years of service, 1956 (Jewish Museum of Maryland)",
       "year": 1956,
@@ -5097,7 +5097,7 @@
         "I49"
       ],
       "file": "gallery/I48-samuel-sibel-r27-headstone-2.webp",
-      "thumb": null,
+      "thumb": "thumb/I48-samuel-sibel-r27-headstone-2.webp",
       "kind": "headstone",
       "caption": "Shared gravestone of Samuel and Alice Sibel, Hebrew Mt. Carmel Cemetery, Baltimore",
       "year": null,
@@ -5111,7 +5111,7 @@
         "I945"
       ],
       "file": "gallery/I944-gertrude-gitel-sibel-weinblatt-r27-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I944-gertrude-gitel-sibel-weinblatt-r27-headstone-1.webp",
       "kind": "headstone",
       "caption": "Shared gravestone of Gertrude and Hyman Weinblatt, Hebrew Mt. Carmel Cemetery, Baltimore",
       "year": null,
@@ -5124,7 +5124,7 @@
         "I941"
       ],
       "file": "gallery/I941-zlata-zelda-soybel-weinblatt-r27-headstone-1.webp",
-      "thumb": null,
+      "thumb": "thumb/I941-zlata-zelda-soybel-weinblatt-r27-headstone-1.webp",
       "kind": "headstone",
       "caption": "Gravestone of Zelda (Zlata) Weinblatt, Hebrew Mt. Carmel Cemetery, Baltimore",
       "year": null,

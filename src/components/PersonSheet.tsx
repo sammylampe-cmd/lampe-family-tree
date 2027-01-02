@@ -1,8 +1,7 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Avatar, Group, Icon, PersonRow, Row, Segmented, Sheet, useApp, usePhotos, useShare } from "./ui";
+import { Avatar, Group, Icon, PersonRow, Photo, Row, Segmented, Sheet, useApp, usePhotos, useShare } from "./ui";
 import { BASE_PATH } from "@/lib/base-path";
 import { connect, connectToMe, myLabel } from "@/lib/connection";
 import { ageAtDeath, cap, curly, domain, familyOf, isMinor, lifespan, niceDate, nicePlace, paragraphs, safeUrl } from "@/lib/format";
@@ -97,13 +96,13 @@ export function Viewer({ photos, start, onClose }: { photos: PhotoRecord[]; star
                 const lim = (v: number) => Math.max(0, Math.min(100, v));
                 setZoom({ n, x: lim(g.ox - (dx / r.width) * 62), y: lim(g.oy - (dy / r.height) * 62) });
               } : undefined}>
-              <img src={photoSrc(ph.file, BASE_PATH)} alt={ph.caption} loading={Math.abs(n - start) < 2 ? "eager" : "lazy"} draggable={false}
+              {(Math.abs(n - i) < 2 || Math.abs(n - start) < 2) && <Photo src={photoSrc(ph.file, BASE_PATH)} alt={ph.caption} draggable={false}
                 style={z ? { transform: "scale(2.6)", transformOrigin: `${z.x}% ${z.y}%` } : undefined}
                 onClick={(e) => {
                   if (z) return pan.current?.moved ? undefined : setZoom(null);
                   const r = e.currentTarget.getBoundingClientRect();
                   setZoom({ n, x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
-                }} />
+                }} />}
             </div>
           );
         })}
@@ -130,7 +129,7 @@ export function Gallery({ photos }: { photos: PhotoRecord[] }) {
       <div className={`gallery no-drag ${photos.length === 1 ? "one" : ""}`}>
         {photos.map((ph, n) => (
           <button key={ph.file} type="button" className={ph.kind} aria-label={ph.caption || "Open photo"} onClick={() => setOpen(n)}>
-            <img src={avatarSrc(ph, BASE_PATH)} alt="" loading="lazy" decoding="async" />
+            <Photo src={avatarSrc(ph, BASE_PATH)} alt="" />
           </button>
         ))}
       </div>
@@ -207,7 +206,6 @@ export function PersonSheet({ person: p, depth, back, onClose }: { person: Perso
   const tag = me ? myLabel(data, me, p.id).replace(/, through .*$/, "") : "";
   const about = (p.relationship ?? "").split(/;\s*/).filter(Boolean).map(cap);
   const portrait = photos[0]?.kind === "portrait";
-  const gallery = portrait ? photos.slice(1) : photos;
   const actions: [string, string, () => void][] = [
     ...(p.hideFromTree ? [] : [["tree", "Show in tree", () => focus(p)] as [string, string, () => void]]),
     anchor === p.id ? ["link", "How related", () => related(p.id, null)] : ["link", "How related", () => related(anchor, p.id)],
@@ -252,7 +250,7 @@ export function PersonSheet({ person: p, depth, back, onClose }: { person: Perso
           </Group>
         )}
 
-        {gallery.length > 0 && <section className="section"><h3 className="section-title">{gallery.every((g) => g.kind === "document") ? "Records" : gallery.length === 1 ? "Photo" : "Photos"}</h3><Gallery photos={gallery} /></section>}
+        {photos.length > 0 && <section className="section"><h3 className="section-title">{photos.every((g) => g.kind === "document") ? "Records" : photos.length === 1 ? "Photo" : "Photos"}</h3><Gallery photos={photos} /></section>}
 
         {facts.length > 0 && (
           <Group title="Life">

@@ -1,12 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ImgHTMLAttributes, type ReactNode } from "react";
 import { BASE_PATH } from "@/lib/base-path";
 import { connect, myLabel } from "@/lib/connection";
 import { cap, curly, initials, lifespan } from "@/lib/format";
 import { useBackClose } from "@/lib/nav";
 import { prefersReducedMotion, tapFeedback } from "@/lib/haptics";
-import { usePhotoManifest } from "@/lib/photo-store";
+import { PHOTOS } from "@/lib/photo-store";
 import { avatarSrc, primaryPortrait } from "@/lib/photos";
 import type { FamilyData, Person } from "@/lib/types";
 
@@ -27,7 +27,7 @@ export type App = {
 
 export const AppContext = createContext<App>(null as unknown as App);
 export const useApp = () => useContext(AppContext);
-export const usePhotos = () => usePhotoManifest(`${BASE_PATH}/photos/manifest.json`);
+export const usePhotos = () => PHOTOS;
 
 const ICONS: Record<string, string> = {
   tree: "M9.5 3.5h5v4h-5zM3.5 16.5h5v4h-5zM15.5 16.5h5v4h-5zM12 7.5V12M6 16.5V12h12v4.5",
@@ -78,12 +78,26 @@ export function Icon({ name, size = 22 }: { name: string; size?: number }) {
   );
 }
 
+// Loads right away (native lazy loading can stall inside transformed or nested scrollers) and retries a failed load.
+// Key it by src so a new photo starts fresh.
+export function Photo({ src, alt, style, ...rest }: ImgHTMLAttributes<HTMLImageElement> & { src: string; alt: string }) {
+  const [tries, setTries] = useState(0);
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    if (!waiting || tries >= 3) return;
+    const t = window.setTimeout(() => { setWaiting(false); setTries(tries + 1); }, 700 * 2 ** tries);
+    return () => window.clearTimeout(t);
+  }, [waiting, tries]);
+  return <img loading="eager" {...rest} alt={alt} src={tries ? `${src}?retry=${tries}` : src} style={waiting ? { ...style, visibility: "hidden" } : style} onError={() => setWaiting(true)} />;
+}
+
 export function Avatar({ person, size = 40 }: { person: Person; size?: number }) {
   const portrait = primaryPortrait(usePhotos(), person.id);
+  const src = portrait ? avatarSrc(portrait, BASE_PATH) : "";
   return (
     <span className={`avatar ${person.side}`} style={{ width: size, height: size, fontSize: Math.round(size * 0.38) }} aria-hidden="true">
       {initials(person)}
-      {portrait && <img src={avatarSrc(portrait, BASE_PATH)} alt="" loading="lazy" decoding="async" draggable={false} onError={(e) => { e.currentTarget.style.display = "none"; }} />}
+      {src && <Photo key={src} src={src} alt="" draggable={false} />}
     </span>
   );
 }
