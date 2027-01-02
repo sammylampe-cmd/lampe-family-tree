@@ -4536,6 +4536,601 @@
       "sourceUrl": "family photo",
       "confidence": "confirmed",
       "primary": true
+    },
+    {
+      "personIds": [
+        "I491"
+      ],
+      "file": "gallery/I491-abram-l-geller-r27-group-1.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Abram L. Geller (left), re-elected president of the Southwest Zionist Region, with honorary president Joseph Swiff, holding a national award for the region's membership growth, November 1953.",
+      "year": 1953,
+      "sourceUrl": "https://mavmatrix.uta.edu/specialcollections_startelegram1950s/28197",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I808"
+      ],
+      "file": "gallery/I808-jacob-jockie-geller-r27-portrait-1.webp",
+      "thumb": "avatar/I808-jacob-jockie-geller-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Dr. Jacob \"Jockie\" Geller",
+      "year": null,
+      "sourceUrl": "https://jhvonline.com/jacob-jockie-geller-p30279-124.htm",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I491"
+      ],
+      "file": "gallery/I491-abram-l-geller-r27-portrait-2.webp",
+      "thumb": "avatar/I491-abram-l-geller-r27-portrait-2.webp",
+      "kind": "portrait",
+      "caption": "Abram Lewis Geller's senior portrait in The Campanile, the Rice Institute yearbook, 1920.",
+      "year": 1920,
+      "sourceUrl": "https://archive.org/details/campanile1920rice/page/n50",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I800"
+      ],
+      "file": "gallery/I800-jacob-geller-r27-portrait-1.webp",
+      "thumb": "avatar/I800-jacob-geller-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Rabbi Jacob (Yaakov) Geller, who led Orthodox congregations in Galveston and Houston.",
+      "year": null,
+      "sourceUrl": "https://x.com/Chusidel/status/2017004226988105837",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I800"
+      ],
+      "file": "gallery/I800-jacob-geller-r27-headstone-2.webp",
+      "thumb": null,
+      "kind": "headstone",
+      "caption": "Grave marker of Rabbi Jacob Geller inside the ohel at Adath Israel Cemetery, Houston, photographed in 2026.",
+      "year": 2026,
+      "sourceUrl": "https://x.com/Chusidel/status/2017004226988105837",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I48",
+        "I49"
+      ],
+      "file": "gallery/I48-samuel-sibel-r27-document-1.webp",
+      "thumb": null,
+      "kind": "document",
+      "caption": "Samuel and Alice Sibel in the 1950 U.S. Census, Baltimore; Samuel is listed as proprietor of a laundry",
+      "year": 1950,
+      "sourceUrl": "https://1950census.archives.gov/search/?state=MD&county=Baltimore&ed=4-653",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I24",
+        "I276",
+        "I701"
+      ],
+      "file": "gallery/I24-morton-benjamin-finifter-r27-document-1.webp",
+      "thumb": null,
+      "kind": "document",
+      "caption": "Morton, Sylvia, and two-year-old Joanne Finifter in the 1950 U.S. Census, Baltimore",
+      "year": 1950,
+      "sourceUrl": "https://1950census.archives.gov/search/?scheduleId=2115474",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I420",
+        "I818"
+      ],
+      "file": "gallery/I420-simcho-sibel-r27-document-1.webp",
+      "thumb": null,
+      "kind": "document",
+      "caption": "Simcho and Tmima Sibel in the 1950 U.S. Census, Baltimore; Simcho owned a laundry and Tmima taught religion at a private school",
+      "year": 1950,
+      "sourceUrl": "https://1950census.archives.gov/search/?scheduleId=2116323",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I325",
+        "I326"
+      ],
+      "file": "gallery/I325-joseph-finifter-r27-document-1.webp",
+      "thumb": null,
+      "kind": "document",
+      "caption": "Joseph and Rose Finifter in the 1950 U.S. Census, Baltimore; Joseph is listed as a certified public accountant for a retail clothing company",
+      "year": 1950,
+      "sourceUrl": "https://1950census.archives.gov/search/?scheduleId=2116745",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I559"
+      ],
+      "file": "gallery/I559-maurice-a-besser-r27-portrait-1.webp",
+      "thumb": "avatar/I559-maurice-a-besser-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Maurice A. Besser",
+      "year": null,
+      "sourceUrl": "https://www.dignitymemorial.com/obituaries/little-rock-ar/maurice-besser-9166039",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I115"
+      ],
+      "file": "gallery/I115-jacob-matthew-ledford-r27-portrait-1.webp",
+      "thumb": "avatar/I115-jacob-matthew-ledford-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Jacob Matthew Ledford",
+      "year": null,
+      "sourceUrl": "https://everloved.com/life-of/jacob-ledford/obituary/",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I561"
+      ],
+      "file": "gallery/I561-herman-siegel-r27-document-1.webp",
+      "thumb": null,
+      "kind": "document",
+      "caption": "Death notice of Herman Siegel, St. Louis Post-Dispatch, May 29, 1923",
+      "year": 1923,
+      "sourceUrl": "https://archive.org/details/per_st-louis-post-dispatch_1923-05-29_75_263",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I837"
+      ],
+      "file": "gallery/I837-dr-thomas-malcolm-tommy-roosth-r27-portrait-1.webp",
+      "thumb": "avatar/I837-dr-thomas-malcolm-tommy-roosth-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Dr. Thomas M. Roosth, from his 2026 obituary in the Texas Jewish Post",
+      "year": null,
+      "sourceUrl": "https://tjpnews.com/obituary-dec-7-2026/",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I842"
+      ],
+      "file": "gallery/I842-bernice-krink-gressman-meyerson-r27-portrait-1.webp",
+      "thumb": "avatar/I842-bernice-krink-gressman-meyerson-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Bernice Gressman Meyerson, from her 2016 obituary",
+      "year": null,
+      "sourceUrl": "https://www.robertsonmuellerharper.com/obituaries/bernice-meyerson",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I851"
+      ],
+      "file": "gallery/I851-jerry-w-garron-r27-portrait-1.webp",
+      "thumb": "avatar/I851-jerry-w-garron-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Jerry W. Garron",
+      "year": null,
+      "sourceUrl": "https://www.sollevinson.com/obituaries/jerry-garron",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I852"
+      ],
+      "file": "gallery/I852-doreen-lessner-garron-r27-portrait-1.webp",
+      "thumb": "avatar/I852-doreen-lessner-garron-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Doreen (Lessner) Garron",
+      "year": null,
+      "sourceUrl": "https://www.sollevinson.com/obituaries/doreen-garron",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I276"
+      ],
+      "file": "gallery/I276-sylvia-zatman-finifter-r27-portrait-1.webp",
+      "thumb": "avatar/I276-sylvia-zatman-finifter-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Sylvia Finifter as co-president of Miriam Lodge K.S.B., 1997 (cropped from a photograph with co-president Indye Aberbach)",
+      "year": 1997,
+      "sourceUrl": "https://jewishmuseummd.catalogaccess.com/photos/32088",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I871"
+      ],
+      "file": "gallery/I871-albert-zatman-r27-portrait-1.webp",
+      "thumb": "avatar/I871-albert-zatman-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Albert (Abraham) Zatman",
+      "year": null,
+      "sourceUrl": "https://www.familysearch.org/photos/artifacts/12177096",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I871",
+        "I872"
+      ],
+      "file": "gallery/I871-albert-zatman-r27-group-2.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Wedding photograph of Albert and Leah (Goodman) Zatman, Manchester, England, 1914",
+      "year": 1914,
+      "sourceUrl": "https://www.familysearch.org/photos/artifacts/24315460",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I384"
+      ],
+      "file": "gallery/I384-merna-gaye-argovitz-kann-r27-portrait-1.webp",
+      "thumb": "avatar/I384-merna-gaye-argovitz-kann-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Merna Argovitz as a reporter for the Bulldog Growl, Borger High School yearbook",
+      "year": 1963,
+      "sourceUrl": "https://archive.org/details/classmates-yearbook-9053-1963-borger-high-school",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I879"
+      ],
+      "file": "gallery/I879-lenora-a-tiras-brand-r27-portrait-1.webp",
+      "thumb": "avatar/I879-lenora-a-tiras-brand-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Lenora (Tiras) Brand, from her 2019 obituary",
+      "year": null,
+      "sourceUrl": "https://www.lmtonline.com/obituaries/article/LENORA-TIRAS-BRAND-14928011.php",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I263"
+      ],
+      "file": "gallery/I263-marlene-nathan-meyerson-r27-portrait-1.webp",
+      "thumb": "avatar/I263-marlene-nathan-meyerson-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Marlene (Nathan) Meyerson, from her 2017 obituary",
+      "year": null,
+      "sourceUrl": "https://www.robertsonmuellerharper.com/obituaries/marlene-meyerson",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I263"
+      ],
+      "file": "gallery/I263-marlene-nathan-meyerson-r27-portrait-2.webp",
+      "thumb": "avatar/I263-marlene-nathan-meyerson-r27-portrait-2.webp",
+      "kind": "portrait",
+      "caption": "Marlene Nathan, head cheerleader, in her Ball High School senior portrait",
+      "year": 1958,
+      "sourceUrl": "https://archive.org/details/classmates-yearbook-50430-1958-ball-high-school",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I886"
+      ],
+      "file": "gallery/I886-harry-henry-lavenstein-r27-portrait-1.webp",
+      "thumb": "avatar/I886-harry-henry-lavenstein-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Portrait of Harry Henry Lavenstein, merchant of Elizabeth City, North Carolina, and Petersburg, Virginia.",
+      "year": null,
+      "sourceUrl": "https://ancestors.familysearch.org/en/MW6W-CD9",
+      "confidence": "probable",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I892"
+      ],
+      "file": "gallery/I892-thomas-isekoff-r27-group-1.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Thomas Isekoff (standing, center), counsellor of the Hebrew Free Loan Association, with fellow officers in Baltimore, 1959.",
+      "year": 1959,
+      "sourceUrl": "https://jewishmuseummd.catalogaccess.com/photos/84566",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I893"
+      ],
+      "file": "gallery/I893-allan-michael-mike-isekoff-r27-group-1.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Allan \"Mike\" Isekoff (front row, far left) with the boys' baseball team of the Isaac Davidson Hebrew School in Baltimore.",
+      "year": null,
+      "sourceUrl": "https://jewishmuseummd.catalogaccess.com/photos/12559",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I188"
+      ],
+      "file": "gallery/I188-dr-harold-roosth-r27-portrait-1.webp",
+      "thumb": "avatar/I188-dr-harold-roosth-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Dr. Harold Roosth, portrait published with his obituary in the Texas State Journal of Medicine, May 1957",
+      "year": 1957,
+      "sourceUrl": "https://archive.org/details/sim_texas-medicine_1957-05_53_5",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I194",
+        "I195"
+      ],
+      "file": "gallery/I194-harold-sonny-brecher-r27-document-1.webp",
+      "thumb": null,
+      "kind": "document",
+      "caption": "Harold and Dorothy Brecher in the 1950 U.S. Census, Galveston County, Texas (left and right halves of the rows shown stacked); Harold is listed as a bookkeeper at a petroleum refinery",
+      "year": 1950,
+      "sourceUrl": "https://1950census.archives.gov/search/?state=TX&county=Galveston&ed=84-38A",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I192",
+        "I193"
+      ],
+      "file": "gallery/I192-joe-brecher-r27-document-1.webp",
+      "thumb": null,
+      "kind": "document",
+      "caption": "Joe and Gloria Brecher in the 1950 U.S. Census, Galveston, Texas (left and right halves of the rows shown stacked); Joe is listed as an office manager for a cotton company and Gloria as keeping house",
+      "year": 1950,
+      "sourceUrl": "https://1950census.archives.gov/search/?state=TX&county=Galveston%2C%20Galveston&ed=262-95",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I912"
+      ],
+      "file": "gallery/I912-frances-susan-simmons-howlett-r27-portrait-1.webp",
+      "thumb": "avatar/I912-frances-susan-simmons-howlett-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Susan (Simmons) Sampson Howlett, from her 2016 obituary",
+      "year": null,
+      "sourceUrl": "https://www.legacy.com/us/obituaries/beaumontenterprise/name/susan-sampson-howlett-obituary?id=17821783",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I922"
+      ],
+      "file": "gallery/I922-kenneth-croft-r27-portrait-1.webp",
+      "thumb": "avatar/I922-kenneth-croft-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Kenneth Croft",
+      "year": null,
+      "sourceUrl": "https://jhvonline.com/kenneth-croft-p28607-124.htm",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I921"
+      ],
+      "file": "gallery/I921-dr-harold-julius-lasky-r27-portrait-1.webp",
+      "thumb": "avatar/I921-dr-harold-julius-lasky-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Dr. Harold J. Lasky",
+      "year": null,
+      "sourceUrl": "https://www.aapm.org/pubs/newsletter/archive/3502.pdf",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I333"
+      ],
+      "file": "gallery/I333-neil-burton-strauss-r27-group-1.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Cyrus Adler chapter of AZA in Houston; Neil Strauss is in the middle row, fourth from the right",
+      "year": null,
+      "sourceUrl": "https://jhvonline.com/calling-all-cyrus-adler-ca-alephs-p37076-89.htm",
+      "confidence": "probable",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I537"
+      ],
+      "file": "gallery/I537-dr-stuart-david-blumenthal-r27-portrait-1.webp",
+      "thumb": "avatar/I537-dr-stuart-david-blumenthal-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Dr. Stuart David Blumenthal",
+      "year": null,
+      "sourceUrl": "https://www.sollevinson.com/obituaries/stuart-blumenthal",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I357"
+      ],
+      "file": "gallery/I357-beverly-gilden-weinman-r27-portrait-1.webp",
+      "thumb": "avatar/I357-beverly-gilden-weinman-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Beverly (Gilden) Weinman",
+      "year": null,
+      "sourceUrl": "https://www.sollevinson.com/obituaries/beverly-weinman",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I550"
+      ],
+      "file": "gallery/I550-michael-john-van-stone-r27-portrait-1.webp",
+      "thumb": "avatar/I550-michael-john-van-stone-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Michael John Van Stone",
+      "year": null,
+      "sourceUrl": "https://listings.ruckfuneralhomes.com/michael-van-stone",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I536"
+      ],
+      "file": "gallery/I536-dr-saul-m-buddy-blumenthal-r27-portrait-1.webp",
+      "thumb": "avatar/I536-dr-saul-m-buddy-blumenthal-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Saul M. \"Buddy\" Blumenthal in The Mirror, the University of Maryland dental school yearbook, 1952",
+      "year": 1952,
+      "sourceUrl": "https://archive.org/details/mirror1952univ",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I538"
+      ],
+      "file": "gallery/I538-dr-bruce-steven-blumenthal-r27-portrait-1.webp",
+      "thumb": "avatar/I538-dr-bruce-steven-blumenthal-r27-portrait-1.webp",
+      "kind": "portrait",
+      "caption": "Dr. Bruce S. Blumenthal, cropped from the pediatric dentistry residents' photo in The Mirror, University of Maryland dental school yearbook, 1985",
+      "year": 1985,
+      "sourceUrl": "https://archive.org/details/mirror1985univ",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I420"
+      ],
+      "file": "gallery/I420-simcho-sibel-r27-portrait-2.webp",
+      "thumb": "avatar/I420-simcho-sibel-r27-portrait-2.webp",
+      "kind": "portrait",
+      "caption": "Passport photograph of Simcho Sibel (Jewish Museum of Maryland)",
+      "year": null,
+      "sourceUrl": "https://jewishmuseummd.catalogaccess.com/photos/12541",
+      "confidence": "confirmed",
+      "primary": true
+    },
+    {
+      "personIds": [
+        "I420"
+      ],
+      "file": "gallery/I420-simcho-sibel-r27-other-3.webp",
+      "thumb": null,
+      "kind": "other",
+      "caption": "Simcho Sibel in uniform, likely during his Jewish Legion service, 1918-1919 (Jewish Museum of Maryland)",
+      "year": null,
+      "sourceUrl": "https://jewishmuseummd.catalogaccess.com/photos/12530",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I21"
+      ],
+      "file": "gallery/I21-sidney-sibel-r27-other-1.webp",
+      "thumb": null,
+      "kind": "other",
+      "caption": "Sid Sibel in his Packard, photographed for a Baltimore Jewish Times feature on antique cars, May 1989 (Jewish Museum of Maryland)",
+      "year": 1989,
+      "sourceUrl": "https://jewishmuseummd.catalogaccess.com/photos/68558",
+      "confidence": "probable",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I818"
+      ],
+      "file": "gallery/I818-tmima-kleinman-sibel-r27-group-1.webp",
+      "thumb": null,
+      "kind": "group",
+      "caption": "Tmima Sibel (front row, second from right) among teachers honored by the Board of Jewish Education for 25 years of service, 1956 (Jewish Museum of Maryland)",
+      "year": 1956,
+      "sourceUrl": "https://jewishmuseummd.catalogaccess.com/photos/14399",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I48",
+        "I49"
+      ],
+      "file": "gallery/I48-samuel-sibel-r27-headstone-2.webp",
+      "thumb": null,
+      "kind": "headstone",
+      "caption": "Shared gravestone of Samuel and Alice Sibel, Hebrew Mt. Carmel Cemetery, Baltimore",
+      "year": null,
+      "sourceUrl": "https://www.usgenwebsites.org/MDBaltimoreCity/cemeteries/knessethisraelanshekolkwolyn/Knesseth-S/sibelalice.html",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I944",
+        "I945"
+      ],
+      "file": "gallery/I944-gertrude-gitel-sibel-weinblatt-r27-headstone-1.webp",
+      "thumb": null,
+      "kind": "headstone",
+      "caption": "Shared gravestone of Gertrude and Hyman Weinblatt, Hebrew Mt. Carmel Cemetery, Baltimore",
+      "year": null,
+      "sourceUrl": "https://www.usgenwebsites.org/MDBaltimoreCity/cemeteries/knessethisraelanshekolkwolyn/Knesseth-W/weinblattgertrudehyman.html",
+      "confidence": "confirmed",
+      "primary": false
+    },
+    {
+      "personIds": [
+        "I941"
+      ],
+      "file": "gallery/I941-zlata-zelda-soybel-weinblatt-r27-headstone-1.webp",
+      "thumb": null,
+      "kind": "headstone",
+      "caption": "Gravestone of Zelda (Zlata) Weinblatt, Hebrew Mt. Carmel Cemetery, Baltimore",
+      "year": null,
+      "sourceUrl": "https://www.usgenwebsites.org/MDBaltimoreCity/cemeteries/knessethisraelanshekolkwolyn/Knesseth-W/weinblattzelda.html",
+      "confidence": "confirmed",
+      "primary": false
     }
   ]
 }

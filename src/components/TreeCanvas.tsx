@@ -1,793 +1,546 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Avatar } from "./Avatar";
-import { FocusPeek } from "./FocusPeek";
-import { LocateIcon } from "./Icons";
-import { prefersReducedMotion } from "@/lib/haptics";
-import { focusPoint, layoutFocus, layoutTree, NODE_H, NODE_W, type SideId } from "@/lib/layout";
-import type { FamilyData, FilterId, Person } from "@/lib/types";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Avatar, Icon, MenuButton, Segmented, useApp, useShare, useSubtitle } from "./ui";
+import { casualName } from "@/lib/kinship";
+import { lifespan, store, surnameOf } from "@/lib/format";
+import { prefersReducedMotion, tapFeedback } from "@/lib/haptics";
+import { focusPoint, layoutFocus, layoutTree, type Placed, type SideId } from "@/lib/layout";
+import { shareUrl, type NavTree } from "@/lib/nav";
 
-type Props = {
-  data: FamilyData;
-  filter: FilterId;
-  openBranches: ReadonlySet<string>;
-  openFamilies: ReadonlySet<string>;
-  expandAll: boolean;
-  expandedSide: SideId | null;
-  onToggleBranch: (branch: string) => void;
-  onToggleFamily: (personId: string) => void;
-  onExpandAll: () => void;
-  onExpandSide: (side: SideId) => void;
-  onCollapse: () => void;
-  onOpen: (person: Person, rect?: DOMRect | null) => void;
-  onFocus: (person: Person) => void;
-  onShowEveryone: () => void;
-  onFocusBack: () => void;
-  onFocusCrumb: (personId: string) => void;
-  onToggleRing: () => void;
-  onPan?: () => void;
-  focusId: string | null;
-  familyFocusId: string | null;
-  focusTrail: string[];
-  includeRing: boolean;
-};
+type View = { x: number; y: number; s: number };
+type Line = { key: string; d: string; kind: string; x1: number; x2: number; y1: number; y2: number };
+type Mode = "direct" | "all" | "sammy" | "frasier";
 
-type View = { x: number; y: number; scale: number };
-type Detail = "dot" | "initials" | "card";
+const W = 112;
+const H = 108;
+const ROW = 200;
+const MODES: [Mode, string][] = [["direct", "Direct"], ["all", "Everyone"], ["sammy", "Sammy"], ["frasier", "Frasier"]];
+const clampS = (s: number) => Math.min(1.8, Math.max(0.005, s));
 
-function years(person: Person) {
-  if (person.living) return "Living";
-  if (!person.birthYear && !person.deathYear) return "";
-  return `${person.birthYear ?? "?"}–${person.deathYear ?? ""}`;
+function line(key: string, d: string, kind: string): Line {
+  const t = d.split(/[\s,]+/);
+  let x = 0, y = 0, x1 = Infinity, x2 = -Infinity, y1 = Infinity, y2 = -Infinity;
+  for (let i = 0; i < t.length; ) {
+    const c = t[i++];
+    if (c === "M" || c === "L") { x = +t[i++]; y = +t[i++]; } else if (c === "H") x = +t[i++]; else if (c === "V") y = +t[i++];
+    x1 = Math.min(x1, x); x2 = Math.max(x2, x); y1 = Math.min(y1, y); y2 = Math.max(y2, y);
+  }
+  return { key, d, kind, x1, x2, y1, y2 };
 }
 
-function clampScale(scale: number) {
-  return Math.min(1.8, Math.max(0.03, scale));
-}
-
-function detailFor(scale: number): Detail {
-  if (scale < 0.22) return "dot";
-  if (scale < 0.46) return "initials";
-  return "card";
-}
-
-function initials(person: Person) {
-  const parts = person.shortName.split(/\s+/).filter(Boolean);
-  const letters = `${parts[0]?.[0] ?? ""}${parts.length > 1 ? parts[parts.length - 1][0] : ""}`;
-  return letters.toUpperCase() || "?";
-}
-
-export function TreeCanvas({
-  data,
-  filter,
-  openBranches,
-  openFamilies,
-  expandAll,
-  expandedSide,
-  onToggleFamily,
-  onExpandAll,
-  onCollapse,
-  onOpen,
-  onFocus,
-  onShowEveryone,
-  onFocusBack,
-  onFocusCrumb,
-  onToggleRing,
-  onPan,
-  focusId,
-  familyFocusId,
-  focusTrail,
-  includeRing,
-}: Props) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLDivElement>(null);
-  const layout = useMemo(
-    () =>
-      familyFocusId
-        ? layoutFocus(data, familyFocusId, includeRing)
-        : layoutTree(data, {
-            filter,
-            openBranches,
-            openFamilies,
-            showEveryone: expandAll,
-            side: expandedSide,
-          }),
-    [data, filter, openBranches, openFamilies, expandAll, expandedSide, familyFocusId, includeRing],
+const Card = memo(function Card({ node, state, onTap, onExpand }: { node: Placed; state: string; onTap: (n: Placed) => void; onExpand?: (id: string) => void }) {
+  const last = surnameOf(node);
+  const years = lifespan(node);
+  return (
+    <div className={`node ${state} ${node.faded ? "faded" : ""}`} style={{ left: node.x - W / 2, top: node.y - H / 2 }} data-person={node.id}>
+      <button type="button" className="node-card" aria-label={[node.displayName, years].filter(Boolean).join(", ")} onClick={() => onTap(node)}>
+        <Avatar person={node} size={42} />
+        <span className={`node-name ${node.shortName.length > 10 ? "long" : ""}`}>{node.nameUnknown ? "Unknown" : node.shortName}</span>
+        {last && <span className={`node-last ${last.length > 12 ? "long" : ""}`}>{last}</span>}
+        {years && <span className="node-years">{years}</span>}
+      </button>
+      {state.includes("me") && <span className="node-tag">You</span>}
+      {onExpand && node.hiddenFamily > 0 && (
+        <button type="button" className="node-more" aria-label={`Show ${node.hiddenFamily} more family of ${node.shortName}`} onClick={() => onExpand(node.id)}>
+          <span>+{node.hiddenFamily}</span>
+        </button>
+      )}
+    </div>
   );
-  const peopleById = useMemo(() => new Map(data.people.map((person) => [person.id, person])), [data]);
-  const [detailsHint, setDetailsHint] = useState(false);
-  const [peekOpen, setPeekOpen] = useState(true);
-  const hintPending = useRef(false);
-  const focusedPerson = familyFocusId ? peopleById.get(familyFocusId) ?? null : null;
-  const previousFocusId = focusTrail.length > 1 ? focusTrail[focusTrail.length - 2] : null;
-  const previousPerson = previousFocusId ? peopleById.get(previousFocusId) ?? null : null;
+});
 
-  const openFocusedDetails = () => {
-    if (!focusedPerson) return;
-    const card = wrapRef.current?.querySelector<HTMLElement>(`[data-person="${CSS.escape(focusedPerson.id)}"] .person-node`);
-    try {
-      localStorage.setItem("lampe-focus-details-hint", "seen");
-    } catch {
-      /* private mode */
+export function TreeCanvas({ tree, branches, families, trail, center, selected, onTree, onExpand, onFocus, onBack, onExit }: {
+  tree: NavTree; branches: Set<string>; families: Set<string>; trail: string[]; center: { id: string; n: number; branch?: string } | null; selected: string | null;
+  onTree: (t: NavTree) => void; onExpand: (id: string) => void; onFocus: (id: string) => void; onBack: () => void; onExit: () => void;
+}) {
+  const { data, people, me, open, pickMe } = useApp();
+  const subtitle = useSubtitle();
+  const share = useShare();
+  const focusId = trail[trail.length - 1] ?? null;
+  const focused = focusId ? people.get(focusId) ?? null : null;
+  const prev = trail.length > 1 ? people.get(trail[trail.length - 2]) : null;
+  const [ring, setRing] = useState(false);
+  const [intro, setIntro] = useState(false);
+  const side: SideId | null = tree.startsWith("sammy") ? "sammy" : tree.startsWith("frasier") ? "frasier" : null;
+  const everyone = tree === "all" || tree.endsWith("-all");
+  const mode: Mode = side ?? (tree === "all" ? "all" : "direct");
+
+  useEffect(() => setIntro(!store("family-intro")), []);
+  const dismissIntro = () => { store("family-intro", "1"); setIntro(false); };
+
+  const layout = useMemo(() => focusId
+    ? layoutFocus(data, focusId, ring)
+    : layoutTree(data, { filter: side ?? (everyone ? "all" : "direct"), openBranches: branches, openFamilies: families, showEveryone: everyone, side }),
+  [data, focusId, ring, side, everyone, branches, families]);
+  const byId = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
+  const canExpand = useMemo(() => Boolean(focusId) && layoutFocus(data, focusId!, true).nodes.length > layoutFocus(data, focusId!, false).nodes.length, [data, focusId]);
+  // Family names pinned over the zoomed-out overview, one for each stretch of the chart.
+  const regions = useMemo(() => {
+    if (layout.nodes.length < 150) return [];
+    const slices = new Map<number, Placed[]>();
+    for (const n of layout.nodes) { const k = Math.floor(n.x / 600); slices.set(k, [...(slices.get(k) ?? []), n]); }
+    const out: { name: string; x: number; y: number; side: string }[] = [];
+    for (const [, g] of [...slices].sort((p, q) => p[0] - q[0])) {
+      const count = new Map<string, number>();
+      for (const n of g) if (n.surname && !n.nameUnknown && !n.childNamesOnly) count.set(n.surname, (count.get(n.surname) ?? 0) + 1);
+      const ranked = [...count].sort((p, q) => q[1] - p[1]);
+      const pick = ranked.find(([name, k], i) => i < 3 && k >= 2 && !out.slice(-3).some((o) => o.name === name));
+      if (!pick) continue;
+      const mine = g.filter((n) => n.surname === pick[0]).sort((p, q) => p.x - q.x);
+      const ys = g.map((n) => n.y).sort((p, q) => p - q);
+      out.push({ name: pick[0], x: mine[mine.length >> 1].x, y: Math.max(ys[0], Math.min(ys[ys.length - 1], ys[ys.length >> 1] + [-300, 100, 300, -100][out.length % 4])), side: mine[0].side });
     }
-    setDetailsHint(false);
-    onOpen(focusedPerson, card?.getBoundingClientRect() ?? null);
-  };
-  const byId = useMemo(() => new Map(layout.nodes.map((node) => [node.id, node])), [layout.nodes]);
-  const [view, setView] = useState<View>({ x: 0, y: 0, scale: 0.42 });
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const lastPan = useRef<{ x: number; y: number; t: number } | null>(null);
-  const velocity = useRef({ x: 0, y: 0 });
-  const pinch = useRef<{ dist: number; scale: number; cx: number; cy: number } | null>(null);
-  const moved = useRef(false);
-  const inertia = useRef<number | null>(null);
-  const zoomAnim = useRef<number | null>(null);
-  const frame = useRef<number | null>(null);
-  const viewRef = useRef(view);
-  const committed = useRef(view);
+    return out;
+  }, [layout]);
+  const bounds = useMemo(() => {
+    const xs = layout.nodes.map((n) => n.x), ys = layout.nodes.map((n) => n.y);
+    return { x1: Math.min(...xs) - W / 2, x2: Math.max(...xs) + W / 2, y1: Math.min(...ys) - H / 2, y2: Math.max(...ys) + H / 2 };
+  }, [layout]);
 
-  const applyTransform = (next: View) => {
-    viewRef.current = next;
-    const canvas = canvasRef.current;
-    if (canvas) canvas.style.transform = `translate3d(${next.x}px, ${next.y}px, 0) scale(${next.scale})`;
-  };
-
-  const commitView = (next: View) => {
-    applyTransform(next);
-    committed.current = next;
-    setView(next);
-  };
-
-  const scheduleCommit = () => {
-    if (frame.current != null) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = null;
-      const next = viewRef.current;
-      const prev = committed.current;
-      const wrap = wrapRef.current;
-      const movedPx = Math.hypot(next.x - prev.x, next.y - prev.y);
-      const scaleChanged = Math.abs(next.scale - prev.scale) > 0.008;
-      const detailChanged = detailFor(next.scale) !== detailFor(prev.scale);
-      const threshold = wrap ? Math.max(72, wrap.clientWidth * 0.18) : 72;
-      if (movedPx > threshold || scaleChanged || detailChanged) commitView(next);
-    });
-  };
-
-  const stopInertia = () => {
-    if (inertia.current != null) {
-      cancelAnimationFrame(inertia.current);
-      inertia.current = null;
+  const { lines, couples } = useMemo(() => {
+    const lines: Line[] = [];
+    const couples: { id: string; x1: number; x2: number; y: number; year: number | null; divorced: boolean }[] = [];
+    for (const l of layout.links ?? []) if (l.kind !== "marriage") lines.push(line(l.key, l.d, l.kind === "step" ? "step" : l.probable ? "probable" : "descent"));
+    for (const f of data.families) {
+      const ps = [f.husband, f.wife].map((id) => (id ? byId.get(id) : undefined)).filter((n): n is Placed => Boolean(n)).sort((a, b) => a.x - b.x);
+      if (!ps.length) continue;
+      const near = ps.length === 2 && ps[0].y === ps[1].y && ps[1].x - ps[0].x < 200;
+      if (near) couples.push({ id: f.id, x1: ps[0].x + W / 2, x2: ps[1].x - W / 2, y: ps[0].y, year: f.marriageYear, divorced: f.divorced });
+      if (layout.links || f.onTree === false) continue;
+      const mx = near ? (ps[0].x + ps[1].x) / 2 : (ps.find((p) => p.id === focusId) ?? ps[0]).x;
+      const top = near ? ps[0].y : ps[0].y + H / 2;
+      for (const id of f.children) {
+        const c = byId.get(id);
+        if (!c || c.y <= ps[0].y) continue;
+        const bar = c.y - H / 2 - 22;
+        const step = c.parentLinks.some((l) => l.type === "step-parent" && ps.some((p) => p.id === l.id));
+        lines.push(line(`${f.id}-${id}`, `M ${mx} ${top} V ${bar} H ${c.x} V ${c.y - H / 2}`, step ? "step" : f.confidence === "Probable" ? "probable" : "descent"));
+      }
     }
-    if (zoomAnim.current != null) {
-      cancelAnimationFrame(zoomAnim.current);
-      zoomAnim.current = null;
+    if (!layout.links) {
+      for (const c of layout.nodes) for (const l of c.parentLinks) {
+        const p = byId.get(l.id);
+        if (!p || p.y >= c.y || data.families.some((f) => f.children.includes(c.id) && (f.husband === l.id || f.wife === l.id))) continue;
+        const bar = c.y - H / 2 - 12;
+        lines.push(line(`x-${p.id}-${c.id}`, `M ${p.x} ${p.y + H / 2} V ${bar} H ${c.x} V ${c.y - H / 2}`, "step"));
+      }
     }
-  };
+    return { lines, couples };
+  }, [layout, byId, data, focusId]);
 
-  const animateTo = (next: View) => {
-    stopInertia();
-    if (prefersReducedMotion()) {
-      commitView(next);
-      return;
+  const wrap = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLDivElement>(null);
+  const view = useRef<View>({ x: 0, y: 0, s: 0.8 });
+  const committed = useRef<View>(view.current);
+  const [v, setV] = useState<View>(view.current);
+  const [size, setSize] = useState({ w: 390, h: 700 });
+  const anim = useRef(0);
+  const ptrs = useRef(new Map<number, { x: number; y: number }>());
+  const drag = useRef({ moved: false, x: 0, y: 0, vx: 0, vy: 0, t: 0, dist: 0 });
+  const lastTap = useRef(0);
+
+  const paint = useCallback((next: View, force = false) => {
+    view.current = next;
+    if (canvas.current) canvas.current.style.transform = `translate3d(${next.x}px, ${next.y}px, 0) scale(${next.s})`;
+    wrap.current?.parentElement?.classList.toggle("moving", !force);
+    const c = committed.current;
+    if (force || Math.hypot(next.x - c.x, next.y - c.y) > 120 || Math.abs(next.s / c.s - 1) > 0.15) {
+      committed.current = next;
+      setV(next);
     }
-    const start = viewRef.current;
-    const started = performance.now();
+  }, []);
+  const stop = () => cancelAnimationFrame(anim.current);
+  const go = useCallback((to: View, instant = false) => {
+    cancelAnimationFrame(anim.current);
+    if (instant || prefersReducedMotion()) return paint(to, true);
+    const from = view.current, t0 = performance.now();
     const tick = (now: number) => {
-      const t = Math.min(1, (now - started) / 420);
-      const eased = 1 - (1 - t) ** 3;
-      const current = {
-        scale: start.scale + (next.scale - start.scale) * eased,
-        x: start.x + (next.x - start.x) * eased,
-        y: start.y + (next.y - start.y) * eased,
-      };
-      applyTransform(current);
-      if (t < 1) {
-        scheduleCommit();
-        zoomAnim.current = requestAnimationFrame(tick);
-      } else {
-        zoomAnim.current = null;
-        commitView(next);
-      }
+      const t = Math.min(1, (now - t0) / 420), e = 1 - (1 - t) ** 3;
+      paint({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, s: from.s + (to.s - from.s) * e }, t === 1);
+      if (t < 1) anim.current = requestAnimationFrame(tick);
     };
-    zoomAnim.current = requestAnimationFrame(tick);
-  };
-
-  const fitAll = () => {
-    const wrap = wrapRef.current;
-    if (!wrap || layout.nodes.length === 0) return;
-    const pad = 28;
-    const scale = clampScale(
-      Math.min((wrap.clientWidth - pad * 2) / layout.canvasW, (wrap.clientHeight - pad * 2) / layout.canvasH),
-    );
-    animateTo({
-      scale,
-      x: (wrap.clientWidth - layout.canvasW * scale) / 2,
-      y: (wrap.clientHeight - layout.canvasH * scale) / 2,
-    });
-  };
-
-  const fitFocus = () => {
-    const wrap = wrapRef.current;
-    const target = familyFocusId ? byId.get(familyFocusId) : null;
-    if (!wrap || !target || layout.nodes.length === 0) return;
-    const pad = 18;
-    const fit = Math.min(
-      (wrap.clientWidth - pad * 2) / layout.canvasW,
-      (wrap.clientHeight - pad * 2) / layout.canvasH,
-    );
-    const scale = clampScale(fit >= 0.5 ? Math.min(fit, 0.78) : 0.52);
-    animateTo({
-      scale,
-      x: wrap.clientWidth / 2 - target.x * scale,
-      y: wrap.clientHeight / 2 - target.y * scale + 8,
-    });
-  };
-
-  const centerOn = (id?: string | null) => {
-    const wrap = wrapRef.current;
-    if (!wrap || layout.nodes.length === 0) return;
-    if (familyFocusId) {
-      fitFocus();
-      return;
-    }
-    const target = id ? byId.get(id) : null;
-    const fallback = focusPoint(layout.nodes, layout.canvasW, layout.canvasH);
-    const point = target
-      ? { x: target.x, y: target.y, generation: target.generation }
-      : { x: fallback.x, y: fallback.y, generation: 1 };
-    const nearby = layout.nodes.filter((node) => Math.abs(node.generation - point.generation) <= 2);
-    const top = Math.min(...nearby.map((node) => node.y)) - NODE_H / 2;
-    const bottom = Math.max(...nearby.map((node) => node.y)) + NODE_H / 2 + 28;
-    const pad = 16;
-    const fitScale = (wrap.clientHeight - pad * 2) / Math.max(bottom - top, 1);
-    const scale = Math.min(wrap.clientWidth < 700 ? 0.68 : 0.56, Math.max(0.38, fitScale));
-    let y = pad - top * scale;
-    const focusBottom = y + (point.y + NODE_H / 2 + 28) * scale;
-    if (focusBottom > wrap.clientHeight - pad) y -= focusBottom - (wrap.clientHeight - pad);
-    if (y + top * scale < pad) y = pad - top * scale;
-    animateTo({
-      scale,
-      x: wrap.clientWidth / 2 - point.x * scale,
-      y,
-    });
-  };
-
-  const seenBranches = useRef(openBranches);
-  const seenExpand = useRef(expandAll);
-
-  useEffect(() => {
-    if (!familyFocusId) {
-      if (hintPending.current) {
-        try {
-          localStorage.setItem("lampe-focus-details-hint", "seen");
-        } catch {
-          /* private mode */
-        }
-        hintPending.current = false;
-      }
-      setDetailsHint(false);
-      return;
-    }
-    try {
-      const unseen = localStorage.getItem("lampe-focus-details-hint") !== "seen";
-      setDetailsHint(unseen);
-      if (unseen) hintPending.current = true;
-    } catch {
-      setDetailsHint(true);
-      hintPending.current = true;
-    }
-  }, [familyFocusId]);
-
-  useEffect(() => {
-    setPeekOpen(true);
-  }, [familyFocusId]);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || document.querySelector(".sheet")) return;
-      if (!familyFocusId) return;
-      if (peekOpen) setPeekOpen(false);
-      else onShowEveryone();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [familyFocusId, peekOpen, onShowEveryone]);
-
-  useEffect(() => {
-    if (familyFocusId) fitFocus();
-    else if (expandAll) fitAll();
-    else centerOn(null);
-    // Recenter when the filter, expanded layout, family focus, or peek card changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, expandAll, expandedSide, layout.canvasW, layout.canvasH, familyFocusId, includeRing, peekOpen]);
-
-  useEffect(() => {
-    if (familyFocusId) return;
-    if (focusId && layout.visibleIds.has(focusId)) centerOn(focusId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focusId, layout.visibleIds.has(focusId ?? ""), familyFocusId]);
-
-  useEffect(() => {
-    const opened = [...openBranches].find((branch) => !seenBranches.current.has(branch));
-    seenBranches.current = openBranches;
-    if (expandAll || seenExpand.current !== expandAll) {
-      seenExpand.current = expandAll;
-      return;
-    }
-    if (!opened) return;
-    const chip = document.querySelector<HTMLElement>(`.branch-strip [data-branch="${CSS.escape(opened)}"]`);
-    chip?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-    const node =
-      layout.nodes.find((item) => item.branch === opened && !item.directLine) ??
-      layout.nodes.find((item) => item.branch === opened);
-    if (node) centerOn(node.id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openBranches, layout.nodes, expandAll]);
+    anim.current = requestAnimationFrame(tick);
+  }, [paint]);
 
   useLayoutEffect(() => {
-    applyTransform(viewRef.current);
-  });
-
-  useEffect(() => () => {
-    stopInertia();
-    if (frame.current != null) cancelAnimationFrame(frame.current);
+    const el = wrap.current!;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    setSize({ w: el.clientWidth, h: el.clientHeight });
+    return () => { ro.disconnect(); cancelAnimationFrame(anim.current); };
   }, []);
 
-  const zoomAt = (nextScale: number, clientX: number, clientY: number) => {
-    const wrap = wrapRef.current;
-    if (!wrap) return;
-    const rect = wrap.getBoundingClientRect();
-    const px = clientX - rect.left;
-    const py = clientY - rect.top;
-    const current = viewRef.current;
-    const scale = clampScale(nextScale);
-    const ratio = scale / current.scale;
-    applyTransform({
-      scale,
-      x: px - (px - current.x) * ratio,
-      y: py - (py - current.y) * ratio,
-    });
-    scheduleCommit();
+  const dims = () => ({ w: wrap.current?.clientWidth || 390, h: wrap.current?.clientHeight || 700 });
+  const base = () => (dims().w < 700 ? 0.88 : 0.92);
+  const at = (x: number, y: number, s: number, fy = 0.5): View => ({ s, x: dims().w / 2 - x * s, y: dims().h * fy - y * s });
+  // The part of the screen left clear by the floating controls.
+  const frame = () => {
+    const root = wrap.current?.parentElement;
+    const top = (root?.querySelector<HTMLElement>(".tree-top")?.offsetHeight ?? 70) + 8;
+    const tab = document.querySelector<HTMLElement>(".tabbar");
+    const floor = dims().h - (tab ? tab.getBoundingClientRect().top : dims().h - 80) + 12;
+    const card = root?.querySelector<HTMLElement>(".peek, .intro");
+    const showIntro = !me && !focusId && !tree && !branches.size && !families.size && !store("family-intro");
+    const lift = (card ? card.offsetHeight + 12 : showIntro ? 84 : 0) + (focusId ? 8 : everyone || side || branches.size || me ? 56 : 24);
+    const bottom = floor + lift;
+    return { top, bottom, avail: Math.max(200, dims().h - top - bottom) };
+  };
+  // Keep some of the tree on screen however far it is flung.
+  const clampView = (c: View): View => {
+    const { w, h } = dims(), m = 90;
+    return { s: c.s, x: Math.min(w - m - bounds.x1 * c.s, Math.max(m - bounds.x2 * c.s, c.x)), y: Math.min(h - m * 2 - bounds.y1 * c.s, Math.max(m * 2 - bounds.y2 * c.s, c.y)) };
   };
 
-  const startInertia = () => {
-    if (prefersReducedMotion()) {
-      commitView(viewRef.current);
-      return;
+  function fit(instant = false) {
+    const { w } = dims(), fr = frame();
+    const bw = bounds.x2 - bounds.x1, bh = bounds.y2 - bounds.y1;
+    const s = clampS(Math.max(Math.min((w - 32) / bw, fr.avail / bh, 1), Math.min(0.2, (fr.avail - 60) / bh)));
+    const half = w / 2 / s;
+    const cx = Math.min(bounds.x2 - half, Math.max(bounds.x1 + half, (w / 2 - view.current.x) / view.current.s));
+    go({ s, x: w / 2 - (bw * s > w ? cx : (bounds.x1 + bounds.x2) / 2) * s, y: fr.top + fr.avail / 2 - ((bounds.y1 + bounds.y2) / 2) * s }, instant);
+  }
+  // Frame a person together with the spouse beside them.
+  const coupleX = (n: Placed) => {
+    const mate = n.spouseIds.map((id) => byId.get(id)).find((m) => m && m.y === n.y && Math.abs(m.x - n.x) < 200);
+    return mate ? (n.x + mate.x) / 2 : n.x;
+  };
+  // Show whole rows, so no card starts out sliced by the controls.
+  function rows(x: number, bottomY: number, max: number, min = 0.68): View {
+    const { w } = dims(), fr = frame();
+    const total = Math.round((bottomY - H / 2 - (bounds.y1 + H / 2)) / ROW) + 1;
+    const span = (n: number) => (n - 1) * ROW + H + 16;
+    let n = Math.min(total, Math.max(2, Math.floor((fr.avail / min - H - 16) / ROW) + 1));
+    while (n > 2 && fr.avail / span(n) < min) n -= 1;
+    const s = Math.max(0.55, Math.min(max, fr.avail / span(n)));
+    const slack = Math.max(0, fr.avail - span(n) * s);
+    return { s, x: w / 2 - x * s, y: fr.top + slack / 2 + (span(n) - 16) * s - bottomY * s };
+  }
+  function home(instant = false) {
+    const { w } = dims(), fr = frame();
+    const target = focusId ? byId.get(focusId) : null;
+    if (target) {
+      const span = bounds.y2 - bounds.y1 + 20, all = (w - 24) / (bounds.x2 - bounds.x1);
+      // Show the whole household when it fits legibly; otherwise keep the couple centered.
+      const whole = all >= 0.7;
+      const s = Math.max(0.62, Math.min(1.05, fr.avail / span, whole ? all : (w - 24) / 440));
+      const cy = span * s > fr.avail ? target.y : (bounds.y1 + bounds.y2) / 2;
+      const cx = whole ? (bounds.x1 + bounds.x2) / 2 : coupleX(target);
+      return go({ s, x: w / 2 - cx * s, y: fr.top + fr.avail / 2 - cy * s }, instant);
     }
-    stopInertia();
-    let vx = velocity.current.x;
-    let vy = velocity.current.y;
-    if (Math.hypot(vx, vy) < 0.08) {
-      commitView(viewRef.current);
-      return;
+    const mine = me && byId.get(me.id);
+    if (mine) {
+      const below = Math.min(bounds.y2, mine.y + ROW + H / 2);
+      return go(rows(coupleX(mine), below, base()), instant);
     }
-    const step = () => {
-      vx *= 0.92;
-      vy *= 0.92;
-      if (Math.hypot(vx, vy) < 0.02) {
-        inertia.current = null;
-        commitView(viewRef.current);
-        return;
+    const p = focusPoint(layout.nodes, layout.canvasW, layout.canvasH);
+    const core = byId.get("I3") ?? byId.get("I6");
+    if (everyone && core) {
+      // Open over the fullest stretch near the middle of the family.
+      const s = w < 700 ? 0.48 : 0.6, half = w / 2 / s, cy = 1060;
+      const crowd = (x: number) => layout.nodes.filter((n) => Math.abs(n.x - x) < half && Math.abs(n.y - cy) <= 400).length;
+      let best = core.x, most = -1;
+      for (let x = core.x - 900; x <= core.x + 900; x += 150) {
+        const k = crowd(x) - Math.abs(x - core.x) / 300;
+        if (k > most) { most = k; best = x; }
       }
-      const current = viewRef.current;
-      applyTransform({ ...current, x: current.x + vx * 16, y: current.y + vy * 16 });
-      scheduleCommit();
-      inertia.current = requestAnimationFrame(step);
+      return go({ s, x: w / 2 - best * s, y: fr.top + fr.avail / 2 - cy * s }, instant);
+    }
+    let s = base();
+    if (core && w < 700) {
+      const xs = [core, ...[...core.spouseIds, ...core.childIds, ...core.parentIds].map((id) => byId.get(id))].filter((n): n is Placed => Boolean(n)).map((n) => n.x);
+      const [x1, x2] = [Math.min(...xs), Math.max(...xs)];
+      s = Math.max(0.7, Math.min(s, (w - 24) / (x2 - x1 + W)));
+      // Leave the open side clear for the sign pointing to the other half of the family.
+      const spare = Math.max(0, (w - 24) / s - (x2 - x1 + W));
+      p.x = (x1 + x2) / 2 - (core.id === "I3" && !side ? Math.min(spare / 2, 60) : 0);
+    }
+    go(rows(p.x, bounds.y2, s), instant);
+  }
+
+  const lastKey = useRef<string | null>(null);
+  const lastCenter = useRef(0);
+  const anchor = useRef<Placed | null>(null);
+  const saved = useRef<{ tree: string; view: View } | null>(null);
+  useLayoutEffect(() => {
+    const key = `${tree}|${focusId}|${ring}`;
+    const first = lastKey.current === null;
+    const wasFocused = !first && lastKey.current!.split("|")[1] !== "null";
+    if (focusId && !first && !wasFocused) saved.current = { tree: lastKey.current!.split("|")[0], view: view.current };
+    const fresh = center && center.n !== lastCenter.current;
+    if (fresh) lastCenter.current = center.n;
+    let target = fresh && !focusId ? byId.get(center.id) : undefined;
+    if (target && center?.branch) {
+      const group = layout.nodes.filter((n) => n.branch === center.branch && !n.directLine);
+      const crowd = (n: Placed) => group.filter((m) => Math.abs(m.x - n.x) < 260 && Math.abs(m.y - n.y) < 300).length;
+      target = group.map((n) => ({ n, k: crowd(n) })).sort((a, b) => b.k - a.k)[0]?.n ?? target;
+    }
+    if (anchor.current && key === lastKey.current) {
+      const now = byId.get(anchor.current.id);
+      if (now) paint({ ...view.current, x: view.current.x - (now.x - anchor.current.x) * view.current.s }, true);
+      anchor.current = null;
+      return;
+    }
+    if (target) {
+      const { w, h } = dims(), c = view.current;
+      const sx = target.x * c.s + c.x, sy = target.y * c.s + c.y;
+      if (first || key !== lastKey.current || sx < 60 || sx > w - 60 || sy < 160 || sy > h - 100) go(center?.branch ? rows(target.x, Math.min(bounds.y2, target.y + ROW + H / 2), base()) : at(target.x, target.y, Math.max(c.s, base())), first);
+    } else if (key !== lastKey.current) {
+      if (!focusId && wasFocused && saved.current?.tree === tree) go(saved.current.view, true);
+      else home(first || Boolean(focusId) !== wasFocused || key.split("|")[0] !== lastKey.current!.split("|")[0]);
+    }
+    if (!focusId) saved.current = null;
+    lastKey.current = key;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layout, center]);
+
+  const reselect = useRef(() => {});
+  reselect.current = () => (focusId ? onExit() : home());
+  useEffect(() => {
+    const on = (e: Event) => { if ((e as CustomEvent).detail === "tree") reselect.current(); };
+    window.addEventListener("family-reselect", on);
+    return () => window.removeEventListener("family-reselect", on);
+  }, []);
+
+  const zoomAt = useCallback((s0: number, px: number, py: number, smooth = false) => {
+    const c = view.current, s = clampS(s0), k = s / c.s;
+    const next = { s, x: px - (px - c.x) * k, y: py - (py - c.y) * k };
+    if (smooth) go(next); else paint(next);
+  }, [go, paint]);
+
+  useEffect(() => {
+    const el = wrap.current!;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      cancelAnimationFrame(anim.current);
+      const r = el.getBoundingClientRect();
+      const dy = Math.max(-60, Math.min(60, e.deltaY));
+      zoomAt(view.current.s * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.003)), e.clientX - r.left, e.clientY - r.top);
     };
-    inertia.current = requestAnimationFrame(step);
-  };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [zoomAt]);
 
-  const onPointerDown = (event: React.PointerEvent) => {
-    stopInertia();
-    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    moved.current = false;
-    velocity.current = { x: 0, y: 0 };
-    if (pointers.current.size === 1) lastPan.current = { x: event.clientX, y: event.clientY, t: performance.now() };
-    if (pointers.current.size === 2) {
-      const [a, b] = [...pointers.current.values()];
-      pinch.current = {
-        dist: Math.hypot(a.x - b.x, a.y - b.y),
-        scale: viewRef.current.scale,
-        cx: (a.x + b.x) / 2,
-        cy: (a.y + b.y) / 2,
-      };
-      (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    }
+  const mid = () => {
+    const [a, b] = [...ptrs.current.values()];
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 };
   };
-
-  const onPointerMove = (event: React.PointerEvent) => {
-    if (!pointers.current.has(event.pointerId)) return;
-    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (pointers.current.size === 2 && pinch.current) {
-      const [a, b] = [...pointers.current.values()];
-      const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      const cx = (a.x + b.x) / 2;
-      const cy = (a.y + b.y) / 2;
-      const wrap = wrapRef.current;
-      const rect = wrap?.getBoundingClientRect();
-      const nextScale = clampScale(pinch.current.scale * (dist / pinch.current.dist));
-      const px = rect ? cx - rect.left : cx;
-      const py = rect ? cy - rect.top : cy;
-      const panX = cx - pinch.current.cx;
-      const panY = cy - pinch.current.cy;
-      const current = viewRef.current;
-      const ratio = nextScale / current.scale;
-      applyTransform({
-        scale: nextScale,
-        x: px - (px - current.x) * ratio + panX,
-        y: py - (py - current.y) * ratio + panY,
-      });
-      pinch.current = { ...pinch.current, cx, cy };
-      moved.current = true;
-      onPan?.();
+  function down(e: React.PointerEvent) {
+    stop();
+    ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const g = drag.current;
+    if (ptrs.current.size === 1) Object.assign(g, { moved: false, x: e.clientX, y: e.clientY, vx: 0, vy: 0, t: e.timeStamp });
+    else if (ptrs.current.size === 2) { const m = mid(); Object.assign(g, { moved: true, x: m.x, y: m.y, dist: m.d, vx: 0, vy: 0 }); }
+  }
+  function move(e: React.PointerEvent) {
+    if (!ptrs.current.has(e.pointerId)) return;
+    ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const g = drag.current, c = view.current;
+    if (ptrs.current.size === 2) {
+      const m = mid(), r = wrap.current!.getBoundingClientRect();
+      const s = clampS(c.s * (m.d / g.dist)), k = s / c.s;
+      const px = g.x - r.left, py = g.y - r.top;
+      paint({ s, x: px - (px - c.x) * k + (m.x - g.x), y: py - (py - c.y) * k + (m.y - g.y) });
+      Object.assign(g, { x: m.x, y: m.y, dist: m.d });
       return;
     }
-    if (lastPan.current) {
-      const now = performance.now();
-      const dx = event.clientX - lastPan.current.x;
-      const dy = event.clientY - lastPan.current.y;
-      const dt = Math.max(8, now - lastPan.current.t);
-      if (!moved.current && Math.hypot(dx, dy) > 8) {
-        moved.current = true;
-        (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-        onPan?.();
-      }
-      if (!moved.current) return;
-      velocity.current = { x: dx / dt, y: dy / dt };
-      lastPan.current = { x: event.clientX, y: event.clientY, t: now };
-      const current = viewRef.current;
-      applyTransform({ ...current, x: current.x + dx, y: current.y + dy });
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.moved) {
+      if (Math.hypot(dx, dy) < 8) return;
+      g.moved = true;
+      wrap.current!.setPointerCapture(e.pointerId);
     }
-  };
-
-  const onPointerUp = (event: React.PointerEvent) => {
-    pointers.current.delete(event.pointerId);
-    if (pointers.current.size < 2) pinch.current = null;
-    if (pointers.current.size === 0) {
-      lastPan.current = null;
-      if (moved.current) startInertia();
-      else {
-        commitView(viewRef.current);
-        const target = event.target as HTMLElement | null;
-        if (familyFocusId && peekOpen && target && !target.closest(".person-slot, .float-tools, button")) {
-          setPeekOpen(false);
-        }
+    const dt = Math.max(8, e.timeStamp - g.t);
+    Object.assign(g, { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: g.vx * 0.5 + (dx / dt) * 0.5, vy: g.vy * 0.5 + (dy / dt) * 0.5 });
+    paint({ ...c, x: c.x + dx, y: c.y + dy });
+  }
+  function up(e: React.PointerEvent) {
+    if (!ptrs.current.delete(e.pointerId)) return;
+    const g = drag.current;
+    const rest = [...ptrs.current.values()][0];
+    if (rest) return void Object.assign(g, { x: rest.x, y: rest.y, vx: 0, vy: 0 });
+    if (!g.moved) {
+      if (e.pointerType === "touch" && !(e.target as HTMLElement).closest("button")) {
+        if (e.timeStamp - lastTap.current < 300) {
+          const r = wrap.current!.getBoundingClientRect();
+          zoomAt(view.current.s * 1.6, e.clientX - r.left, e.clientY - r.top, true);
+          lastTap.current = 0;
+        } else lastTap.current = e.timeStamp;
       }
+      return;
     }
-  };
-
-  const detail = detailFor(view.scale);
-  const windowBox = useMemo(() => {
-    const wrap = wrapRef.current;
-    const width = wrap?.clientWidth ?? 412;
-    const height = wrap?.clientHeight ?? 700;
-    const pad = 220 / view.scale;
-    return {
-      left: -view.x / view.scale - pad,
-      top: -view.y / view.scale - pad,
-      right: (width - view.x) / view.scale + pad,
-      bottom: (height - view.y) / view.scale + pad,
+    let { vx, vy } = g;
+    const settle = () => {
+      const c = view.current, to = clampView(c);
+      if (to.x !== c.x || to.y !== c.y) go(to); else paint(c, true);
     };
-  }, [view]);
+    if (e.timeStamp - g.t > 80 || prefersReducedMotion()) return settle();
+    const glide = () => {
+      vx *= 0.94; vy *= 0.94;
+      const c = view.current, next = { ...c, x: c.x + vx * 16, y: c.y + vy * 16 }, held = clampView(next);
+      paint(next);
+      if (Math.hypot(vx, vy) < 0.02 || held.x !== next.x || held.y !== next.y) settle();
+      else anim.current = requestAnimationFrame(glide);
+    };
+    anim.current = requestAnimationFrame(glide);
+  }
 
-  const visibleNodes = useMemo(
-    () =>
-      layout.nodes.filter(
-        (node) => node.x >= windowBox.left && node.x <= windowBox.right && node.y >= windowBox.top && node.y <= windowBox.bottom,
-      ),
-    [layout.nodes, windowBox],
-  );
+  const handlers = useRef({ onFocus, open, focusId });
+  handlers.current = { onFocus, open, focusId };
+  const tap = useCallback((n: Placed) => {
+    if (drag.current.moved) return;
+    tapFeedback();
+    const h = handlers.current;
+    if (h.focusId && h.focusId !== n.id) h.onFocus(n.id); else h.open(n);
+  }, []);
+  const expandRef = useRef<(id: string) => void>(() => {});
+  expandRef.current = (id) => {
+    if (drag.current.moved) return;
+    tapFeedback();
+    anchor.current = byId.get(id) ?? null;
+    onExpand(id);
+  };
+  const onMore = useCallback((id: string) => expandRef.current(id), []);
 
-  const couples = useMemo(() => {
-    return data.families.flatMap((family) => {
-      if (!family.husband || !family.wife) return [];
-      const husband = byId.get(family.husband);
-      const wife = byId.get(family.wife);
-      if (!husband || !wife) return [];
-      if (Math.abs(husband.x - wife.x) > NODE_W + 80) return [];
-      const left = husband.x <= wife.x ? husband : wife;
-      const right = left.id === husband.id ? wife : husband;
-      const remarriedPartner = [husband, wife]
-        .filter((person) => person.spouseLinks.length > 1)
-        .sort((left, right) => right.spouseLinks.length - left.spouseLinks.length)[0];
-      const remarried = Boolean(remarriedPartner);
-      const order = remarriedPartner
-        ? remarriedPartner.spouseLinks.find((link) => link.id === (remarriedPartner.id === husband.id ? wife.id : husband.id))?.order ?? null
-        : null;
-      return [{
-        id: family.id,
-        leftX: left.x,
-        rightX: right.x,
-        y: (left.y + right.y) / 2,
-        year: family.marriageYear,
-        divorced: family.divorced,
-        ordinal: remarried && order ? (order === 1 ? "1st" : order === 2 ? "2nd" : `${order}`) : null,
-      }];
-    });
-  }, [data.families, byId]);
-
-  const lines = useMemo(() => {
-    if (layout.links) {
-      return layout.links
-        .filter((link) => link.kind !== "marriage")
-        .map((link) => ({
-          key: link.key,
-          d: link.d,
-          kind: link.kind,
-          probable: link.probable,
-          label: link.label,
-          labelX: link.labelX,
-          labelY: link.labelY,
-        }));
-    }
-    const familyLines = data.families.flatMap((family) => {
-      if (family.onTree === false) return [];
-      const parents = [family.husband, family.wife]
-        .map((id) => (id ? byId.get(id) : null))
-        .filter((node): node is NonNullable<typeof node> => Boolean(node));
-      if (!parents.length) return [];
-      const midX = parents.reduce((sum, parent) => sum + parent.x, 0) / parents.length;
-      const parentY = parents.reduce((sum, parent) => sum + parent.y, 0) / parents.length;
-      return family.children.flatMap((childId) => {
-        const child = byId.get(childId);
-        if (!child) return [];
-        const step = child.parentLinks.some((link) => parents.some((parent) => parent.id === link.id) && link.type === "step-parent");
-        return [{
-          key: `${family.id}-${child.id}`,
-          d: `M ${midX} ${parentY + NODE_H / 2 - 8} C ${midX} ${(parentY + child.y) / 2}, ${child.x} ${(parentY + child.y) / 2}, ${child.x} ${child.y - NODE_H / 2 + 8}`,
-          kind: step ? "step" as const : "descent" as const,
-          probable: family.confidence === "Probable",
-          label: undefined as string | undefined,
-          labelX: undefined as number | undefined,
-          labelY: undefined as number | undefined,
-        }];
-      });
-    });
-    const stepGroups = new Map<string, { parent: NonNullable<ReturnType<typeof byId.get>>; children: NonNullable<ReturnType<typeof byId.get>>[] }>();
-    for (const person of data.people) {
-      const child = byId.get(person.id);
-      if (!child) continue;
-      for (const link of person.parentLinks) {
-        if (link.type !== "step-parent") continue;
-        const parent = byId.get(link.id);
-        if (!parent) continue;
-        const inFamily = data.families.some((family) => family.children.includes(person.id) && (family.husband === link.id || family.wife === link.id));
-        if (inFamily) continue;
-        const group = stepGroups.get(link.id) ?? { parent, children: [] };
-        group.children.push(child);
-        stepGroups.set(link.id, group);
+  const pad = 260 / v.s;
+  const box = { x1: -v.x / v.s - pad, x2: (size.w - v.x) / v.s + pad, y1: -v.y / v.s - pad, y2: (size.h - v.y) / v.s + pad };
+  const inView = (x: number, y: number) => x > box.x1 && x < box.x2 && y > box.y1 && y < box.y2;
+  const lod = v.s < 0.3 ? "far" : v.s < 0.54 ? "mid" : "near";
+  const shown = layout.nodes.filter((n) => inView(n.x, n.y));
+  const stroke = Math.max(1.6, 1 / v.s);
+  const tags: typeof regions = [];
+  if (lod === "far") for (const r of regions) {
+    if (inView(r.x, r.y) && !tags.some((t) => Math.abs(t.x - r.x) * v.s < (t.name.length + r.name.length) * 4.5 + 30 && Math.abs(t.y - r.y) * v.s < 32)) tags.push(r);
+  }
+  // Point the way to close relatives who sit far off screen.
+  const signs: { n: Placed; left: boolean; y: number; label: string; room: number }[] = [];
+  if (lod === "near" && !focusId) {
+    const sx = (n: Placed) => n.x * v.s + v.x, sy = (n: Placed) => n.y * v.s + v.y;
+    const visible = shown.filter((n) => sx(n) > 0 && sx(n) < size.w && sy(n) > 60 && sy(n) < size.h - 100).sort((p, q) => q.y - p.y);
+    for (const left of [true, false]) {
+      const dist = (n: Placed) => (left ? sx(n) : size.w - sx(n));
+      const far = visible.flatMap((o) => [...o.parentIds, ...o.childIds].map((id) => byId.get(id))).find((n) => n && dist(n) < -250);
+      if (!far) continue;
+      const mate = far.spouseIds.map((id) => byId.get(id)).find((m) => m && m.y === far.y && Math.abs(m.x - far.x) < 200);
+      const pair = mate ? [far, mate].sort((p, q) => p.x - q.x) : [far];
+      const label = pair.map((o) => (o.nameUnknown ? "Unknown" : o.shortName)).join(" & ");
+      const roomAt = (ry: number) => Math.min(size.w, ...shown.filter((n) => n.y === ry && dist(n) > -60).map((n) => dist(n) - (W / 2) * v.s)) - 18;
+      const ok = (ry: number) => { const y = ry * v.s + v.y; return y > 100 && y < size.h - 190; };
+      const need = label.length * 8 + 76;
+      let ry = [far.y, far.y - ROW, far.y + ROW].find((r) => ok(r) && roomAt(r) >= need);
+      let room = ry === undefined ? 0 : roomAt(ry);
+      if (ry === undefined) {
+        // No room beside the row, so sit in the gap below it.
+        ry = [far.y + ROW / 2 + 8, far.y - ROW / 2 + 8, far.y + ROW * 1.5 + 8].find(ok);
+        room = size.w - 24;
       }
+      if (ry !== undefined) signs.push({ n: far, left, y: ry * v.s + v.y, label, room });
     }
-    const stepLines = [...stepGroups.entries()].map(([parentId, group]) => {
-      const kids = [...group.children].sort((left, right) => left.x - right.x);
-      const parentBottom = group.parent.y + NODE_H / 2 - 4;
-      const childTop = Math.min(...kids.map((child) => child.y)) - NODE_H / 2 + 2;
-      const barY = childTop - 18;
-      const left = Math.min(group.parent.x, ...kids.map((child) => child.x));
-      const right = Math.max(group.parent.x, ...kids.map((child) => child.x));
-      const drops = kids.map((child) => `M ${child.x} ${barY} V ${child.y - NODE_H / 2 + 2}`).join(" ");
-      return {
-        key: `step-${parentId}`,
-        d: `M ${group.parent.x} ${parentBottom} V ${barY} M ${left} ${barY} H ${right} ${drops}`,
-        kind: "step" as const,
-        probable: false,
-        label: "step",
-        labelX: (group.parent.x + (left + right) / 2) / 2,
-        labelY: barY - 6,
-      };
-    });
-    return [...familyLines, ...stepLines];
-  }, [data.families, data.people, byId, layout.links]);
+  }
+  const zoomBy = (k: number) => zoomAt(view.current.s * k, size.w / 2, size.h / 2, true);
 
   return (
-    <div className="tree-stage">
-      {familyFocusId ? null : (
-        <div className="branch-strip" aria-label="Tree expansion">
-          {expandedSide ? (
-            <span className="chip active side-state" role="status">
-              {expandedSide === "sammy" ? "Sammy's side" : "Frasier's side"} · {expandAll ? "Expanded" : "Collapsed"}
-            </span>
-          ) : null}
-          {expandedSide ? (
-            expandAll ? (
-              <button type="button" className="chip active" onClick={onCollapse}>
-                Collapse all
-              </button>
-            ) : (
-              <button type="button" className="chip" onClick={onExpandAll}>
-                Expand all
-              </button>
-            )
-          ) : expandAll ? (
-            <button type="button" className="chip active" onClick={onCollapse}>
-              Collapse
-            </button>
-          ) : (
-            <button type="button" className="chip" onClick={onExpandAll}>
-              Expand all
-            </button>
-          )}
-        </div>
-      )}
-      <div
-        ref={wrapRef}
-        className="tree-wrap"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onWheel={(event) => {
-          event.preventDefault();
-          zoomAt(viewRef.current.scale * (event.deltaY > 0 ? 0.92 : 1.08), event.clientX, event.clientY);
-        }}
-      >
-        <div
-          ref={canvasRef}
-          className={`tree-canvas ${familyFocusId ? "focusing" : ""}`}
-          style={{
-            width: layout.canvasW,
-            height: layout.canvasH,
-            transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
-          }}
-        >
-          {!familyFocusId && detail === "card" && <div className="side-label" style={{ left: 24, top: 24 }}>Sammy’s side</div>}
-          {!familyFocusId && detail === "card" && <div className="side-label" style={{ right: 24, top: 24 }}>Frasier’s side</div>}
-          {detail === "card" && couples.map((couple) => (
-            <div
-              key={`frame-${couple.id}`}
-              className={`couple-frame ${couple.divorced ? "divorced" : ""}`}
-              style={{
-                left: couple.leftX - NODE_W / 2 - 8,
-                top: couple.y - NODE_H / 2 - 10,
-                width: couple.rightX - couple.leftX + NODE_W + 16,
-                height: NODE_H + 28,
-              }}
-            />
-          ))}
-          <svg width={layout.canvasW} height={layout.canvasH} style={{ position: "absolute", inset: 0 }}>
-            {lines.map((line) => (
-              <g key={line.key}>
-                <path
-                  d={line.d}
-                  fill="none"
-                  stroke={line.kind === "step" ? "rgba(122, 84, 48, 0.78)" : line.probable ? "rgba(154,107,18,0.55)" : "rgba(90,80,68,0.42)"}
-                  strokeWidth={(detail === "card" ? (line.kind === "step" ? 1.8 : line.probable ? 2 : 1.6) : 1.35) / Math.min(view.scale, 1)}
-                  strokeDasharray={line.kind === "step" ? "1.5 4.5" : line.probable ? "6 5" : undefined}
-                  strokeLinecap="round"
-                />
-                {line.label && line.labelX != null && line.labelY != null && detail === "card" ? (
-                  <text x={line.labelX} y={line.labelY} textAnchor="middle" className="link-label step-label">{line.label}</text>
-                ) : null}
+    <div className="tree">
+      <div ref={wrap} className="tree-wrap" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+        onKeyDown={() => { drag.current.moved = false; }}
+        onDoubleClick={(e) => {
+          if ((e.target as HTMLElement).closest("button") || window.matchMedia("(pointer: coarse)").matches) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          zoomAt(view.current.s * 1.6, e.clientX - r.left, e.clientY - r.top, true);
+        }}>
+        <div ref={canvas} className={`tree-canvas ${lod}`}>
+          <svg className="tree-lines" width={layout.canvasW} height={layout.canvasH} aria-hidden="true">
+            {lines.filter((l) => l.x2 > box.x1 && l.x1 < box.x2 && l.y2 > box.y1 && l.y1 < box.y2).map((l) => (
+              <path key={l.key} d={l.d} className={`ln ${l.kind}`} strokeWidth={stroke} />
+            ))}
+            {couples.filter((c) => inView(c.x1, c.y)).map((c) => (
+              <g key={c.id} className={`couple ${c.divorced ? "divorced" : ""}`}>
+                {lod === "mid" ? <path d={`M${c.x1 - 24} ${c.y - 5}H${c.x2 + 24}M${c.x1 - 24} ${c.y + 5}H${c.x2 + 24}`} strokeWidth={stroke} /> : <path d={`M${c.x1} ${c.y - 3}H${c.x2}M${c.x1} ${c.y + 3}H${c.x2}`} strokeWidth={stroke} />}
+                {lod === "near" && c.year && <text x={(c.x1 + c.x2) / 2} y={c.y - 10}>{c.year}</text>}
               </g>
             ))}
-            {couples.map((couple) => {
-              const mid = (couple.leftX + couple.rightX) / 2;
-              const leftEdge = couple.leftX + NODE_W / 2;
-              const rightEdge = couple.rightX - NODE_W / 2;
-              const stroke = couple.divorced ? "rgba(122, 84, 48, 0.8)" : "rgba(74, 62, 48, 0.88)";
-              const dash = couple.divorced ? "5 4" : undefined;
-              const width = (detail === "card" ? 2.1 : 1.4) / Math.min(view.scale, 1);
-              return (
-                <g key={`marriage-${couple.id}`}>
-                  <path d={`M ${leftEdge} ${couple.y - 3} H ${rightEdge}`} fill="none" stroke={stroke} strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" />
-                  <path d={`M ${leftEdge} ${couple.y + 3} H ${rightEdge}`} fill="none" stroke={stroke} strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" />
-                  <circle cx={mid} cy={couple.y} r={detail === "card" ? 6 : 4} fill="var(--card, #fffaf4)" stroke={stroke} strokeWidth={width} strokeDasharray={dash} />
-                  {detail === "card" && couple.ordinal ? (
-                    <text x={mid} y={couple.y - 12} textAnchor="middle" className="link-label">{couple.ordinal}</text>
-                  ) : null}
-                  {detail === "card" && couple.year ? (
-                    <text x={mid} y={couple.y + 20} textAnchor="middle" className="link-label">{couple.year}</text>
-                  ) : null}
-                  {detail === "card" && couple.divorced ? (
-                    <text x={mid} y={couple.y + (couple.year ? 34 : 20)} textAnchor="middle" className="link-label div-label">div.</text>
-                  ) : null}
-                </g>
-              );
-            })}
           </svg>
-          {visibleNodes.map((node) => (
-            <div
-              key={node.id}
-              className={`person-slot detail-${detail} ${node.faded ? "faded" : ""} ${familyFocusId === node.id ? "focused" : ""}`}
-              data-person={node.id}
-              style={{ left: node.x, top: node.y }}
-            >
-              <button
-                type="button"
-                className={`person-node ${node.directLine ? "direct" : ""} ${node.marriedIn ? "married-in" : ""} ${node.nameUnknown ? "unknown" : ""} ${node.bio ? "has-story" : ""}`}
-                aria-label={
-                  familyFocusId === node.id
-                    ? `${node.shortName}, tap for details`
-                    : node.bio
-                      ? `${node.shortName}, has a story`
-                      : node.shortName
-                }
-                aria-pressed={familyFocusId === node.id}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  if (moved.current) return;
-                  if (familyFocusId === node.id) {
-                    openFocusedDetails();
-                    return;
-                  }
-                  onFocus(node);
-                }}
-              >
-                {detail === "card" ? (
-                  <div className="person-card">
-                    <Avatar person={node} />
-                    {familyFocusId === node.id && <span className="details-badge" aria-hidden="true">i</span>}
-                    {familyFocusId === node.id && detailsHint && <span className="details-hint">Tap for details</span>}
-                    <div className={`node-name ${node.nameUnknown ? "unknown" : ""}`}>{node.shortName}</div>
-                    <div className="node-meta">
-                      {years(node)}
-                      {node.bio ? <span className="story-dot" aria-hidden="true" /> : null}
-                    </div>
-                  </div>
-                ) : (
-                  <span
-                    className={`person-mark ${node.directLine ? "direct" : ""}`}
-                    aria-hidden="true"
-                    style={{
-                      width: (detail === "dot" ? Math.min(8, Math.max(3, 134 * view.scale * 0.45)) : 22) / view.scale,
-                      height: (detail === "dot" ? Math.min(8, Math.max(3, 134 * view.scale * 0.45)) : 22) / view.scale,
-                      fontSize: 11 / view.scale,
-                    }}
-                  >
-                    {detail === "initials" ? initials(node) : ""}
-                  </span>
-                )}
+          {shown.map((n) => {
+            const state = `${n.id === focusId ? "focused" : ""} ${n.id === selected ? "selected" : ""} ${n.id === me?.id ? "me" : ""}`;
+            if (lod === "near") return <Card key={n.id} node={n} state={state} onTap={tap} onExpand={focusId ? undefined : onMore} />;
+            if (lod === "mid") return (
+              <button key={n.id} type="button" tabIndex={-1} aria-label={n.displayName} className={`mini ${n.side} ${state}`} style={{ left: n.x - 62, top: n.y - 32 }}
+                onClick={() => { if (!drag.current.moved) go(at(n.x, n.y, base())); }}>
+                <Avatar person={n} size={64} />
+                <span>{n.nameUnknown ? "" : n.shortName}</span>
+                <small>{surnameOf(n)}</small>
               </button>
-              {!familyFocusId && detail === "card" && node.hiddenFamily > 0 && (
-                <button
-                  type="button"
-                  className="family-toggle"
-                  aria-label={`Show family of ${node.shortName}`}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onToggleFamily(node.id);
-                  }}
-                >
-                  +{node.hiddenFamily}
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="float-tools">
-          {focusedPerson && !peekOpen && (
-            <button type="button" className="details-pill" onClick={() => setPeekOpen(true)}>
-              Details
-            </button>
-          )}
-          <button
-            className="icon-btn"
-            type="button"
-            onClick={() => (familyFocusId ? fitFocus() : expandAll ? fitAll() : centerOn(null))}
-            aria-label={familyFocusId ? "Center the focused family" : expandAll ? "Fit the whole tree" : "Center on Brooks and Lottie"}
-          >
-            <LocateIcon />
-          </button>
+            );
+            return (
+              <button key={n.id} type="button" tabIndex={-1} aria-label={n.displayName} className={`dot ${n.side} ${state}`} style={{ left: n.x, top: n.y }}
+                onClick={() => { if (!drag.current.moved) go(at(n.x, n.y, base())); }} />
+            );
+          })}
+          {lod === "far" && tags.map((r) => <button key={r.x} type="button" tabIndex={-1} className={`region ${r.side}`} style={{ left: r.x, top: r.y, transform: `translate(-50%, -50%) scale(${1 / v.s})` }} onClick={() => { if (!drag.current.moved) go(at(r.x, r.y, 0.5)); }}>{r.name}</button>)}
         </div>
       </div>
-      {focusedPerson && peekOpen && (
-        <FocusPeek
-          person={focusedPerson}
-          previous={previousPerson}
-          data={data}
-          people={peopleById}
-          trail={focusTrail}
-          includeRing={includeRing}
-          onBack={onFocusBack}
-          onHide={() => setPeekOpen(false)}
-          onShowEveryone={onShowEveryone}
-          onToggleRing={onToggleRing}
-          onCrumb={onFocusCrumb}
-          onDetails={openFocusedDetails}
-        />
-      )}
+
+      {signs.map((g) => (
+        <button key={g.n.id} type="button" className={`sign glass ${g.left ? "left" : "right"}`} style={{ top: g.y, maxWidth: g.room }} aria-label={`Go to ${g.label}`}
+          onClick={() => { tapFeedback(); go(rows(coupleX(g.n), Math.min(bounds.y2, g.n.y + ROW + H / 2), base())); }}>
+          <Icon name={g.left ? "back" : "next"} size={16} /><Avatar person={g.n} size={26} /><span>{g.label}</span>
+        </button>
+      ))}
+
+      <header className="tree-top">
+        <h1 className="sr-only">Family Tree</h1>
+        <div className="tree-bar">
+          {focused ? (
+            <div className="tree-pills">
+              <button type="button" className="glass pill" onClick={onBack}><Icon name="back" size={18} />{prev ? prev.shortName : "Tree"}</button>
+              {prev && <button type="button" className="glass pill" onClick={onExit}>Full tree</button>}
+            </div>
+          ) : (
+            <div className="glass seg-wrap"><Segmented label="Who to show" value={mode} options={MODES} onChange={(m) => onTree(m === "direct" ? "" : m)} /></div>
+          )}
+          {focused && <button type="button" className="glass pill icon-only" aria-label="Recenter" onClick={() => { tapFeedback(); home(); }}><Icon name="target" size={20} /></button>}
+          <MenuButton />
+        </div>
+      </header>
+
+      <div className="tree-dock">
+        {!focused && <div className="tree-dock-row">
+          <div className="tree-actions">
+            {lod === "far" && tree === "all" && <div className="sides"><span><i className="swatch sammy" />Sammy’s side</span><span><i className="swatch frasier" />Frasier’s side</span></div>}
+            {me && !side && !everyone && !branches.size && !families.size && <button type="button" className="glass pill" onClick={() => onFocus(me.id)}><Icon name="people" size={18} />My family</button>}
+            {!focused && side && <button type="button" className="glass pill" onClick={() => onTree(everyone ? side : `${side}-all`)}><Icon name="layers" size={18} />{everyone ? "Show fewer" : "Show everyone"}</button>}
+            {!focused && !side && !everyone && (branches.size > 0 || families.size > 0) && <button type="button" className="glass pill" onClick={() => onTree("")}><Icon name="close" size={16} />Collapse</button>}
+            {!focused && everyone && <button type="button" className="glass pill" onClick={() => (v.s < 0.3 ? home() : fit())}><Icon name="expand" size={18} />{v.s < 0.3 ? "Zoom back in" : "Overview"}</button>}
+          </div>
+          <div className="tree-tools glass">
+            <button type="button" className="zoom" aria-label="Zoom in" onClick={() => zoomBy(1.4)}><Icon name="plus" size={20} /></button>
+            <button type="button" className="zoom" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.4)}><Icon name="minus" size={20} /></button>
+            <button type="button" aria-label={me && !focused && byId.has(me.id) ? "Center on me" : "Recenter"} onClick={() => { tapFeedback(); home(); }}><Icon name="target" size={20} /></button>
+          </div>
+        </div>}
+
+        {intro && !me && !focused && !tree && !branches.size && !families.size && (
+          <div className="intro glass">
+            <div className="row-text"><strong>Are you in this tree?</strong><p>See how you’re related</p></div>
+            <button type="button" className="btn small" onClick={pickMe}>Find me</button>
+            <button type="button" className="close-btn" aria-label="Dismiss" onClick={dismissIntro}><Icon name="close" size={14} /></button>
+          </div>
+        )}
+
+        {focused && (
+          <section className="peek glass" aria-label={`${focused.displayName}’s family`}>
+            <button type="button" className="peek-main" onClick={() => open(focused)}>
+              <Avatar person={focused} size={48} />
+              <span className="row-text"><strong className="row-title">{casualName(focused)}</strong><span className="row-sub">{focused.id === me?.id ? "Tap any relative to explore" : subtitle(focused) || "Tap any relative to explore"}</span></span>
+            </button>
+            <div className="peek-actions">
+              <button type="button" className="btn small" onClick={() => open(focused)}>Profile</button>
+              {canExpand && <button type="button" className="btn gray small" aria-pressed={ring} onClick={() => { tapFeedback(); setRing(!ring); }}><Icon name="layers" size={17} />{ring ? "Less family" : "More family"}</button>}
+              <button type="button" className="btn gray small round" aria-label="Share this view" onClick={() => share(shareUrl({ focus: focused.id }), `${casualName(focused)}’s family`)}><Icon name="share" size={18} /></button>
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

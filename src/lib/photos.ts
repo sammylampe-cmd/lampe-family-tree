@@ -53,8 +53,17 @@ export function loadPhotoManifest(url: string) {
   return pending;
 }
 
+const indexes = new WeakMap<PhotoRecord[], Map<string, PhotoRecord[]>>();
+const NONE: PhotoRecord[] = [];
+
 export function photosFor(records: PhotoRecord[], personId: string) {
-  return records.filter((record) => record.personIds.includes(personId));
+  let index = indexes.get(records);
+  if (!index) {
+    index = new Map();
+    for (const record of records) for (const id of new Set(record.personIds)) index.set(id, [...(index.get(id) ?? []), record]);
+    indexes.set(records, index);
+  }
+  return index.get(personId) ?? NONE;
 }
 
 export function primaryPortrait(records: PhotoRecord[], personId: string) {
