@@ -152,7 +152,7 @@ const marla = people.find((person) => person.id === "I86");
 if (marla?.displayName !== "Marla Cooper" || marla.profileName !== "Marla Cooper") {
   fail(`I86 should be Marla Cooper, found ${marla?.displayName ?? "missing"} / ${marla?.profileName ?? "missing"}`);
 }
-if (people.length !== 566) fail(`Expected 566 people, found ${people.length}`);
+if (people.length !== 580) fail(`Expected 580 people, found ${people.length}`);
 const laden = people.find((person) => person.id === "I700");
 if (!laden || laden.displayName !== "Laden Strauss" || laden.side !== "frasier" || !laden.living) {
   fail("Laden Strauss I700 is missing or incomplete");

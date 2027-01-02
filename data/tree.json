@@ -2,10 +2,10 @@
   "title": "Lampe and Lipton-Weisz Family Tree",
   "updated": "Jan 2, 2027",
   "counts": {
-    "people": 566,
+    "people": 580,
     "generations": 8,
-    "confirmed": 487,
-    "probable": 74,
+    "confirmed": 498,
+    "probable": 77,
     "possible": 5
   },
   "people": [
@@ -661,7 +661,15 @@
             "type": "parent"
           }
         ],
-        "spouses": [],
+        "spouses": [
+          {
+            "id": "I714",
+            "family": "F233",
+            "order": null,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
         "siblings": [
           "I7"
         ],
@@ -683,6 +691,10 @@
         {
           "label": "David Ira Lampe Obituary",
           "url": "https://www.legacy.com/us/obituaries/houstonchronicle/name/david-lampe-obituary?id=26508018"
+        },
+        {
+          "label": "Eileen Hashagen public records listing, naming Garey Allen Hashagen",
+          "url": "https://www.truthfinder.com/people-search/eileen-hashagen/"
         }
       ],
       "story": null
@@ -1907,7 +1919,20 @@
             "type": "parent"
           }
         ],
-        "children": [],
+        "children": [
+          {
+            "id": "I701",
+            "type": "parent"
+          },
+          {
+            "id": "I702",
+            "type": "parent"
+          },
+          {
+            "id": "I703",
+            "type": "parent"
+          }
+        ],
         "spouses": [
           {
             "id": "I276",
@@ -1935,6 +1960,14 @@
         {
           "label": "Ethel Lee (Finifter) Sibel (1933-1992) & Morton Benjamin Finifter (1923-1997)",
           "url": "https://sortedbyname.com/letter_f/finifter.html"
+        },
+        {
+          "label": "Find a Grave #139154956 (Morton B. Finifter)",
+          "url": "https://www.findagrave.com/memorial/139154956/morton-b-finifter"
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
         }
       ],
       "story": null,
@@ -4161,7 +4194,10 @@
             "type": "spouse"
           }
         ],
-        "siblings": [],
+        "siblings": [
+          "I710",
+          "I711"
+        ],
         "other": [],
         "namedAfter": [],
         "namesakes": []
@@ -17393,7 +17429,20 @@
       },
       "relationships": {
         "parents": [],
-        "children": [],
+        "children": [
+          {
+            "id": "I701",
+            "type": "parent"
+          },
+          {
+            "id": "I702",
+            "type": "parent"
+          },
+          {
+            "id": "I703",
+            "type": "parent"
+          }
+        ],
         "spouses": [
           {
             "id": "I24",
@@ -17417,6 +17466,10 @@
         {
           "label": "Sylvia Zatman, FamilySearch LVQC-DC9",
           "url": "https://ancestors.familysearch.org/en/LVQC-DC9/sylvia-zatman-1926-2014"
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
         }
       ],
       "story": null,
@@ -31688,6 +31741,14 @@
           {
             "id": "I51",
             "type": "parent"
+          },
+          {
+            "id": "I710",
+            "type": "parent"
+          },
+          {
+            "id": "I711",
+            "type": "parent"
           }
         ],
         "spouses": [
@@ -31713,6 +31774,14 @@
         {
           "label": "Find a Grave #81558398 (Isaac Leizer Yankelovich Jacobs)",
           "url": "https://www.findagrave.com/memorial/81558398"
+        },
+        {
+          "label": "Find a Grave #139761189 (Edith (Ita) Jacobs Handwerger)",
+          "url": "https://www.findagrave.com/memorial/139761189/edith_ita-handwerger"
+        },
+        {
+          "label": "Find a Grave #113946107 (Ida (Khaya Zlata) Jacobs Becker)",
+          "url": "https://www.findagrave.com/memorial/113946107/ida_khaya_zlata-becker"
         }
       ],
       "story": null,
@@ -31754,6 +31823,14 @@
           {
             "id": "I51",
             "type": "parent"
+          },
+          {
+            "id": "I710",
+            "type": "parent"
+          },
+          {
+            "id": "I711",
+            "type": "parent"
           }
         ],
         "spouses": [
@@ -31779,6 +31856,14 @@
         {
           "label": "Find a Grave #81558396 (Anna Davidzon Jacobs)",
           "url": "https://www.findagrave.com/memorial/81558396/anna-jacobs"
+        },
+        {
+          "label": "Find a Grave #139761189 (Edith (Ita) Jacobs Handwerger)",
+          "url": "https://www.findagrave.com/memorial/139761189/edith_ita-handwerger"
+        },
+        {
+          "label": "Find a Grave #113946107 (Ida (Khaya Zlata) Jacobs Becker)",
+          "url": "https://www.findagrave.com/memorial/113946107/ida_khaya_zlata-becker"
         }
       ],
       "story": null,
@@ -34029,6 +34114,853 @@
         }
       ],
       "story": null
+    },
+    {
+      "id": "I701",
+      "name": "Joanne (Finifter) Beplat",
+      "relationship": "Daughter of Morton Benjamin Finifter and Sylvia (Zatman) Finifter; first cousin of Sammy's mother",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "18 Oct 1947 to 21 Feb 1986",
+        "birth": "18 OCT 1947",
+        "death": "21 FEB 1986"
+      },
+      "places": {
+        "display": "Baltimore, MD (Baltimore Hebrew Cemetery)",
+        "birth": null,
+        "death": null,
+        "burial": "Baltimore Hebrew Cemetery, Baltimore, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I24",
+            "type": "parent"
+          },
+          {
+            "id": "I276",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I702",
+          "I703"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        },
+        {
+          "label": "Find a Grave #139154956 (Morton B. Finifter)",
+          "url": "https://www.findagrave.com/memorial/139154956/morton-b-finifter"
+        },
+        {
+          "label": "Find a Grave #139013582 (Joanne Finifter Beplat)",
+          "url": "https://www.findagrave.com/memorial/139013582/joanne-beplat"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I702",
+      "name": "Barbie (Finifter) Kanfee",
+      "relationship": "Daughter of Morton Benjamin Finifter and Sylvia (Zatman) Finifter; wife of Jacob Kanfee; mother of Lizzie and Dove; first cousin of Sammy's mother",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I24",
+            "type": "parent"
+          },
+          {
+            "id": "I276",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I705",
+            "type": "parent"
+          },
+          {
+            "id": "I706",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I704",
+            "family": "F229",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I701",
+          "I703"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        },
+        {
+          "label": "Jacob Kanfee obituary, The Washington Post (July 1, 2011)",
+          "url": "https://www.washingtonpost.com/local/obituaries/2011/06/29/AGzmnauH_story.html"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I703",
+      "name": "Michael Jay Finifter",
+      "relationship": "Son of Morton Benjamin Finifter and Sylvia (Zatman) Finifter; husband of Judith (Straus) Finifter; first cousin of Sammy's mother",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I24",
+            "type": "parent"
+          },
+          {
+            "id": "I276",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I708",
+            "type": "parent"
+          },
+          {
+            "id": "I709",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I707",
+            "family": "F230",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I701",
+          "I702"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I704",
+      "name": "Jacob Kanfee",
+      "relationship": "Husband of Barbie (Finifter) Kanfee; father of Lizzie and Dove",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "12 Feb 1949 to 10 Jun 2011",
+        "birth": "12 FEB 1949",
+        "death": "10 JUN 2011"
+      },
+      "places": {
+        "display": "Jerusalem to Olney, MD",
+        "birth": "Jerusalem",
+        "death": "Rockville, Maryland, USA",
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I705",
+            "type": "parent"
+          },
+          {
+            "id": "I706",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I702",
+            "family": "F229",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        },
+        {
+          "label": "Jacob Kanfee obituary, The Washington Post (July 1, 2011)",
+          "url": "https://www.washingtonpost.com/local/obituaries/2011/06/29/AGzmnauH_story.html"
+        },
+        {
+          "label": "Social Security record of Jacob Kanfee, SortedByName",
+          "url": "https://sortedbyname.com/letter_k/kanfee.html"
+        }
+      ],
+      "story": null,
+      "bio": "Jacob Kanfee was born on February 12, 1949, in Jerusalem and served in the Israeli air force before coming to the United States in 1972. He owned a landscape design company and lived in Olney, Maryland. He died on June 10, 2011, in Rockville, Maryland."
+    },
+    {
+      "id": "I705",
+      "name": "Lizzie Kanfee",
+      "relationship": "Daughter of Barbie (Finifter) Kanfee and Jacob Kanfee",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I704",
+            "type": "parent"
+          },
+          {
+            "id": "I702",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I706"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        },
+        {
+          "label": "Jacob Kanfee obituary, The Washington Post (July 1, 2011)",
+          "url": "https://www.washingtonpost.com/local/obituaries/2011/06/29/AGzmnauH_story.html"
+        }
+      ],
+      "story": "Sylvia Finifter Krause's 2014 death notice calls this granddaughter Lizabeth Kanfee."
+    },
+    {
+      "id": "I706",
+      "name": "Dove Kanfee",
+      "relationship": "Son of Barbie (Finifter) Kanfee and Jacob Kanfee; likely Dovid Kanfee",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I704",
+            "type": "parent"
+          },
+          {
+            "id": "I702",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I705"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "probable",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        }
+      ],
+      "story": "Likely the Dovid Kanfee named as a grandchild in Sylvia Finifter Krause's 2014 death notice."
+    },
+    {
+      "id": "I707",
+      "name": "Judith \"Judy\" (Straus) Finifter",
+      "relationship": "Wife of Michael Jay Finifter",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I708",
+            "type": "parent"
+          },
+          {
+            "id": "I709",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I703",
+            "family": "F230",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I708",
+      "name": "Joshua Finifter",
+      "relationship": "Likely son of Michael Jay Finifter and Judith \"Judy\" (Straus) Finifter",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": "Lutherville, MD",
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I703",
+            "type": "parent"
+          },
+          {
+            "id": "I707",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I709"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "probable",
+      "sources": [
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        },
+        {
+          "label": "Meet Josh Finifter, The Associated (September 4, 2026)",
+          "url": "https://associated.org/stories/meet-josh-finifter/"
+        }
+      ],
+      "story": "Named as a grandchild in Sylvia Finifter Krause's 2014 death notice. Michael Jay Finifter was her only son."
+    },
+    {
+      "id": "I709",
+      "name": "Jeremy Finifter",
+      "relationship": "Likely son of Michael Jay Finifter and Judith \"Judy\" (Straus) Finifter",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I703",
+            "type": "parent"
+          },
+          {
+            "id": "I707",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I708"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "probable",
+      "sources": [
+        {
+          "label": "Find a Grave #130233223 (Sylvia Zatman Finifter Krause, 2014 death notice)",
+          "url": "https://www.findagrave.com/memorial/130233223/sylvia-finifter_krause"
+        }
+      ],
+      "story": "Named as a grandchild in Sylvia Finifter Krause's 2014 death notice. Michael Jay Finifter was her only son."
+    },
+    {
+      "id": "I710",
+      "name": "Edith (Ita) (Jacobs) Handwerger",
+      "relationship": "Daughter of Isaac Leizer Yankelovich Jacobs and Anna Davidzon Jacobs; sister of Malka \"Mildred\" (Yankelovich / Jacobs) Finifter; wife of Frank Handwerger",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "17 Dec 1894 to 16 Jun 1989",
+        "birth": "17 DEC 1894",
+        "death": "16 JUN 1989"
+      },
+      "places": {
+        "display": "Lithuania to Woodlawn, MD (Hebrew Young Men's Cemetery)",
+        "birth": "Pasvalys District Municipality, Panev\u0117\u017eys, Lithuania",
+        "death": null,
+        "burial": "Hebrew Young Men's Cemetery, Woodlawn, Baltimore County, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I526",
+            "type": "parent"
+          },
+          {
+            "id": "I527",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I712",
+            "family": "F231",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I51",
+          "I711"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #139761189 (Edith (Ita) Jacobs Handwerger)",
+          "url": "https://www.findagrave.com/memorial/139761189/edith_ita-handwerger"
+        },
+        {
+          "label": "Find a Grave #81558396 (Anna Davidzon Jacobs)",
+          "url": "https://www.findagrave.com/memorial/81558396/anna-jacobs"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I711",
+      "name": "Ida (Khaya Zlata) (Jacobs) Becker",
+      "relationship": "Daughter of Isaac Leizer Yankelovich Jacobs and Anna Davidzon Jacobs; sister of Malka \"Mildred\" (Yankelovich / Jacobs) Finifter; wife of Daniel \"Danny\" Becker",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "F",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "31 Aug 1902 to 11 Nov 1979",
+        "birth": "31 AUG 1902",
+        "death": "11 NOV 1979"
+      },
+      "places": {
+        "display": "Pasvalys, Lithuania to Baltimore County, MD (Shaarei Tfiloh Cemetery)",
+        "birth": "Pasvalys, Pasvalys District Municipality, Panev\u0117\u017eys, Lithuania",
+        "death": null,
+        "burial": "Shaarei Tfiloh Cemetery, Baltimore County, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I526",
+            "type": "parent"
+          },
+          {
+            "id": "I527",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I713",
+            "family": "F232",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I51",
+          "I710"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Find a Grave #113946107 (Ida (Khaya Zlata) Jacobs Becker)",
+          "url": "https://www.findagrave.com/memorial/113946107/ida_khaya_zlata-becker"
+        },
+        {
+          "label": "Find a Grave #81558396 (Anna Davidzon Jacobs)",
+          "url": "https://www.findagrave.com/memorial/81558396/anna-jacobs"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I712",
+      "name": "Frank Handwerger",
+      "relationship": "Husband of Edith (Ita) (Jacobs) Handwerger",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "1898 to 2 Jan 1967",
+        "birth": "1898",
+        "death": "2 JAN 1967"
+      },
+      "places": {
+        "display": "Woodlawn, MD (Hebrew Young Men's Cemetery)",
+        "birth": null,
+        "death": null,
+        "burial": "Hebrew Young Men's Cemetery, Woodlawn, Baltimore County, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I710",
+            "family": "F231",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #139761189 (Edith (Ita) Jacobs Handwerger)",
+          "url": "https://www.findagrave.com/memorial/139761189/edith_ita-handwerger"
+        },
+        {
+          "label": "Find a Grave #139761190 (Frank Handwerger)",
+          "url": "https://www.findagrave.com/memorial/139761190/frank-handwerger"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I713",
+      "name": "Daniel \"Danny\" Becker",
+      "relationship": "Husband of Ida (Khaya Zlata) (Jacobs) Becker",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Finifter / Yankelovich",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "d. 3 Apr 1982",
+        "birth": null,
+        "death": "3 APR 1982"
+      },
+      "places": {
+        "display": "Baltimore County, MD (Shaarei Tfiloh Cemetery)",
+        "birth": null,
+        "death": null,
+        "burial": "Shaarei Tfiloh Cemetery, Baltimore County, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I711",
+            "family": "F232",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #113946107 (Ida (Khaya Zlata) Jacobs Becker)",
+          "url": "https://www.findagrave.com/memorial/113946107/ida_khaya_zlata-becker"
+        },
+        {
+          "label": "Find a Grave #113946105 (Daniel \"Danny\" Becker)",
+          "url": "https://www.findagrave.com/memorial/113946105/daniel-becker"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I714",
+      "name": "Garey Allen Hashagen",
+      "relationship": "Husband of Eileen (Lampe) Weinman",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Lampe / Baker",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I8",
+            "family": "F233",
+            "order": null,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Family information",
+          "url": null
+        },
+        {
+          "label": "Eileen Hashagen public records listing, naming Garey Allen Hashagen",
+          "url": "https://www.truthfinder.com/people-search/eileen-hashagen/"
+        },
+        {
+          "label": "David Ira Lampe obituary (2007), naming Eileen Hashagen",
+          "url": "https://www.legacy.com/us/obituaries/houstonchronicle/name/david-lampe-obituary?id=26508018"
+        }
+      ],
+      "story": null
     }
   ],
   "families": [
@@ -35774,7 +36706,20 @@
         "I24",
         "I276"
       ],
-      "children": [],
+      "children": [
+        {
+          "id": "I701",
+          "type": "parent"
+        },
+        {
+          "id": "I702",
+          "type": "parent"
+        },
+        {
+          "id": "I703",
+          "type": "parent"
+        }
+      ],
       "marriage": null
     },
     {
@@ -37202,6 +38147,14 @@
         {
           "id": "I51",
           "type": "parent"
+        },
+        {
+          "id": "I710",
+          "type": "parent"
+        },
+        {
+          "id": "I711",
+          "type": "parent"
         }
       ],
       "marriage": null
@@ -37511,6 +38464,69 @@
           "type": "parent"
         }
       ],
+      "marriage": null
+    },
+    {
+      "id": "F229",
+      "partners": [
+        "I704",
+        "I702"
+      ],
+      "children": [
+        {
+          "id": "I705",
+          "type": "parent"
+        },
+        {
+          "id": "I706",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F230",
+      "partners": [
+        "I703",
+        "I707"
+      ],
+      "children": [
+        {
+          "id": "I708",
+          "type": "parent"
+        },
+        {
+          "id": "I709",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F231",
+      "partners": [
+        "I712",
+        "I710"
+      ],
+      "children": [],
+      "marriage": null
+    },
+    {
+      "id": "F232",
+      "partners": [
+        "I713",
+        "I711"
+      ],
+      "children": [],
+      "marriage": null
+    },
+    {
+      "id": "F233",
+      "partners": [
+        "I714",
+        "I8"
+      ],
+      "children": [],
       "marriage": null
     }
   ]
