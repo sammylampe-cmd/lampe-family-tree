@@ -2,10 +2,10 @@
   "title": "Lampe and Lipton-Weisz Family Tree",
   "updated": "Jan 1, 2027",
   "counts": {
-    "people": 533,
+    "people": 551,
     "generations": 8,
-    "confirmed": 454,
-    "probable": 74,
+    "confirmed": 473,
+    "probable": 73,
     "possible": 5
   },
   "people": [
@@ -1358,8 +1358,7 @@
           "I18",
           "I455",
           "I456",
-          "I457",
-          "I458"
+          "I457"
         ],
         "other": [],
         "namedAfter": [],
@@ -1437,8 +1436,7 @@
           "I17",
           "I455",
           "I456",
-          "I457",
-          "I458"
+          "I457"
         ],
         "other": [],
         "namedAfter": [],
@@ -2312,7 +2310,7 @@
             "type": "grandchild"
           },
           {
-            "id": "I296",
+            "id": "I700",
             "type": "grandchild"
           }
         ],
@@ -3507,7 +3505,7 @@
           },
           {
             "id": "I458",
-            "type": "parent"
+            "type": "step-parent"
           }
         ],
         "spouses": [
@@ -3565,6 +3563,14 @@
         {
           "label": "Death notice of Samuel H. Lampe, June 1970 (Find a Grave #139190136 photo)",
           "url": "https://www.findagrave.com/memorial/139190136/samuel-h.-lampe"
+        },
+        {
+          "label": "Find a Grave #164095321 (Rosemary (Griffin) Van Stone)",
+          "url": "https://www.findagrave.com/memorial/164095321/rosemary-van_stone"
+        },
+        {
+          "label": "Find a Grave #170738514 (Nan Stella (O'Malley) Lampe)",
+          "url": "https://www.findagrave.com/memorial/170738514/nan_stella-lampe"
         }
       ],
       "story": null,
@@ -18330,7 +18336,7 @@
     {
       "id": "I294",
       "name": "Adam Strauss",
-      "relationship": "Son of Marcia (Nathan) Strauss and Neil Strauss; father of Lexi Strauss",
+      "relationship": "Son of Marcia (Nathan) Strauss and Neil Strauss; father of Lexi Strauss and Laden Strauss",
       "generation": 3,
       "side": "frasier",
       "branch": "Marcia's (Laviage / Nathan)",
@@ -18362,6 +18368,10 @@
         "children": [
           {
             "id": "I295",
+            "type": "parent"
+          },
+          {
+            "id": "I700",
             "type": "parent"
           }
         ],
@@ -18397,7 +18407,7 @@
     {
       "id": "I295",
       "name": "Lexi Strauss",
-      "relationship": "Daughter of Adam Strauss and Leslie (Laden) Strauss; granddaughter of Marcia (Nathan) Strauss and Neil Strauss",
+      "relationship": "Daughter of Adam Strauss and Leslie (Laden) Strauss; sister of Laden Strauss; granddaughter of Marcia (Nathan) Strauss and Neil Strauss",
       "generation": 2,
       "side": "frasier",
       "branch": "Marcia's (Laviage / Nathan)",
@@ -18428,7 +18438,9 @@
         ],
         "children": [],
         "spouses": [],
-        "siblings": [],
+        "siblings": [
+          "I700"
+        ],
         "other": [
           {
             "id": "I29",
@@ -18456,13 +18468,13 @@
       "story": null
     },
     {
-      "id": "I296",
+      "id": "I700",
       "name": "Laden Strauss",
-      "relationship": "Grandchild of Marcia (Nathan) Strauss and Neil Strauss",
+      "relationship": "Son of Adam Strauss and Leslie (Laden) Strauss; brother of Lexi Strauss",
       "generation": 2,
       "side": "frasier",
       "branch": "Marcia's (Laviage / Nathan)",
-      "sex": "U",
+      "sex": "M",
       "direct": false,
       "living": true,
       "dates": {
@@ -18477,10 +18489,21 @@
         "burial": null
       },
       "relationships": {
-        "parents": [],
+        "parents": [
+          {
+            "id": "I294",
+            "type": "parent"
+          },
+          {
+            "id": "I334",
+            "type": "parent"
+          }
+        ],
         "children": [],
         "spouses": [],
-        "siblings": [],
+        "siblings": [
+          "I295"
+        ],
         "other": [
           {
             "id": "I29",
@@ -18505,7 +18528,8 @@
           "url": "https://www.echovita.com/us/obituaries/tx/houston/neil-strauss-13480942"
         }
       ],
-      "story": null
+      "story": null,
+      "bio": "Laden Strauss is a student at TCU (Texas Christian University)."
     },
     {
       "id": "I297",
@@ -19946,7 +19970,7 @@
     {
       "id": "I322",
       "name": "Nan Stella (O'Malley) Lampe",
-      "relationship": "Second wife of Samuel H. Lampe",
+      "relationship": "Second wife of Samuel H. Lampe; mother of Rosemary (Griffin) Van Stone",
       "generation": 5,
       "side": "sammy",
       "branch": "Lampe / Mopsikov",
@@ -19966,14 +19990,26 @@
       },
       "relationships": {
         "parents": [],
-        "children": [],
+        "children": [
+          {
+            "id": "I458",
+            "type": "parent"
+          }
+        ],
         "spouses": [
           {
             "id": "I44",
             "family": "F131",
-            "order": 1,
+            "order": 2,
             "marriage": null,
             "type": "spouse"
+          },
+          {
+            "id": "I548",
+            "family": "F221",
+            "order": 1,
+            "marriage": null,
+            "type": "biological co-parent"
           }
         ],
         "siblings": [],
@@ -19990,6 +20026,10 @@
         {
           "label": "Find a Grave #139190136 (Samuel H. Lampe), spouses Ethel Mopsikov Lampe and Nan Stella O'Malley Lampe",
           "url": "https://www.findagrave.com/memorial/139190136/samuel_h-lampe"
+        },
+        {
+          "label": "Find a Grave #164095321 (Rosemary (Griffin) Van Stone)",
+          "url": "https://www.findagrave.com/memorial/164095321/rosemary-van_stone"
         }
       ],
       "story": "Born in Philadelphia. Find a Grave lists her as a spouse of Samuel H. Lampe, alongside Ethel (Mopsikov) Lampe.",
@@ -20597,7 +20637,7 @@
             "type": "grandchild"
           },
           {
-            "id": "I296",
+            "id": "I700",
             "type": "grandchild"
           }
         ],
@@ -20622,7 +20662,7 @@
       "id": "I334",
       "name": "Leslie (Laden) Strauss",
       "middleName": null,
-      "relationship": "Wife of Adam Strauss; mother of Lexi Strauss",
+      "relationship": "Wife of Adam Strauss; mother of Lexi Strauss and Laden Strauss",
       "generation": 3,
       "side": "frasier",
       "branch": "Laviage / Nathan",
@@ -20645,6 +20685,10 @@
         "children": [
           {
             "id": "I295",
+            "type": "parent"
+          },
+          {
+            "id": "I700",
             "type": "parent"
           }
         ],
@@ -27299,7 +27343,7 @@
     },
     {
       "id": "I455",
-      "name": "Sidney Lampe",
+      "name": "Sidney M. Lampe",
       "middleName": null,
       "relationship": "Son of Samuel H. and Ethel (Mopsikov) Lampe; brother of Kolman M. Lampe; great-granduncle of Sammy; living in Los Angeles in 1956",
       "generation": 4,
@@ -27309,14 +27353,14 @@
       "direct": false,
       "living": false,
       "dates": {
-        "display": "d. before Jun 1970",
-        "birth": null,
-        "death": "before JUN 1970"
+        "display": "26 Sep 1908 to 14 Feb 1967",
+        "birth": "26 SEP 1908",
+        "death": "14 FEB 1967"
       },
       "places": {
-        "display": null,
-        "birth": null,
-        "death": null,
+        "display": "Maryland to Los Angeles County, CA",
+        "birth": "Maryland, USA",
+        "death": "Los Angeles County, California, USA",
         "burial": null
       },
       "relationships": {
@@ -27336,8 +27380,7 @@
           "I17",
           "I18",
           "I456",
-          "I457",
-          "I458"
+          "I457"
         ],
         "other": [],
         "namedAfter": [],
@@ -27356,10 +27399,18 @@
         {
           "label": "Find a Grave #139190133 (Kolman M. Lampe)",
           "url": "https://www.findagrave.com/memorial/139190133/kolman_m-lampe"
+        },
+        {
+          "label": "California Death Index, Sidney M. Lampe",
+          "url": "https://californiadeathrecords.com/death/sidney_lampe_born_1908_died_1967_3271234"
+        },
+        {
+          "label": "Sidney M. Lampe, Social Security Death Index via SortedByName",
+          "url": "https://sortedbyname.com/letter_l/lampe/index_75.html"
         }
       ],
       "story": null,
-      "bio": "Sidney Lampe was a son of Samuel H. Lampe and Ethel (Mopsikov) Lampe. Ethel's October 1934 death notice names him among the children injured in an automobile accident that August, and Samuel's June 1970 death notice lists \"the late Sidney\" among his children, so Sidney died before June 1970. In April 1956, when Kolman died, Sidney was living in Los Angeles, California."
+      "bio": "Sidney M. Lampe was born on September 26, 1908, in Maryland, the son of Samuel H. Lampe and Ethel (Mopsikov) Lampe. Ethel's October 1934 death notice names him among the children injured in an automobile accident that August. In April 1956, when Kolman died, Sidney was living in Los Angeles, California. He died on February 14, 1967, in Los Angeles County, California. The California Death Index gives his mother's maiden name as Mopsikov."
     },
     {
       "id": "I456",
@@ -27373,15 +27424,15 @@
       "direct": false,
       "living": false,
       "dates": {
-        "display": null,
-        "birth": null,
-        "death": null
+        "display": "1909 to 14 Jul 1977",
+        "birth": "1909",
+        "death": "14 JUL 1977"
       },
       "places": {
-        "display": null,
+        "display": "Baltimore, MD (Arlington Chizuk Amuno Cemetery)",
         "birth": null,
-        "death": null,
-        "burial": null
+        "death": "Baltimore, Maryland, USA",
+        "burial": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA"
       },
       "relationships": {
         "parents": [
@@ -27398,6 +27449,10 @@
           {
             "id": "I464",
             "type": "parent"
+          },
+          {
+            "id": "I535",
+            "type": "parent"
           }
         ],
         "spouses": [
@@ -27413,8 +27468,7 @@
           "I17",
           "I18",
           "I455",
-          "I457",
-          "I458"
+          "I457"
         ],
         "other": [],
         "namedAfter": [],
@@ -27437,10 +27491,22 @@
         {
           "label": "Find a Grave #139190133 (Kolman M. Lampe)",
           "url": "https://www.findagrave.com/memorial/139190133/kolman_m-lampe"
+        },
+        {
+          "label": "Find a Grave #241690699 (Reba Phillips)",
+          "url": "https://www.findagrave.com/memorial/241690699/reba-phillips"
+        },
+        {
+          "label": "Reba Phillips records, SortedByName",
+          "url": "https://sortedbyname.com/letter_p/phillips/reba_phillips.html"
+        },
+        {
+          "label": "Errol Phillips death notice, Baltimore Sun (March 2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/errol-phillips-obituary?id=49856563"
         }
       ],
       "story": null,
-      "bio": "Reba (Lampe) Phillips was a daughter of Samuel H. Lampe and Ethel (Mopsikov) Lampe. Ethel's October 1934 death notice names Mrs. Reba Phillips among the children injured in an automobile accident that August. Samuel's June 1970 death notice names Mrs. Reba Phillips as his daughter, and a Miriam Lodge notice beside it calls Samuel the beloved father of its member Reba Phillips. Her daughter Abby Carolyn Phillips was born in Baltimore in 1931."
+      "bio": "Reba (Lampe) Phillips, a daughter of Samuel H. Lampe and Ethel (Mopsikov) Lampe, was born in 1909. Her Social Security record gives November 12, 1909, and her gravestone gives November 20, 1909. Ethel's October 1934 death notice names Mrs. Reba Phillips among the children injured in an automobile accident that August. She married Joseph G. Phillips, and they had two children, Abby Carolyn (Phillips) Blumenthal and Errol Phillips. Reba died on July 14, 1977, in Baltimore and is buried at Arlington Chizuk Amuno Cemetery."
     },
     {
       "id": "I457",
@@ -27481,8 +27547,7 @@
           "I17",
           "I18",
           "I455",
-          "I456",
-          "I458"
+          "I456"
         ],
         "other": [],
         "namedAfter": [],
@@ -27508,9 +27573,9 @@
     },
     {
       "id": "I458",
-      "name": "Rosemary Van Stone",
+      "name": "Rosemary (Griffin) Van Stone",
       "middleName": null,
-      "relationship": "Likely half-sister of Kolman M. Lampe; daughter of Samuel H. Lampe; mother not recorded",
+      "relationship": "Daughter of Thomas Griffin and Nan Stella (O'Malley) Lampe; likely stepdaughter of Samuel H. Lampe; stepsister of Kolman M. Lampe",
       "generation": 4,
       "side": "sammy",
       "branch": "Lampe / Mopsikov",
@@ -27518,32 +27583,55 @@
       "direct": false,
       "living": false,
       "dates": {
-        "display": null,
-        "birth": null,
-        "death": null
+        "display": "29 May 1918 to 16 Jan 1997",
+        "birth": "29 MAY 1918",
+        "death": "16 JAN 1997"
       },
       "places": {
-        "display": null,
-        "birth": null,
-        "death": null,
-        "burial": null
+        "display": "Baltimore, MD to Towson, MD (Most Holy Redeemer Cemetery)",
+        "birth": "Baltimore, Maryland, USA",
+        "death": "Towson, Maryland, USA",
+        "burial": "Most Holy Redeemer Cemetery, Baltimore, Maryland, USA"
       },
       "relationships": {
         "parents": [
           {
+            "id": "I548",
+            "type": "parent"
+          },
+          {
+            "id": "I322",
+            "type": "parent"
+          },
+          {
             "id": "I44",
+            "type": "step-parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I550",
+            "type": "parent"
+          },
+          {
+            "id": "I551",
             "type": "parent"
           }
         ],
-        "children": [],
-        "spouses": [],
-        "siblings": [
-          "I17",
-          "I18",
-          "I455",
-          "I456",
-          "I457"
+        "spouses": [
+          {
+            "id": "I549",
+            "family": "F222",
+            "order": 1,
+            "marriage": {
+              "date": "ABT 1936",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
         ],
+        "siblings": [],
         "other": [],
         "namedAfter": [],
         "namesakes": []
@@ -27553,10 +27641,22 @@
         {
           "label": "Death notice of Samuel H. Lampe, June 1970 (Find a Grave #139190136 photo)",
           "url": "https://www.findagrave.com/memorial/139190136/samuel-h.-lampe"
+        },
+        {
+          "label": "Find a Grave #164095321 (Rosemary (Griffin) Van Stone)",
+          "url": "https://www.findagrave.com/memorial/164095321/rosemary-van_stone"
+        },
+        {
+          "label": "Find a Grave #170738514 (Nan Stella (O'Malley) Lampe)",
+          "url": "https://www.findagrave.com/memorial/170738514/nan_stella-lampe"
+        },
+        {
+          "label": "Find a Grave #164095276 (John Anthony Van Stone)",
+          "url": "https://www.findagrave.com/memorial/164095276/john_anthony-van_stone"
         }
       ],
       "story": null,
-      "bio": "Rosemary Van Stone is named in Samuel H. Lampe's June 1970 death notice as one of his daughters, alongside Mrs. Reba Phillips and Mrs. Irene Epstein. Ethel's 1934 death notice does not name her, so which of Samuel's wives was her mother is not recorded. She is likely a half-sister of Kolman, since neither Ethel's 1934 death notice nor Kolman's 1956 death notice mentions her."
+      "bio": "Rosemary (Griffin) Van Stone was born on May 29, 1918, in Baltimore, the daughter of Thomas Griffin and Nan O'Malley, as recorded on her death certificate. Her mother Nan was the second wife of Samuel H. Lampe, so Rosemary was likely his stepdaughter and Kolman M. Lampe's stepsister. Samuel's June 1970 death notice refers to her as his daughter. She married John Anthony Van Stone about 1936, and their sons were Michael John Van Stone and John Anthony \"Jack\" Van Stone Jr. She died on January 16, 1997, in Towson, Maryland, and is buried at Most Holy Redeemer Cemetery in Baltimore."
     },
     {
       "id": "I459",
@@ -27758,21 +27858,25 @@
       "direct": false,
       "living": false,
       "dates": {
-        "display": null,
-        "birth": null,
-        "death": null
+        "display": "20 Dec 1905 to 15 Mar 1978",
+        "birth": "20 DEC 1905",
+        "death": "15 MAR 1978"
       },
       "places": {
-        "display": null,
+        "display": "Baltimore, MD (Arlington Chizuk Amuno Cemetery)",
         "birth": null,
         "death": null,
-        "burial": null
+        "burial": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA"
       },
       "relationships": {
         "parents": [],
         "children": [
           {
             "id": "I464",
+            "type": "parent"
+          },
+          {
+            "id": "I535",
             "type": "parent"
           }
         ],
@@ -27790,11 +27894,23 @@
         "namedAfter": [],
         "namesakes": []
       },
-      "confidence": "probable",
+      "confidence": "confirmed",
       "sources": [
         {
           "label": "Social Security record of Abby Carolyn Phillips Blumenthal, SortedByName",
           "url": "https://sortedbyname.com/letter_l/lampe/index_69.html"
+        },
+        {
+          "label": "Find a Grave #241690573 (Joseph Phillips)",
+          "url": "https://www.findagrave.com/memorial/241690573/joseph-phillips"
+        },
+        {
+          "label": "Find a Grave #250799880 (Errol Phillips)",
+          "url": "https://www.findagrave.com/memorial/250799880/errol-phillips"
+        },
+        {
+          "label": "Errol Phillips death notice, Baltimore Sun (March 2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/errol-phillips-obituary?id=49856563"
         }
       ],
       "story": null,
@@ -27804,7 +27920,7 @@
       "id": "I464",
       "name": "Abby Carolyn (Phillips) Blumenthal",
       "middleName": null,
-      "relationship": "Daughter of Reba (Lampe) Phillips and Joseph G. Phillips; granddaughter of Samuel H. Lampe; first cousin of Sammy's father",
+      "relationship": "Daughter of Reba (Lampe) Phillips and Joseph G. Phillips; granddaughter of Samuel H. Lampe; first cousin of Sammy's father; wife of Dr. Saul M. \"Buddy\" Blumenthal; mother of Stuart, Bruce, and Kenneth Blumenthal",
       "generation": 3,
       "side": "sammy",
       "branch": "Lampe / Mopsikov",
@@ -27817,10 +27933,10 @@
         "death": "1 JAN 2007"
       },
       "places": {
-        "display": "Baltimore, MD",
-        "birth": null,
+        "display": "Baltimore, MD (Arlington Chizuk Amuno Cemetery)",
+        "birth": "Baltimore, Maryland, USA",
         "death": null,
-        "burial": null
+        "burial": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA"
       },
       "relationships": {
         "parents": [
@@ -27833,18 +27949,49 @@
             "type": "parent"
           }
         ],
-        "children": [],
-        "spouses": [],
-        "siblings": [],
+        "children": [
+          {
+            "id": "I537",
+            "type": "parent"
+          },
+          {
+            "id": "I538",
+            "type": "parent"
+          },
+          {
+            "id": "I539",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I536",
+            "family": "F216",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I535"
+        ],
         "other": [],
         "namedAfter": [],
         "namesakes": []
       },
-      "confidence": "probable",
+      "confidence": "confirmed",
       "sources": [
         {
           "label": "Social Security record of Abby Carolyn Phillips Blumenthal, SortedByName",
           "url": "https://sortedbyname.com/letter_l/lampe/index_69.html"
+        },
+        {
+          "label": "Find a Grave #289032541 (Abby C. Blumenthal)",
+          "url": "https://www.findagrave.com/memorial/289032541/abby-c-blumenthal"
+        },
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
         }
       ],
       "story": null,
@@ -31927,6 +32074,988 @@
         }
       ],
       "story": null
+    },
+    {
+      "id": "I535",
+      "name": "Errol Phillips",
+      "relationship": "Son of Reba (Lampe) Phillips and Joseph G. Phillips; first cousin of Sammy's father; father of Jeffrey, Michael, and Jennifer Phillips",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "13 Feb 1939 to 29 Dec 2022",
+        "birth": "13 FEB 1939",
+        "death": "29 DEC 2022"
+      },
+      "places": {
+        "display": "Owings Mills, MD (Garrison Forest Veterans Cemetery)",
+        "birth": null,
+        "death": null,
+        "burial": "Garrison Forest Veterans Cemetery, Owings Mills, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I456",
+            "type": "parent"
+          },
+          {
+            "id": "I463",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I545",
+            "type": "parent"
+          },
+          {
+            "id": "I546",
+            "type": "parent"
+          },
+          {
+            "id": "I547",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [
+          "I464"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #250799880 (Errol Phillips)",
+          "url": "https://www.findagrave.com/memorial/250799880/errol-phillips"
+        },
+        {
+          "label": "Errol Phillips death notice, Baltimore Sun (March 2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/errol-phillips-obituary?id=49856563"
+        }
+      ],
+      "story": null,
+      "bio": "Errol Phillips was born on February 13, 1939, the son of Reba and Joseph Phillips, and the brother of Abby (Phillips) Blumenthal. He was an Army veteran and the father of Jeffrey, Michael, and Jennifer Phillips. He died on December 29, 2022, and is buried at Garrison Forest Veterans Cemetery in Owings Mills, Maryland."
+    },
+    {
+      "id": "I536",
+      "name": "Dr. Saul M. \"Buddy\" Blumenthal",
+      "relationship": "Husband of Abby (Phillips) Blumenthal; father of Stuart, Bruce, and Kenneth Blumenthal",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "24 Nov 1926 to 5 Mar 1981",
+        "birth": "24 NOV 1926",
+        "death": "5 MAR 1981"
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I537",
+            "type": "parent"
+          },
+          {
+            "id": "I538",
+            "type": "parent"
+          },
+          {
+            "id": "I539",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I464",
+            "family": "F216",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        },
+        {
+          "label": "Social Security records for Dr. Saul M. Blumenthal, Abby C. Phillips, and Dr. Bruce Steven Blumenthal",
+          "url": null
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I537",
+      "name": "Dr. Stuart David Blumenthal",
+      "relationship": "Son of Abby (Phillips) Blumenthal and Dr. Saul M. \"Buddy\" Blumenthal; father of Shari, Jenna, and Cara",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "about 1954 to 23 Nov 2023",
+        "birth": "ABT 1954",
+        "death": "23 NOV 2023"
+      },
+      "places": {
+        "display": "Baltimore, MD (Arlington Chizuk Amuno Cemetery)",
+        "birth": null,
+        "death": null,
+        "burial": "Arlington Chizuk Amuno Cemetery, Baltimore, Maryland, USA"
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I536",
+            "type": "parent"
+          },
+          {
+            "id": "I464",
+            "type": "parent"
+          }
+        ],
+        "children": [
+          {
+            "id": "I540",
+            "type": "parent"
+          },
+          {
+            "id": "I541",
+            "type": "parent"
+          },
+          {
+            "id": "I542",
+            "type": "parent"
+          }
+        ],
+        "spouses": [],
+        "siblings": [
+          "I538",
+          "I539"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        },
+        {
+          "label": "Dr. Stuart David Blumenthal memorial, Sol Levinson",
+          "url": "https://www.sollevinson.com/memorials/stuart-blumenthal/5329356/"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I538",
+      "name": "Dr. Bruce Steven Blumenthal",
+      "relationship": "Son of Abby (Phillips) Blumenthal and Dr. Saul M. \"Buddy\" Blumenthal",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "25 Jul 1958 to Dec 1988",
+        "birth": "25 JUL 1958",
+        "death": "DEC 1988"
+      },
+      "places": {
+        "display": "Baltimore, MD",
+        "birth": "Baltimore, Maryland, USA",
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I536",
+            "type": "parent"
+          },
+          {
+            "id": "I464",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I537",
+          "I539"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        },
+        {
+          "label": "Social Security records for Dr. Saul M. Blumenthal, Abby C. Phillips, and Dr. Bruce Steven Blumenthal",
+          "url": null
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I539",
+      "name": "Kenneth Blumenthal",
+      "relationship": "Son of Abby (Phillips) Blumenthal and Dr. Saul M. \"Buddy\" Blumenthal; likely died in 1981",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "likely d. 1 Dec 1981",
+        "birth": null,
+        "death": "1 DEC 1981"
+      },
+      "places": {
+        "display": "Baltimore, MD",
+        "birth": null,
+        "death": "Baltimore, Maryland, USA",
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I536",
+            "type": "parent"
+          },
+          {
+            "id": "I464",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I537",
+          "I538"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "probable",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        },
+        {
+          "label": "Maryland death index via SortedByName, Kenneth Marc Blumenthal (likely)",
+          "url": null
+        }
+      ],
+      "story": "Likely the Kenneth Marc Blumenthal who died on December 1, 1981, aged 25, in Baltimore."
+    },
+    {
+      "id": "I540",
+      "name": "Shari Blumenthal",
+      "relationship": "Daughter of Dr. Stuart David Blumenthal",
+      "generation": 1,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I537",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I541",
+          "I542"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I541",
+      "name": "Jenna (Blumenthal) Lessans",
+      "relationship": "Daughter of Dr. Stuart David Blumenthal; wife of Dr. Gregory Lessans",
+      "generation": 1,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I537",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I543",
+            "family": "F218",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I540",
+          "I542"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I542",
+      "name": "Cara Blumenthal",
+      "relationship": "Daughter of Dr. Stuart David Blumenthal; wife of Richard Duckworth",
+      "generation": 1,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I537",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I544",
+            "family": "F219",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I540",
+          "I541"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I543",
+      "name": "Dr. Gregory Lessans",
+      "relationship": "Husband of Jenna (Blumenthal) Lessans",
+      "generation": 1,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I541",
+            "family": "F218",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I544",
+      "name": "Richard Duckworth",
+      "relationship": "Husband of Cara Blumenthal",
+      "generation": 1,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I542",
+            "family": "F219",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Dr. Stuart David Blumenthal obituary, Baltimore Sun (2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/stuart-blumenthal-obituary?id=53668528"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I545",
+      "name": "Jeffrey Phillips",
+      "relationship": "Son of Errol Phillips",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I535",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I546",
+          "I547"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Errol Phillips death notice, Baltimore Sun (March 2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/errol-phillips-obituary?id=49856563"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I546",
+      "name": "Michael Phillips",
+      "relationship": "Son of Errol Phillips",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I535",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I545",
+          "I547"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Errol Phillips death notice, Baltimore Sun (March 2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/errol-phillips-obituary?id=49856563"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I547",
+      "name": "Jennifer Phillips",
+      "relationship": "Daughter of Errol Phillips",
+      "generation": 2,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I535",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I545",
+          "I546"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Errol Phillips death notice, Baltimore Sun (March 2023)",
+          "url": "https://www.legacy.com/us/obituaries/baltimoresun/name/errol-phillips-obituary?id=49856563"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I548",
+      "name": "Thomas Griffin",
+      "relationship": "Father of Rosemary (Griffin) Van Stone",
+      "generation": 5,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I458",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I322",
+            "family": "F221",
+            "order": 1,
+            "marriage": null,
+            "type": "biological co-parent"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #164095321 (Rosemary (Griffin) Van Stone)",
+          "url": "https://www.findagrave.com/memorial/164095321/rosemary-van_stone"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I549",
+      "name": "John Anthony Van Stone",
+      "relationship": "Husband of Rosemary (Griffin) Van Stone; father of Michael John Van Stone and John Anthony \"Jack\" Van Stone Jr.",
+      "generation": 4,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "26 Sep 1908 to 18 Jun 1973",
+        "birth": "26 SEP 1908",
+        "death": "18 JUN 1973"
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [
+          {
+            "id": "I550",
+            "type": "parent"
+          },
+          {
+            "id": "I551",
+            "type": "parent"
+          }
+        ],
+        "spouses": [
+          {
+            "id": "I458",
+            "family": "F222",
+            "order": 1,
+            "marriage": {
+              "date": "ABT 1936",
+              "place": null,
+              "note": null
+            },
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #164095276 (John Anthony Van Stone)",
+          "url": "https://www.findagrave.com/memorial/164095276/john_anthony-van_stone"
+        },
+        {
+          "label": "Michael John Van Stone obituary (2025)",
+          "url": "https://www.legacy.com/us/obituaries/name/michael-van-stone-obituary?id=58726608"
+        }
+      ],
+      "story": null,
+      "bio": "John Anthony Van Stone was born on September 26, 1908. He was a sheet metal worker. He married Rosemary Griffin about 1936, and they had two sons, Michael and Jack. He died on June 18, 1973."
+    },
+    {
+      "id": "I550",
+      "name": "Michael John Van Stone",
+      "relationship": "Son of Rosemary (Griffin) Van Stone and John Anthony Van Stone",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "4 Jul 1945 to 23 Jun 2025",
+        "birth": "4 JUL 1945",
+        "death": "23 JUN 2025"
+      },
+      "places": {
+        "display": "Baltimore, MD",
+        "birth": "Baltimore, Maryland, USA",
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I549",
+            "type": "parent"
+          },
+          {
+            "id": "I458",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [],
+        "siblings": [
+          "I551"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Michael John Van Stone obituary (2025)",
+          "url": "https://www.legacy.com/us/obituaries/name/michael-van-stone-obituary?id=58726608"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I551",
+      "name": "John Anthony \"Jack\" Van Stone Jr.",
+      "relationship": "Son of Rosemary (Griffin) Van Stone and John Anthony Van Stone; husband of Kathleen Marie Gercke",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "M",
+      "direct": false,
+      "living": false,
+      "dates": {
+        "display": "27 Jan 1955 to 27 Dec 2009",
+        "birth": "27 JAN 1955",
+        "death": "27 DEC 2009"
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [
+          {
+            "id": "I549",
+            "type": "parent"
+          },
+          {
+            "id": "I458",
+            "type": "parent"
+          }
+        ],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I552",
+            "family": "F223",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [
+          "I550"
+        ],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #108189032 (John Anthony \"Jack\" Van Stone Jr.)",
+          "url": "https://www.findagrave.com/memorial/108189032/john_anthony-vanstone"
+        },
+        {
+          "label": "Michael John Van Stone obituary (2025)",
+          "url": "https://www.legacy.com/us/obituaries/name/michael-van-stone-obituary?id=58726608"
+        }
+      ],
+      "story": null
+    },
+    {
+      "id": "I552",
+      "name": "Kathleen Marie Gercke",
+      "relationship": "Wife of John Anthony \"Jack\" Van Stone Jr.",
+      "generation": 3,
+      "side": "sammy",
+      "branch": "Lampe / Mopsikov",
+      "sex": "F",
+      "direct": false,
+      "living": true,
+      "dates": {
+        "display": null,
+        "birth": null,
+        "death": null
+      },
+      "places": {
+        "display": null,
+        "birth": null,
+        "death": null,
+        "burial": null
+      },
+      "relationships": {
+        "parents": [],
+        "children": [],
+        "spouses": [
+          {
+            "id": "I551",
+            "family": "F223",
+            "order": 1,
+            "marriage": null,
+            "type": "spouse"
+          }
+        ],
+        "siblings": [],
+        "other": [],
+        "namedAfter": [],
+        "namesakes": []
+      },
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "label": "Find a Grave #108189032 (John Anthony \"Jack\" Van Stone Jr.)",
+          "url": "https://www.findagrave.com/memorial/108189032/john_anthony-vanstone"
+        },
+        {
+          "label": "Michael John Van Stone obituary (2025)",
+          "url": "https://www.legacy.com/us/obituaries/name/michael-van-stone-obituary?id=58726608"
+        }
+      ],
+      "story": null
     }
   ],
   "families": [
@@ -34003,6 +35132,10 @@
         {
           "id": "I295",
           "type": "parent"
+        },
+        {
+          "id": "I700",
+          "type": "parent"
         }
       ],
       "marriage": null
@@ -34711,19 +35844,6 @@
       "marriage": null
     },
     {
-      "id": "F185",
-      "partners": [
-        "I44"
-      ],
-      "children": [
-        {
-          "id": "I458",
-          "type": "parent"
-        }
-      ],
-      "marriage": null
-    },
-    {
       "id": "F186",
       "partners": [
         "I456",
@@ -34732,6 +35852,10 @@
       "children": [
         {
           "id": "I464",
+          "type": "parent"
+        },
+        {
+          "id": "I535",
           "type": "parent"
         }
       ],
@@ -35190,6 +36314,133 @@
           "type": "parent"
         }
       ],
+      "marriage": null
+    },
+    {
+      "id": "F216",
+      "partners": [
+        "I536",
+        "I464"
+      ],
+      "children": [
+        {
+          "id": "I537",
+          "type": "parent"
+        },
+        {
+          "id": "I538",
+          "type": "parent"
+        },
+        {
+          "id": "I539",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F217",
+      "partners": [
+        "I537"
+      ],
+      "children": [
+        {
+          "id": "I540",
+          "type": "parent"
+        },
+        {
+          "id": "I541",
+          "type": "parent"
+        },
+        {
+          "id": "I542",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F218",
+      "partners": [
+        "I543",
+        "I541"
+      ],
+      "children": [],
+      "marriage": null
+    },
+    {
+      "id": "F219",
+      "partners": [
+        "I544",
+        "I542"
+      ],
+      "children": [],
+      "marriage": null
+    },
+    {
+      "id": "F220",
+      "partners": [
+        "I535"
+      ],
+      "children": [
+        {
+          "id": "I545",
+          "type": "parent"
+        },
+        {
+          "id": "I546",
+          "type": "parent"
+        },
+        {
+          "id": "I547",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F221",
+      "partners": [
+        "I548",
+        "I322"
+      ],
+      "children": [
+        {
+          "id": "I458",
+          "type": "parent"
+        }
+      ],
+      "marriage": null
+    },
+    {
+      "id": "F222",
+      "partners": [
+        "I549",
+        "I458"
+      ],
+      "children": [
+        {
+          "id": "I550",
+          "type": "parent"
+        },
+        {
+          "id": "I551",
+          "type": "parent"
+        }
+      ],
+      "marriage": {
+        "date": "ABT 1936",
+        "place": null,
+        "note": null
+      }
+    },
+    {
+      "id": "F223",
+      "partners": [
+        "I551",
+        "I552"
+      ],
+      "children": [],
       "marriage": null
     }
   ]

@@ -152,7 +152,15 @@ const marla = people.find((person) => person.id === "I86");
 if (marla?.displayName !== "Marla Cooper" || marla.profileName !== "Marla Cooper") {
   fail(`I86 should be Marla Cooper, found ${marla?.displayName ?? "missing"} / ${marla?.profileName ?? "missing"}`);
 }
-if (people.length !== 533) fail(`Expected 533 people, found ${people.length}`);
+if (people.length !== 551) fail(`Expected 551 people, found ${people.length}`);
+const laden = people.find((person) => person.id === "I700");
+if (!laden || laden.displayName !== "Laden Strauss" || laden.side !== "frasier" || !laden.living) {
+  fail("Laden Strauss I700 is missing or incomplete");
+}
+if (!laden?.bio?.includes("TCU") || !laden.parentIds.includes("I294") || !laden.parentIds.includes("I334") || !laden.siblingIds.includes("I295")) {
+  fail("Laden Strauss is not linked to Adam, Leslie, and Lexi");
+}
+if (people.some((person) => person.id === "I296")) fail("The unlinked Laden stub I296 should not remain");
 const justin = people.find((person) => person.id === "I520");
 const jackson = people.find((person) => person.id === "I521");
 const macie = people.find((person) => person.id === "I522");
@@ -263,8 +271,53 @@ if (!jacob?.directLine) fail("Jacob Sibel should be on the direct line");
 if (!kolman?.bio?.includes("Kalman") || !kolman.bio?.includes("Baltimore City College")) {
   fail("Kolman Lampe is missing the Kalman biography");
 }
-if (rosemary?.relationship !== "Likely half-sister of Kolman M. Lampe; daughter of Samuel H. Lampe; mother not recorded") {
+if (rosemary?.relationship !== "Daughter of Thomas Griffin and Nan Stella (O'Malley) Lampe; likely stepdaughter of Samuel H. Lampe; stepsister of Kolman M. Lampe") {
   fail(`Rosemary relationship is ${rosemary?.relationship}`);
+}
+if (!rosemary?.parentIds.includes("I548") || !rosemary.parentIds.includes("I322") || !rosemary.parentIds.includes("I44")) {
+  fail("Rosemary Van Stone should list Thomas Griffin, Nan Lampe, and Samuel Lampe as a step-parent");
+}
+if (rosemary.siblingIds.includes("I17") || kolman?.siblingIds.includes("I458")) {
+  fail("Rosemary Van Stone should no longer be linked as Kolman's blood sibling");
+}
+const reba = people.find((person) => person.id === "I456");
+const samuel = people.find((person) => person.id === "I44");
+const ethelLampe = people.find((person) => person.id === "I45");
+if (!reba?.parentIds.includes("I44") || !reba.parentIds.includes("I45")) {
+  fail("Reba Phillips should be the daughter of Samuel and Ethel Lampe");
+}
+if (!reba?.childIds.includes("I464") || !reba.childIds.includes("I535")) {
+  fail("Reba Phillips should list Abby and Errol Phillips as children");
+}
+if (!samuel?.childIds.includes("I456") || !ethelLampe?.childIds.includes("I456")) {
+  fail("Samuel and Ethel Lampe should list Reba as their daughter");
+}
+for (const id of ["I535", "I536", "I537", "I538", "I539", "I540", "I541", "I542", "I543", "I544", "I545", "I546", "I547", "I548", "I549", "I550", "I551", "I552"]) {
+  if (!people.some((person) => person.id === id)) fail(`Missing ${id}`);
+  if (!sammySide.has(id)) fail(`Sammy's side is missing ${id}`);
+  if (!everyone.visibleIds.has(id)) fail(`Expand all is missing ${id}`);
+}
+const sammyExpanded = layoutTree(data, {
+  filter: "sammy",
+  openBranches: new Set(),
+  openFamilies: new Set(),
+  showEveryone: true,
+  side: "sammy",
+});
+const sammyNodes = new Map(sammyExpanded.nodes.map((node) => [node.id, node]));
+const rebaNode = sammyNodes.get("I456");
+const samuelNode = sammyNodes.get("I44");
+const ethelNode = sammyNodes.get("I45");
+const abbyNode = sammyNodes.get("I464");
+const errolNode = sammyNodes.get("I535");
+if (!rebaNode || !samuelNode || !ethelNode || !abbyNode || !errolNode) {
+  fail("Expanded Sammy's side is missing Reba's family or Kolman's parents");
+}
+if (!(rebaNode.y > samuelNode.y && rebaNode.y > ethelNode.y)) {
+  fail("Reba Phillips is not below Samuel and Ethel Lampe");
+}
+if (!(abbyNode.y > rebaNode.y && errolNode.y > rebaNode.y)) {
+  fail("Abby and Errol are not below Reba Phillips");
 }
 const ancestors = ["I526", "I527", "I528", "I529", "I530", "I531", "I532", "I533", "I534"] as const;
 for (const id of ancestors) {
