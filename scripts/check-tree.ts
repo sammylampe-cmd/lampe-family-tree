@@ -32,7 +32,7 @@ function assertFullTree(label: string, showEveryone: boolean, filter: "all" | "d
 }
 
 const everyone = assertFullTree("Expand all", true, "direct");
-assertFullTree("Everyone", true, "all");
+const everyoneAll = assertFullTree("Everyone", true, "all");
 
 const pamelaBranch = ["I297", "I515", "I403", "I33", "I55", "I56", "I402", "I370", "I371", "I298", "I60", "I78", "I415"];
 for (const id of pamelaBranch) {
@@ -452,6 +452,36 @@ function assertCouples(label: string, layout: ReturnType<typeof layoutTree>) {
 
 assertCouples("Frasier's side expanded", frasierLayout);
 assertCouples("Everyone", everyone);
+
+function assertEveryoneSides(label: string, layout: ReturnType<typeof layoutTree>) {
+  const nodes = new Map(layout.nodes.map((node) => [node.id, node]));
+  for (const generation of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    const row = layout.nodes.filter((node) => node.generation === generation && node.side !== "both").sort((a, b) => a.x - b.x);
+    let seenFrasier = false;
+    for (const node of row) {
+      if (node.side === "frasier") seenFrasier = true;
+      if (node.side === "sammy" && seenFrasier) fail(`${label}: ${node.shortName} is mixed into Frasier's side`);
+    }
+  }
+  const sammy = nodes.get("I3");
+  const frasier = nodes.get("I6");
+  if (!sammy || !frasier || !(sammy.x < frasier.x) || frasier.x - sammy.x > 170) {
+    fail(`${label}: Sammy and Frasier are not the center couple`);
+  }
+  const brooks = nodes.get("I1");
+  const lottie = nodes.get("I2");
+  if (brooks && lottie && sammy && frasier) {
+    const coupleMid = (sammy.x + frasier.x) / 2;
+    const childMid = (brooks.x + lottie.x) / 2;
+    if (Math.abs(childMid - coupleMid) > 40) fail(`${label}: Brooks and Lottie are not under Sammy and Frasier`);
+  }
+}
+
+assertEveryoneSides("Everyone expanded", everyoneAll);
+assertEveryoneSides(
+  "Everyone collapsed",
+  layoutTree(data, { filter: "all", openBranches: new Set(), openFamilies: new Set() }),
+);
 
 const billMarriage = data.families.find((family) => family.id === "F164");
 const alanMarriage = data.families.find((family) => family.id === "F13");

@@ -1573,3 +1573,44 @@ function buildLinks(
   }
   return links;
 }
+
+export function chartFromPositions(
+  people: Person[],
+  families: Family[],
+  visible: Set<string>,
+  x: Map<string, number>,
+  genY: Record<number, number>,
+) {
+  const byId = new Map(people.map((person) => [person.id, person]));
+  const units: FamilyUnit[] = [];
+  for (const family of families) {
+    if (family.onTree === false) continue;
+    const partners = partnersOf(family).filter((id) => visible.has(id));
+    if (!partners.length) continue;
+    units.push({
+      id: family.id,
+      partners,
+      children: family.children.filter((id) => visible.has(id)),
+      probable: family.confidence === "Probable",
+    });
+  }
+  let minX = Infinity;
+  let maxX = -Infinity;
+  for (const id of visible) {
+    const value = x.get(id) ?? 0;
+    minX = Math.min(minX, value - NODE_W / 2);
+    maxX = Math.max(maxX, value + NODE_W / 2);
+  }
+  if (!Number.isFinite(minX)) {
+    minX = 0;
+    maxX = NODE_W;
+  }
+  const shift = MARGIN_X - minX;
+  for (const [id, value] of x) x.set(id, value + shift);
+  return {
+    x,
+    links: buildLinks(units, byId, visible, x, genY),
+    canvasW: Math.max(720, maxX - minX + MARGIN_X * 2),
+    marriedIn: marriedInIds(people, units, visible),
+  };
+}

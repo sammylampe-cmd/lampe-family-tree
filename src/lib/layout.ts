@@ -1,4 +1,5 @@
 import type { FamilyData, FilterId, Person } from "./types";
+import { layoutEveryone } from "./everyone-layout";
 import { layoutPedigree, type ChartLink } from "./pedigree";
 
 export const NODE_W = 112;
@@ -353,7 +354,10 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
   const { visible, anchors, byId } = visiblePeople(data, options);
   const generations = [8, 7, 6, 5, 4, 3, 2, 1];
   const rows = new Map<number, Person[]>();
-  const pedigree = layoutPedigree(data.people, data.families, visible, GEN_Y);
+  const everyoneView = options.filter === "all" && !options.side && visible.has("I3") && visible.has("I6");
+  const pedigree = everyoneView
+    ? layoutEveryone(data.people, data.families, visible, GEN_Y)
+    : layoutPedigree(data.people, data.families, visible, GEN_Y);
   let widest = 1;
 
   for (const generation of generations) {
