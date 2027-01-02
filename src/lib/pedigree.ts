@@ -1,3 +1,4 @@
+import { graftAdded } from "./graft";
 import type { Family, Person } from "./types";
 
 export const NODE_W = 112;
@@ -61,7 +62,11 @@ function married(familiesOf: Map<string, FamilyUnit[]>, a: string, b: string) {
   return (familiesOf.get(a) ?? []).some((unit) => unit.partners.includes(b));
 }
 
-export function layoutPedigree(people: Person[], families: Family[], visible: Set<string>, genY: Record<number, number>) {
+export function layoutPedigree(people: Person[], families: Family[], visible: Set<string>, genY: Record<number, number>): ReturnType<typeof chartFromPositions> {
+  return graftAdded(people, families, visible, (p, f, v) => layoutCore(p, f, v, genY), (x) => chartFromPositions(people, families, visible, x, genY));
+}
+
+export function layoutCore(people: Person[], families: Family[], visible: Set<string>, genY: Record<number, number>) {
   const byId = new Map(people.map((person) => [person.id, person]));
   const units: FamilyUnit[] = [];
   for (const family of families) {

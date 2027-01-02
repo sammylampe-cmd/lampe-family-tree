@@ -433,9 +433,9 @@ export function layoutTree(data: FamilyData, options: LayoutOptions): TreeLayout
   return { nodes, clusters, canvasW, canvasH, visibleIds: visible, links: pedigree.links };
 }
 
-const FOCUS_SLOT = NODE_W + 18;
-const FOCUS_COUPLE = NODE_W + 64;
-const FOCUS_ROW = 176;
+const FOCUS_SLOT = NODE_W + 14;
+const FOCUS_COUPLE = NODE_W + 40;
+const FOCUS_ROW = 168;
 
 function byAge(a: Person, b: Person) {
   return (a.birthYear ?? 9999) - (b.birthYear ?? 9999) || a.displayName.localeCompare(b.displayName);

@@ -12,16 +12,29 @@ export type KinshipResult = {
 
 type Step = { id: string; depth: number; adoptive: boolean; prev: string | null };
 
+const maps = new WeakMap<FamilyData, Map<string, Person>>();
+
 function peopleMap(data: FamilyData) {
-  return new Map(data.people.map((person) => [person.id, person]));
+  let map = maps.get(data);
+  if (!map) {
+    map = new Map(data.people.map((person) => [person.id, person]));
+    maps.set(data, map);
+  }
+  return map;
+}
+
+// The name used inside sentences, such as "Sammy Lampe" rather than the full formal name.
+export function casualName(person: Person) {
+  if (person.nameUnknown || person.childNamesOnly) return person.displayName;
+  return person.surname ? `${person.shortName} ${person.surname}` : person.shortName;
 }
 
 function nameOf(people: Map<string, Person>, id: string) {
   return people.get(id)?.displayName ?? id;
 }
 
-function possessive(name: string) {
-  return name.endsWith("s") ? `${name}'` : `${name}'s`;
+export function possessive(name: string) {
+  return name.endsWith("s") ? `${name}’` : `${name}’s`;
 }
 
 function ordinal(n: number) {
@@ -101,16 +114,15 @@ function bloodLabel(a: Person, b: Person, depthA: number, depthB: number, adopti
   if (depthA === 0) return `${prefix}${ancestorWord(depthB, b.sex, "down")}`.trim();
   if (depthB === 0) return `${prefix}${ancestorWord(depthA, b.sex, "up")}`.trim();
   if (depthA === 1 && depthB === 1) {
-    const half = sharedParentCount(a, b) === 1 ? "half-" : "";
+    const half = sharedParentCount(a, b) === 1 && a.parentIds.length > 1 && b.parentIds.length > 1 ? "half-" : "";
     const sib = b.sex === "F" ? "sister" : b.sex === "M" ? "brother" : "sibling";
     return `${half}${sib}`;
   }
   if (depthA === 1 && depthB === 2) return auntWord(b.sex, true);
   if (depthA === 2 && depthB === 1) return auntWord(b.sex, false);
-  if (depthA >= 2 && depthB >= 2 && (depthA === 2 || depthB === 2) && depthA !== depthB) {
-    const removed = Math.abs(depthA - depthB);
-    const younger = depthB > depthA;
-    const base = auntWord(b.sex, younger);
+  if (depthA === 1 || depthB === 1) {
+    const removed = Math.abs(depthA - depthB) - 1;
+    const base = auntWord(b.sex, depthB > depthA);
     const great = removed === 1 ? "great-" : `${removed}× great-`;
     return `${great}${base}`;
   }
@@ -148,7 +160,7 @@ function bloodRelation(people: Map<string, Person>, fromId: string, toId: string
   const label = bloodLabel(from, to, best.depthA, best.depthB, best.adoptive);
   return {
     label,
-    sentence: `${to.displayName} is ${possessive(from.displayName)} ${label}.`,
+    sentence: `${casualName(to)} is ${possessive(casualName(from))} ${label}.`,
     kind: best.adoptive ? "adoptive" : "blood",
     path: pathIds.map((id) => ({ id, name: nameOf(people, id) })),
   };
@@ -160,6 +172,10 @@ function spouseLabel(person: Person) {
   return "spouse";
 }
 
+function isSibling(label: string) {
+  return label === "brother" || label === "sister" || label === "sibling" || label.startsWith("half-");
+}
+
 function inLawLabel(from: Person, to: Person, blood: KinshipResult, spouse: Person) {
   const plain = blood.label.replace(/^(adopted|adoptive) /, "");
   const adoptive = plain === blood.label ? "" : blood.label.startsWith("adopted ") ? "adopted " : "adoptive ";
@@ -169,10 +185,10 @@ function inLawLabel(from: Person, to: Person, blood: KinshipResult, spouse: Pers
   if (plain === "son" || plain === "daughter" || plain === "child") {
     return `${adoptive}${to.sex === "F" ? "daughter-in-law" : to.sex === "M" ? "son-in-law" : "child-in-law"}`;
   }
-  if (blood.label === "brother" || blood.label === "sister" || blood.label === "sibling" || blood.label.startsWith("half-")) {
+  if (isSibling(blood.label)) {
     return to.sex === "F" ? "sister-in-law" : to.sex === "M" ? "brother-in-law" : "sibling-in-law";
   }
-  return `${blood.label} by marriage, through ${spouse.displayName}`;
+  return `${blood.label} by marriage, through ${casualName(spouse)}`;
 }
 
 export function relate(data: FamilyData, fromId: string, toId: string): KinshipResult {
@@ -185,7 +201,7 @@ export function relate(data: FamilyData, fromId: string, toId: string): KinshipR
   if (fromId === toId) {
     return {
       label: "the same person",
-      sentence: `This is ${from.displayName}.`,
+      sentence: `This is ${casualName(from)}.`,
       kind: "self",
       path: [{ id: from.id, name: from.displayName }],
     };
@@ -198,7 +214,7 @@ export function relate(data: FamilyData, fromId: string, toId: string): KinshipR
     const label = spouseLabel(to);
     return {
       label,
-      sentence: `${to.displayName} is ${possessive(from.displayName)} ${label}.`,
+      sentence: `${casualName(to)} is ${possessive(casualName(from))} ${label}.`,
       kind: "marriage",
       path: [
         { id: from.id, name: from.displayName },
@@ -217,7 +233,7 @@ export function relate(data: FamilyData, fromId: string, toId: string): KinshipR
     const path = [{ id: from.id, name: from.displayName }, ...via.path];
     const candidate: KinshipResult = {
       label,
-      sentence: `${to.displayName} is ${possessive(from.displayName)} ${label}.`,
+      sentence: `${casualName(to)} is ${possessive(casualName(from))} ${label}.`,
       kind: "marriage",
       path,
     };
@@ -228,11 +244,12 @@ export function relate(data: FamilyData, fromId: string, toId: string): KinshipR
     const spouse = people.get(spouseId);
     const via = spouse ? bloodRelation(people, fromId, spouseId) : null;
     if (!spouse || !via) continue;
-    const label = `${spouseLabel(to)} of ${possessive(from.displayName)} ${via.label}`;
+    const near = isSibling(via.label) || ["son", "daughter", "child"].includes(via.label);
+    const label = near ? inLawLabel(from, to, via, spouse) : `${spouseLabel(to)} of ${possessive(casualName(from))} ${via.label}`;
     const path = [...via.path, { id: to.id, name: to.displayName }];
     const candidate: KinshipResult = {
       label,
-      sentence: `${to.displayName} is the ${label}.`,
+      sentence: near ? `${casualName(to)} is ${possessive(casualName(from))} ${label}.` : `${casualName(to)} is the ${label}.`,
       kind: "marriage",
       path,
     };
@@ -243,7 +260,7 @@ export function relate(data: FamilyData, fromId: string, toId: string): KinshipR
 
   return {
     label: "no recorded relationship",
-    sentence: `No relationship is recorded between ${from.displayName} and ${to.displayName}.`,
+    sentence: `No relationship is recorded between ${casualName(from)} and ${casualName(to)}.`,
     kind: "none",
     path: [
       { id: from.id, name: from.displayName },

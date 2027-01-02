@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Family Tree",
-  description: "Lampe family tree.",
+  title: "Lampe & Lipton Family Tree",
+  description: "The Lampe and Lipton family tree.",
   applicationName: "Family Tree",
   appleWebApp: {
     capable: true,
@@ -32,6 +32,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="robots" content="noindex, nofollow" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="manifest" href="/lampe-family-tree/manifest.webmanifest" />
         <link rel="icon" href="/lampe-family-tree/icons/icon-192.png" />

@@ -10,8 +10,6 @@ export type PhotoRecord = {
   primary: boolean;
 };
 
-let pending: Promise<PhotoRecord[]> | null = null;
-
 function asRecord(value: unknown): PhotoRecord | null {
   if (!value || typeof value !== "object") return null;
   const item = value as Record<string, unknown>;
@@ -43,18 +41,17 @@ export function parseManifest(payload: unknown): PhotoRecord[] {
   return list.map(asRecord).filter((item): item is PhotoRecord => Boolean(item));
 }
 
-export function loadPhotoManifest(url: string) {
-  if (!pending) {
-    pending = fetch(url)
-      .then((response) => (response.ok ? response.json() : []))
-      .then(parseManifest)
-      .catch(() => []);
-  }
-  return pending;
-}
+const indexes = new WeakMap<PhotoRecord[], Map<string, PhotoRecord[]>>();
+const NONE: PhotoRecord[] = [];
 
 export function photosFor(records: PhotoRecord[], personId: string) {
-  return records.filter((record) => record.personIds.includes(personId));
+  let index = indexes.get(records);
+  if (!index) {
+    index = new Map();
+    for (const record of records) for (const id of new Set(record.personIds)) index.set(id, [...(index.get(id) ?? []), record]);
+    indexes.set(records, index);
+  }
+  return index.get(personId) ?? NONE;
 }
 
 export function primaryPortrait(records: PhotoRecord[], personId: string) {
@@ -97,8 +94,4 @@ export function photoSrc(file: string, base = "") {
 
 export function avatarSrc(record: PhotoRecord, base = "") {
   return photoSrc(record.thumb || record.file, base);
-}
-
-export function storySrc(record: PhotoRecord, base = "") {
-  return record.kind === "portrait" ? avatarSrc(record, base) : photoSrc(record.file, base);
 }

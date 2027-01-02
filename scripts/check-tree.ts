@@ -152,7 +152,7 @@ const marla = people.find((person) => person.id === "I86");
 if (marla?.displayName !== "Marla Cooper" || marla.profileName !== "Marla Cooper") {
   fail(`I86 should be Marla Cooper, found ${marla?.displayName ?? "missing"} / ${marla?.profileName ?? "missing"}`);
 }
-if (people.length !== 566) fail(`Expected 566 people, found ${people.length}`);
+if (people.length !== 731) fail(`Expected 731 people, found ${people.length}`);
 const laden = people.find((person) => person.id === "I700");
 if (!laden || laden.displayName !== "Laden Strauss" || laden.side !== "frasier" || !laden.living) {
   fail("Laden Strauss I700 is missing or incomplete");
@@ -401,7 +401,8 @@ function assertExpandedLayout(label: string, layout: ReturnType<typeof layoutTre
   }
   if (nodes.has("I57") && nodes.has("I55") && nodes.has("I61")) {
     const siblingSpan = span(["I57", "I55", "I59", "I61", "I62", "I63", "I64"]);
-    if (siblingSpan == null || siblingSpan > 1800) fail(`${label}: Laviage siblings span ${siblingSpan}`);
+    // Wide enough for the siblings, their spouses, and Jill's first husband.
+    if (siblingSpan == null || siblingSpan > 2000) fail(`${label}: Laviage siblings span ${siblingSpan}`);
     const parentMid = mid(["I75", "I76"]);
     const childMid = mid(["I57", "I55", "I59", "I61", "I62", "I63", "I64"]);
     if (parentMid == null || childMid == null || Math.abs(parentMid - childMid) > 1400) {

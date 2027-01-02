@@ -68,6 +68,70 @@ export type RawTree = {
 };
 
 const PLACE_TABLE = [
+  { match: /Randallstown/i, id: "randallstown", label: "Randallstown", region: "Maryland", lat: 39.367, lng: -76.804 },
+  { match: /Owings Mills/i, id: "owings-mills", label: "Owings Mills", region: "Maryland", lat: 39.42, lng: -76.78 },
+  { match: /Reisterstown/i, id: "reisterstown", label: "Reisterstown", region: "Maryland", lat: 39.47, lng: -76.829 },
+  { match: /Pikesville/i, id: "pikesville", label: "Pikesville", region: "Maryland", lat: 39.374, lng: -76.722 },
+  { match: /Woodlawn, (MD|Maryland)/i, id: "woodlawn", label: "Woodlawn", region: "Maryland", lat: 39.323, lng: -76.728 },
+  { match: /Towson/i, id: "towson", label: "Towson", region: "Maryland", lat: 39.401, lng: -76.602 },
+  { match: /Sparrows Point/i, id: "sparrows-point", label: "Sparrows Point", region: "Maryland", lat: 39.219, lng: -76.476 },
+  { match: /Bethesda/i, id: "bethesda", label: "Bethesda", region: "Maryland", lat: 38.985, lng: -77.095 },
+  { match: /Chevy Chase/i, id: "chevy-chase", label: "Chevy Chase", region: "Maryland", lat: 38.981, lng: -77.084 },
+  { match: /Rockville/i, id: "rockville", label: "Rockville", region: "Maryland", lat: 39.084, lng: -77.153 },
+  { match: /Olney, (MD|Maryland)/i, id: "olney", label: "Olney", region: "Maryland", lat: 39.153, lng: -77.067 },
+  { match: /Prince George's County/i, id: "prince-georges-county", label: "Prince George’s County", region: "Maryland", lat: 38.83, lng: -76.85 },
+  { match: /Petersburg, Virginia/i, id: "petersburg", label: "Petersburg", region: "Virginia", lat: 37.228, lng: -77.402 },
+  { match: /Richmond, Virginia/i, id: "richmond", label: "Richmond", region: "Virginia", lat: 37.541, lng: -77.436 },
+  { match: /Portsmouth, Virginia/i, id: "portsmouth", label: "Portsmouth", region: "Virginia", lat: 36.835, lng: -76.298 },
+  { match: /Amarillo/i, id: "amarillo", label: "Amarillo", region: "Texas", lat: 35.222, lng: -101.831 },
+  { match: /Carrollton, Texas/i, id: "carrollton", label: "Carrollton", region: "Texas", lat: 32.976, lng: -96.89 },
+  { match: /Grayson County/i, id: "grayson-county", label: "Grayson County", region: "Texas", lat: 33.627, lng: -96.678 },
+  { match: /Laredo/i, id: "laredo", label: "Laredo", region: "Texas", lat: 27.506, lng: -99.507 },
+  { match: /Lufkin/i, id: "lufkin", label: "Lufkin", region: "Texas", lat: 31.338, lng: -94.729 },
+  { match: /Port Arthur/i, id: "port-arthur", label: "Port Arthur", region: "Texas", lat: 29.885, lng: -93.94 },
+  { match: /Port Neches/i, id: "port-neches", label: "Port Neches", region: "Texas", lat: 29.991, lng: -93.958 },
+  { match: /Sandy Point, Texas/i, id: "sandy-point", label: "Sandy Point", region: "Texas", lat: 29.399, lng: -95.48 },
+  { match: /Sugar Land/i, id: "sugar-land", label: "Sugar Land", region: "Texas", lat: 29.62, lng: -95.635 },
+  { match: /Texas City/i, id: "texas-city", label: "Texas City", region: "Texas", lat: 29.384, lng: -94.903 },
+  { match: /Largo, Florida/i, id: "largo", label: "Largo", region: "Florida", lat: 27.909, lng: -82.787 },
+  { match: /Sarasota/i, id: "sarasota", label: "Sarasota", region: "Florida", lat: 27.336, lng: -82.531 },
+  { match: /St\. Petersburg, Florida/i, id: "st-petersburg", label: "St. Petersburg", region: "Florida", lat: 27.768, lng: -82.64 },
+  { match: /Elizabeth City/i, id: "elizabeth-city", label: "Elizabeth City", region: "North Carolina", lat: 36.295, lng: -76.251 },
+  { match: /Louisburg|Franklin County, North Carolina/i, id: "louisburg", label: "Louisburg", region: "North Carolina", lat: 36.099, lng: -78.301 },
+  { match: /Englewood, New Jersey/i, id: "englewood", label: "Englewood", region: "New Jersey", lat: 40.893, lng: -73.973 },
+  { match: /Fairview, New Jersey/i, id: "fairview", label: "Fairview", region: "New Jersey", lat: 40.813, lng: -73.999 },
+  { match: /Perth Amboy/i, id: "perth-amboy", label: "Perth Amboy", region: "New Jersey", lat: 40.507, lng: -74.265 },
+  { match: /Evanston/i, id: "evanston", label: "Evanston", region: "Illinois", lat: 42.045, lng: -87.688 },
+  { match: /Cincinnati/i, id: "cincinnati", label: "Cincinnati", region: "Ohio", lat: 39.103, lng: -84.512 },
+  { match: /Montgomery, Ohio/i, id: "montgomery", label: "Montgomery", region: "Ohio", lat: 39.228, lng: -84.354 },
+  { match: /Kansas City, Missouri/i, id: "kansas-city", label: "Kansas City", region: "Missouri", lat: 39.1, lng: -94.579 },
+  { match: /St\. Louis|Chesed Shel Emeth/i, id: "st-louis", label: "St. Louis", region: "Missouri", lat: 38.627, lng: -90.199 },
+  { match: /Lansing, Michigan/i, id: "lansing", label: "Lansing", region: "Michigan", lat: 42.733, lng: -84.556 },
+  { match: /Los Angeles/i, id: "los-angeles", label: "Los Angeles", region: "California", lat: 34.052, lng: -118.244 },
+  { match: /Maui/i, id: "maui", label: "Maui", region: "Hawaii", lat: 20.8, lng: -156.33 },
+  { match: /Aurora, Colorado/i, id: "aurora", label: "Aurora", region: "Colorado", lat: 39.729, lng: -104.832 },
+  { match: /Commerce City/i, id: "commerce-city", label: "Commerce City", region: "Colorado", lat: 39.808, lng: -104.934 },
+  { match: /New Haven/i, id: "new-haven", label: "New Haven", region: "Connecticut", lat: 41.308, lng: -72.928 },
+  { match: /Norwich, Connecticut/i, id: "norwich", label: "Norwich", region: "Connecticut", lat: 41.524, lng: -72.076 },
+  { match: /Pittsburgh/i, id: "pittsburgh", label: "Pittsburgh", region: "Pennsylvania", lat: 40.441, lng: -79.996 },
+  { match: /Norwood, Massachusetts/i, id: "norwood", label: "Norwood", region: "Massachusetts", lat: 42.195, lng: -71.2 },
+  { match: /Brooklyn/i, id: "brooklyn", label: "Brooklyn", region: "New York", lat: 40.678, lng: -73.944 },
+  { match: /Linkuva/i, id: "linkuva", label: "Linkuva", region: "Lithuania", lat: 56.086, lng: 23.972 },
+  { match: /Pasvalys/i, id: "pasvalys", label: "Pasvalys", region: "Lithuania", lat: 56.061, lng: 24.399 },
+  { match: /Panevėžys/i, id: "panevezys", label: "Panevėžys", region: "Lithuania", lat: 55.734, lng: 24.358 },
+  { match: /Pusalotas/i, id: "pusalotas", label: "Pušalotas", region: "Lithuania", lat: 55.93, lng: 24.23 },
+  { match: /Warsaw/i, id: "warsaw", label: "Warsaw", region: "Poland", lat: 52.23, lng: 21.012 },
+  { match: /Łódź|Lodz/i, id: "lodz", label: "Łódź", region: "Poland", lat: 51.759, lng: 19.456 },
+  { match: /Bauske|Bauska/i, id: "bauska", label: "Bauska", region: "Latvia", lat: 56.408, lng: 24.19 },
+  { match: /Kobrin/i, id: "kobrin", label: "Kobrin", region: "Belarus", lat: 52.214, lng: 24.356 },
+  { match: /Kyiv|Kiev/i, id: "kyiv", label: "Kyiv", region: "Ukraine", lat: 50.45, lng: 30.523 },
+  { match: /Odessa|Odesa/i, id: "odesa", label: "Odesa", region: "Ukraine", lat: 46.483, lng: 30.723 },
+  { match: /Jerusalem/i, id: "jerusalem", label: "Jerusalem", region: "Israel", lat: 31.769, lng: 35.216 },
+  { match: /Manchester, England/i, id: "manchester", label: "Manchester", region: "England", lat: 53.481, lng: -2.243 },
+  { match: /Johannesburg/i, id: "johannesburg", label: "Johannesburg", region: "South Africa", lat: -26.204, lng: 28.047 },
+  { match: /^Germany$/i, id: "germany", label: "Germany", region: "Germany", lat: 51.166, lng: 10.452 },
+  { match: /^Czechoslovakia$/i, id: "czechoslovakia", label: "Czechoslovakia", region: "Central Europe", lat: 49.8, lng: 15.5 },
+  { match: /^South Africa$/i, id: "south-africa", label: "South Africa", region: "South Africa", lat: -30.56, lng: 22.94 },
   { match: /Halethorpe/i, id: "halethorpe", label: "Halethorpe", region: "Maryland", lat: 39.237, lng: -76.675 },
   { match: /Rosedale/i, id: "rosedale", label: "Rosedale", region: "Maryland", lat: 39.32, lng: -76.516 },
   { match: /Baltimore/i, id: "baltimore", label: "Baltimore", region: "Maryland", lat: 39.29, lng: -76.612 },
@@ -75,7 +139,7 @@ const PLACE_TABLE = [
   { match: /Alexandria/i, id: "alexandria", label: "Alexandria", region: "Virginia", lat: 38.805, lng: -77.047 },
   { match: /Williamsburg/i, id: "williamsburg", label: "Williamsburg", region: "Virginia", lat: 37.271, lng: -76.708 },
   { match: /Newport News/i, id: "newport-news", label: "Newport News", region: "Virginia", lat: 37.087, lng: -76.473 },
-  { match: /Washington/i, id: "washington", label: "Washington, DC", region: "District of Columbia", lat: 38.907, lng: -77.037 },
+  { match: /Washington(?! County)/i, id: "washington", label: "Washington, DC", region: "District of Columbia", lat: 38.907, lng: -77.037 },
   { match: /Paterson/i, id: "paterson", label: "Paterson", region: "New Jersey", lat: 40.917, lng: -74.172 },
   { match: /Hitchcock/i, id: "hitchcock", label: "Hitchcock", region: "Texas", lat: 29.348, lng: -95.016 },
   { match: /Houston|Harris County/i, id: "houston", label: "Houston", region: "Texas", lat: 29.76, lng: -95.37 },
@@ -86,7 +150,7 @@ const PLACE_TABLE = [
   { match: /Mexia/i, id: "mexia", label: "Mexia", region: "Texas", lat: 31.68, lng: -96.482 },
   { match: /Bryan/i, id: "bryan", label: "Bryan", region: "Texas", lat: 30.674, lng: -96.37 },
   { match: /Austin/i, id: "austin", label: "Austin", region: "Texas", lat: 30.267, lng: -97.743 },
-  { match: /Borger/i, id: "borger", label: "Borger", region: "Texas", lat: 35.668, lng: -101.397 },
+  { match: /Borger|Hutchinson County/i, id: "borger", label: "Borger", region: "Texas", lat: 35.668, lng: -101.397 },
   { match: /Dallas/i, id: "dallas", label: "Dallas", region: "Texas", lat: 32.777, lng: -96.797 },
   { match: /Fort Worth/i, id: "fort-worth", label: "Fort Worth", region: "Texas", lat: 32.755, lng: -97.331 },
   { match: /San Diego/i, id: "san-diego", label: "San Diego", region: "California", lat: 32.716, lng: -117.161 },
@@ -115,6 +179,18 @@ const PLACE_TABLE = [
   { match: /^Maryland, USA$/i, id: "maryland", label: "Maryland", region: "Maryland", lat: 39.046, lng: -76.641 },
   { match: /^Texas(, USA)?$/i, id: "texas", label: "Texas", region: "Texas", lat: 31.0, lng: -99.0 },
   { match: /^Florida, USA$/i, id: "florida", label: "Florida", region: "Florida", lat: 27.665, lng: -81.516 },
+  { match: /^Arkansas(, USA)?$/i, id: "arkansas", label: "Arkansas", region: "Arkansas", lat: 34.97, lng: -92.37 },
+  { match: /^Colorado(, USA)?$/i, id: "colorado", label: "Colorado", region: "Colorado", lat: 39.55, lng: -105.78 },
+  { match: /^Illinois(, USA)?$/i, id: "illinois", label: "Illinois", region: "Illinois", lat: 40.63, lng: -89.4 },
+  { match: /^Louisiana(, USA)?$/i, id: "louisiana", label: "Louisiana", region: "Louisiana", lat: 30.98, lng: -91.96 },
+  { match: /^New Jersey(, USA)?$/i, id: "new-jersey", label: "New Jersey", region: "New Jersey", lat: 40.06, lng: -74.41 },
+  { match: /^Oklahoma(, USA)?$/i, id: "oklahoma", label: "Oklahoma", region: "Oklahoma", lat: 35.0, lng: -97.09 },
+  { match: /^Oregon(, USA)?$/i, id: "oregon", label: "Oregon", region: "Oregon", lat: 43.8, lng: -120.55 },
+  { match: /^Virginia(, USA)?$/i, id: "virginia", label: "Virginia", region: "Virginia", lat: 37.43, lng: -78.66 },
+  { match: /^Pennsylvania(, USA)?$/i, id: "pennsylvania", label: "Pennsylvania", region: "Pennsylvania", lat: 41.2, lng: -77.19 },
+  { match: /^California(, USA)?$/i, id: "california", label: "California", region: "California", lat: 36.78, lng: -119.42 },
+  { match: /^Missouri(, USA)?$/i, id: "missouri", label: "Missouri", region: "Missouri", lat: 37.96, lng: -91.83 },
+  { match: /^Ohio(, USA)?$/i, id: "ohio", label: "Ohio", region: "Ohio", lat: 40.42, lng: -82.91 },
 ];
 
 const CONFIDENCE: Record<string, Confidence> = {
@@ -177,10 +253,15 @@ function profileNameFor(name: string, middleName: string | null, child: boolean)
 }
 
 function splitName(name: string) {
-  const cleaned = name.replace(/"[^"]+"/g, " ").replace(/\s+/g, " ").trim();
-  const parts = cleaned.split(" ").filter(Boolean);
+  const cleaned = name.replace(/"[^"]+"/g, " ").replace(/\s+/g, " ").trim()
+    .replace(/^(?:Dr|Sgt|Rev|Rabbi|Capt|Col|Lt)\.? (?=\S)/, "").replace(/,? (?:Jr|Sr|II|III|IV)\.?$/, "");
+  // A trailing aside is either a description or an alternate spelling of the surname.
+  const plain = cleaned.replace(/ \([a-z][^)]*\)$/, "");
+  const core = /\b(Zipeniuk|Haar|Garron)\)$/.test(plain) ? plain.replace(/ \([^)]*\)$/, "") : plain;
+  const parts = core.replace(/[()]/g, "").split(" ").filter(Boolean);
   const given = parts[0] ?? name;
-  const surname = parts.length > 1 ? parts[parts.length - 1].replace(/[()]/g, "") : "";
+  const tail = parts.length > 2 && /^(van|von|de|del|la|le)$/i.test(parts[parts.length - 2]) ? 2 : 1;
+  const surname = parts.length > 1 ? parts.slice(-tail).join(" ") : "";
   const nickname = name.match(/"([^"]+)"/)?.[1];
   const shortName = nickname || given;
   return { given, surname, shortName };
@@ -301,7 +382,9 @@ export function normalizeTree(raw: RawTree): FamilyData {
           : splitName(regularName).shortName,
       nameUnknown,
       middleName,
-      sex: person.sex,
+      sex: person.sex === "M" || person.sex === "F" ? person.sex
+        : /^(Son|Brother|Husband|Father) of/.test(person.relationship ?? "") ? "M"
+        : /^(Daughter|Sister|Wife|Mother) of/.test(person.relationship ?? "") ? "F" : person.sex,
       living: person.living,
       childNamesOnly,
       birth: event(person.dates.birth, person.places.birth),

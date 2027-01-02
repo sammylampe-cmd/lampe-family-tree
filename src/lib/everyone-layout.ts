@@ -1,4 +1,5 @@
-import { chartFromPositions, layoutPedigree, NODE_W } from "./pedigree";
+import { graftAdded } from "./graft";
+import { chartFromPositions, layoutCore, layoutPedigree, NODE_W } from "./pedigree";
 import type { Family, Person } from "./types";
 
 const COUPLE_GAP = 42;
@@ -25,7 +26,7 @@ function layoutSide(
   genY: Record<number, number>,
 ) {
   const byId = new Map(people.map((person) => [person.id, person]));
-  const ped = layoutPedigree(people, families, visible, genY);
+  const ped = layoutCore(people, families, visible, genY);
   const hops = new Map<string, number>([[rootId, 0]]);
   const queue = [rootId];
   for (let index = 0; index < queue.length; index += 1) {
@@ -308,8 +309,10 @@ export function layoutEveryone(
     return layoutPedigree(people, families, visible, genY);
   }
 
-  const left = layoutSide(people, families, sammyVisible, "I3", "left", genY);
-  const right = layoutSide(people, families, frasierVisible, "I6", "right", genY);
+  const side = (ids: Set<string>, root: string, dir: -1 | 1) => graftAdded(people, families, ids,
+    (p, f, v) => ({ x: layoutSide(p, f, v, root, dir < 0 ? "left" : "right", genY) }), (x) => ({ x }), dir).x;
+  const left = side(sammyVisible, "I3", -1);
+  const right = side(frasierVisible, "I6", 1);
   const x = new Map<string, number>();
   const half = COUPLE / 2;
   for (const [id, value] of left) x.set(id, value - half);
